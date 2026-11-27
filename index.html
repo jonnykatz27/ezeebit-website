@@ -14,14 +14,21 @@
     <style>
       html.js [data-entrance]{opacity:0 !important}
     </style>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4585555QD"></script>
+    <!--
+      Google tag (gtag.js), on the live site only: local previews, design scans,
+      and the S3 dev bucket load nothing from Google and log no page views.
+    -->
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-L4585555QD');
+      if (/(^|\.)ezeebit\.com$/.test(location.hostname)) {
+        var tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-L4585555QD';
+        document.head.appendChild(tag);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-L4585555QD');
+      }
     </script>
     <!-- The same mark as ezeebit.com: the SVG where a browser takes it, PNGs and the ICO where it does not -->
     <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />

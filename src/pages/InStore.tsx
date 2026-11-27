@@ -398,7 +398,7 @@ const InStore = () => {
                 to="/book-a-call"
                 className={HERO_SECONDARY}
               >
-                Talk to sales
+                Talk to the team
               </Link>
             </div>
           </motion.div>

@@ -42,12 +42,16 @@ export const Steps = ({ steps }: { steps: Step[] }) => (
   </ol>
 )
 
-/** Four cards, side by side on desktop, on what the product does for you. */
+/**
+ * Four cards on what the product does for you: compact rows on a phone, two
+ * across from a tablet, and four across only from 1280px, since at 1024px four
+ * columns squeeze each title onto three lines.
+ */
 export const PillarsSection = ({ title, intro, items, tone = 'white' }: { title: string; intro: string; items: Feature[]; tone?: Tone }) => (
   <section className={`section-padding ${BG[tone]}`}>
     <div className="container-custom">
       <SectionHeader title={title} intro={intro} />
-      <div className="feature-grid feature-grid-4">
+      <div className="feature-grid xl:grid-cols-4">
         {items.map(({ icon: Icon, title, body }, index) => (
           <motion.div
             key={title}
@@ -100,8 +104,9 @@ export const DepositSection = ({ intro, steps, tone = 'white' }: { intro: string
     <div className="container-custom">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
-          <h2 className="text-3xl lg:text-4xl font-display font-bold text-neutral-900 mb-4">How a deposit works</h2>
-          <p className="text-xl text-neutral-600 mb-8">{intro}</p>
+          {/* The page's own section heading and intro, so this title matches the ones above and below it */}
+          <h2 className="section-title">How a deposit works</h2>
+          <p className="section-lead mb-8">{intro}</p>
           <Steps steps={steps} />
         </motion.div>
 
@@ -148,8 +153,8 @@ export const PayoutSection = ({ title, intro, steps, tone = 'muted' }: { title: 
           className="order-1 lg:order-2"
         >
           <Eyebrow>Payouts</Eyebrow>
-          <h2 className="text-3xl lg:text-4xl font-display font-bold text-neutral-900 mb-4">{title}</h2>
-          <p className="text-xl text-neutral-600 mb-8">{intro}</p>
+          <h2 className="section-title">{title}</h2>
+          <p className="section-lead mb-8">{intro}</p>
           <Steps steps={steps} />
           <Link to="/payouts" className="inline-flex items-center font-semibold text-primary-600 hover:text-primary-700 mt-8">
             More on Payouts
@@ -177,21 +182,26 @@ export const CaseStudiesSection = ({ title, intro, studies, tone = 'white' }: { 
             className="card overflow-hidden"
           >
             {/*
-              The cover carries its own headline, so it runs full width at its
-              own shape: never cropped, and with no backing colour around it
-              to show a seam against the banner's navy.
+              The cover carries its own headline, so it runs full width with no
+              backing colour around it to show a seam against the banner's
+              navy. A study can crop the bottom of its artwork (imageCrop);
+              otherwise it shows at its own shape.
             */}
-            <Link to={study.href} className="block">
+            <Link
+              to={study.href}
+              className="block overflow-hidden"
+              style={study.imageCrop ? { aspectRatio: study.imageCrop } : undefined}
+            >
               <img
                 src={study.image}
                 alt={`${study.name} accepting crypto deposits through Ezeebit`}
                 width={3200}
                 height={1800}
-                className="w-full h-auto !mx-0"
+                className={`w-full !mx-0 ${study.imageCrop ? 'h-full object-cover object-top' : 'h-auto'}`}
                 loading="lazy"
               />
             </Link>
-            <div className="p-8 lg:p-10 grid gap-8 lg:grid-cols-2 text-left">
+            <div className="p-4 sm:p-8 lg:p-10 grid gap-8 lg:grid-cols-2 text-left">
               <div>
                 <div className="flex items-center gap-3 mb-5">
                   <img src={study.logo} alt={study.name} className="h-10 w-auto !mx-0" />

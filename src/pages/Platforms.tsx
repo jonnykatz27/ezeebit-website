@@ -6,6 +6,8 @@ import {
 } from 'lucide-react'
 import SEO from '../components/SEO'
 import FaqBlock from '../components/FaqBlock'
+import SectionHeader from '../components/SectionHeader'
+import { SOLUTION_ICONS, findSolution, solutionPath } from '../lib/solutions'
 import {
   PillarsSection, PayinsSection, DepositSection, PayoutSection, CaseStudiesSection,
   type Feature, type Step,
@@ -29,12 +31,12 @@ const Platforms = () => {
   const pillars: Feature[] = [
     {
       icon: ArrowDownLeft,
-      title: "Accept crypto without holding it",
+      title: "Take deposits in crypto",
       body: "Users pay in crypto or stablecoin. Every payment is hedged the moment it lands, so you are credited a fixed amount and never carry the asset."
     },
     {
       icon: ArrowUpRight,
-      title: "Pay out in stablecoin without holding it",
+      title: "Pay out in stablecoin",
       body: "Fund payouts from your fiat balance. We reserve the amount, convert it and send the stablecoin to your user's wallet."
     },
     {
@@ -120,20 +122,25 @@ const Platforms = () => {
     }
   ]
 
+  /** Each kind of platform, linked to its own Solutions page, which tells the same story for that business. */
   const audiences = [
     {
+      slug: "gaming-and-betting",
       title: "Gaming and betting",
       description: "Players deposit in seconds and withdraw winnings in stablecoin, with no chargebacks on the way in."
     },
     {
+      slug: "trading-and-investment",
       title: "Trading and investment",
       description: "Traders top up margin from stablecoins they already hold and withdraw profits the same way, instead of waiting on cards or wires."
     },
     {
+      slug: "payment-gateways",
       title: "Payment gateways",
       description: "Offer crypto pay-ins and stablecoin payouts to your own merchants. Onboard them as sub-merchants through the API, each with its own stores, fees and transaction history."
     },
     {
+      slug: "wallets-and-neobanks",
       title: "Wallets and neobanks",
       description: "Make crypto a first-class way to top up and to cash out, for the users who keep their money on-chain."
     }
@@ -206,39 +213,39 @@ const Platforms = () => {
           studies={CASE_STUDIES}
         />
 
-        {/* Who it's for */}
+        {/* Who it's for: the same cards as the homepage's Solutions, each opening its page */}
         <section className="section-padding bg-neutral-50">
           <div className="container-custom">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="section-head"
-            >
-              <h2 className="section-title">
-                For any platform that moves user balances
-              </h2>
-              <p className="section-lead">
-                Wherever money goes into an account and comes back out, the same rails apply.
-              </p>
-            </motion.div>
+            <SectionHeader
+              title="For any platform that moves user balances"
+              intro="Wherever money goes into an account and comes back out, the same rails apply."
+            />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {audiences.map((audience, index) => (
-                <motion.div
-                  key={audience.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="card p-8 h-full"
-                >
-                  <h3 className="text-xl font-semibold text-neutral-900 mb-3">
-                    {audience.title}
-                  </h3>
-                  <p className="text-neutral-600">
-                    {audience.description}
-                  </p>
-                </motion.div>
-              ))}
+            <div className="feature-grid xl:grid-cols-4">
+              {audiences.map((audience, index) => {
+                const Icon = SOLUTION_ICONS[audience.slug]
+                const solution = findSolution(audience.slug)
+                return (
+                  <motion.div
+                    key={audience.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    className="h-full"
+                  >
+                    <Link
+                      to={solution ? solutionPath(solution) : '/platforms'}
+                      className="card feature-card h-full hover:border-neutral-400"
+                    >
+                      <span className="bg-neutral-950 rounded-xl flex items-center justify-center text-primary-400 [&_svg]:w-5 [&_svg]:h-5 lg:[&_svg]:w-6 lg:[&_svg]:h-6" aria-hidden="true">
+                        <Icon className="w-6 h-6" />
+                      </span>
+                      <h3 className="feature-title">{audience.title}</h3>
+                      <p className="feature-text">{audience.description}</p>
+                    </Link>
+                  </motion.div>
+                )
+              })}
             </div>
           </div>
         </section>

@@ -36,7 +36,7 @@ export default function PortalPanel({ wide, phone, restart = false, children }: 
           <button
             type="button"
             onClick={() => setRun((r) => r + 1)}
-            className="flex items-center gap-1.5 -my-2 py-2 -mr-1.5 pr-1.5 pl-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-500 hover:text-primary-700"
+            className="flex items-center gap-1.5 -my-2 py-2 -mr-1.5 pr-1.5 pl-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 hover:text-primary-700"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Restart

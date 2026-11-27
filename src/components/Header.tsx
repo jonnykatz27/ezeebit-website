@@ -312,7 +312,7 @@ const Header = () => {
           </Link>
 
           <div className="hidden lg:flex items-center space-x-1">
-            {/* The logo stands in for Home on a wide screen, leaving room for Talk to sales; the phone menu keeps it */}
+            {/* The logo stands in for Home on a wide screen, leaving room for Talk to the team; the phone menu keeps it */}
             {navigation.filter((item) => item.href !== '/').map((item) => (
               <div key={item.name} className="relative">
                 {item.dropdown ? (
@@ -345,7 +345,7 @@ const Header = () => {
               Login
             </a>
             {/*
-              Same size as Get Started beside it, outlined so Get Started stays the main call.
+              Same size as Get started beside it, outlined so Get started stays the main call.
               Below 1180px there is no room for it; Contact is under Resources there.
             */}
             <Link
@@ -354,7 +354,7 @@ const Header = () => {
                 onDark ? 'border-white/25 text-white hover:border-white/50 hover:bg-white/5' : 'border-neutral-300 text-neutral-900 hover:border-neutral-400 hover:bg-neutral-50'
               }`}
             >
-              Talk to sales
+              Talk to the team
             </Link>
             <a
               href="https://merchant.ezeebit.com/#/signup"
@@ -362,7 +362,8 @@ const Header = () => {
               rel="noopener noreferrer"
               className="btn-primary !py-2.5 !px-5 text-base whitespace-nowrap"
             >
-              Get Started
+              Get started
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
 
@@ -483,7 +484,7 @@ const Header = () => {
                     className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-neutral-300 text-base font-medium text-neutral-900 hover:bg-neutral-50"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Talk to sales
+                    Talk to the team
                   </Link>
                   <a
                     href="https://merchant.ezeebit.com/#/signup"
@@ -492,7 +493,8 @@ const Header = () => {
                     className="block w-full text-center btn-primary"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Get Started
+                    Get started
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>
               </div>

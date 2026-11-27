@@ -96,7 +96,7 @@ const Steps = ({ at }: { at: 1 | 2 }) => (
 )
 
 /**
- * Book a call with the team: the page every "Talk to sales" and "Book a call"
+ * Book a call with the team: the page every "Talk to the team" and "Book a call"
  * button leads to. The questions are a form of the site's own, so they show
  * the moment the page opens. Meanwhile Calendly loads out of sight, and once
  * the form is sent the calendar opens in its place with the answers already
@@ -146,7 +146,7 @@ const BookCall = () => {
       </Helmet>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="overflow-hidden -mt-20">
         <PageHero
-          kicker="Talk to sales"
+          kicker="Talk to the team"
           title="Book a call"
           accent="with the team."
           description="Tell us a little about your business, then pick a time that suits you. We will walk through pay-ins, payouts, and pricing on a 30-minute call on Microsoft Teams."

@@ -278,6 +278,13 @@
   .section-head-aside {
     @apply lg:mb-0;
   }
+  /*
+   * A quieter headline, as over a page's questions: a step below a section
+   * headline, so the page's closing call to action stays the louder of the two.
+   */
+  .section-head-quiet .section-title {
+    @apply lg:text-[1.875rem] lg:leading-[1.15];
+  }
   .section-title {
     @apply font-display font-bold text-neutral-900 text-3xl lg:text-5xl leading-[1.08] tracking-[-0.02em];
     text-wrap: balance;

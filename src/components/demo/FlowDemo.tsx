@@ -13,7 +13,7 @@ const DEMO_HEIGHT: Record<Flow, number> = { payin: 798, payout: 951 }
 /** The label over a panel or device, with an action such as Restart on the right. */
 const PanelLabel = ({ label, action }: { label: ReactNode; action?: ReactNode }) => (
   <div className="flex items-center justify-between gap-3 px-1 pb-2.5">
-    <div className="min-w-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">{label}</div>
+    <div className="min-w-0 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">{label}</div>
     {action}
   </div>
 )
@@ -183,7 +183,8 @@ const FlowDemo = ({ src, flow, title, label, fill = false, fixed = false, device
       type="button"
       onClick={() => (onRestart ? onRestart() : setRun((r) => r + 1))}
       // The negative margin keeps the label where it was while the padding gives a thumb-sized target
-      className="flex items-center gap-1.5 -my-2 py-2 -mr-1.5 pr-1.5 pl-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary-500 hover:text-primary-700"
+      // Blue Dark at the Label size: Ezeebit Blue at 11px read at about 4.3:1 on the demo's paper
+      className="flex items-center gap-1.5 -my-2 py-2 -mr-1.5 pr-1.5 pl-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 hover:text-primary-700"
     >
       <RotateCcw className="w-3.5 h-3.5" />
       Restart

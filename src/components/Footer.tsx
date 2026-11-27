@@ -133,10 +133,10 @@ const Footer = () => {
 
         {/* The group's companies, with each one's registration and what it operates under */}
         <div className="mt-6 pt-5 border-t border-neutral-800">
-          <p className="mb-3 text-center font-semibold leading-tight text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-neutral-500">The Ezeebit group of companies</p>
+          <p className="mb-3 text-center font-semibold leading-tight text-[10px] md:text-[11px] tracking-[0.14em] uppercase text-neutral-400">The Ezeebit group of companies</p>
           <ul className="mx-auto grid max-w-4xl gap-3 md:grid-cols-3 md:gap-5">
             {ENTITIES.map((e) => (
-              <li key={e.country} className="text-center text-[11px] leading-snug text-neutral-500">
+              <li key={e.country} className="text-center text-[11px] leading-snug text-neutral-400">
                 <p className="flex items-center justify-center gap-1.5 text-xs font-medium text-neutral-300">
                   <img src={e.flag} alt="" width={12} height={12} className="w-3 h-3 !mx-0 rounded-full" />
                   {e.country}

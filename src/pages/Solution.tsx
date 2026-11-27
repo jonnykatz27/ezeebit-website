@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowRight, Building2, Store, Users } from 'lucide-react'
+import { ArrowRight, Building2, ShieldCheck, Store, UserCheck, Users } from 'lucide-react'
 import { motion } from '../lib/motion'
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
@@ -18,7 +18,7 @@ import OTCHeroVisual from '../components/hero/OTCHeroVisual'
 import { ChannelDemo, PayoutDemo } from '../components/demo/TourWidgets'
 import PortalPanel from '../components/demo/PortalPanel'
 import CustomerAccountsDemo from '../components/demo/CustomerAccountsDemo'
-import { findSolution, solutionPath, type Solution as SolutionData, type SolutionDemo } from '../lib/solutions'
+import { FSCA, TALK, findSolution, solutionPath, type Solution as SolutionData, type SolutionDemo } from '../lib/solutions'
 import NotFound from './NotFound'
 
 /** Each solution borrows the hero illustration of the product it leans on most. */
@@ -34,7 +34,7 @@ const VISUALS: Record<SolutionData['visual'], () => ReactNode> = {
 /** The merchant tree a gateway builds: its own account, a sub-merchant per business, and their stores. */
 const Hierarchy = () => (
   <div className="rounded-2xl border border-neutral-200 bg-white p-5 text-left lg:p-6">
-    <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">One integration, every merchant</p>
+    <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">One integration, every merchant</p>
     {[
       { icon: Building2, name: 'Your gateway', note: 'Your account, your credentials, and one API', indent: '' },
       { icon: Users, name: 'Each merchant', note: 'A sub-merchant with its own fees and history', indent: 'ml-5 lg:ml-7' },
@@ -72,10 +72,13 @@ const Beside = ({ demo }: { demo: SolutionDemo }) => {
   )
 }
 
-/** A link that may leave the site, such as sign-up. */
+/** A link that may leave the site, such as sign-up, which opens in a new tab and says so to a screen reader. */
 const Go = ({ to, className, children }: { to: string; className: string; children: ReactNode }) =>
   to.startsWith('http') ? (
-    <a href={to} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
+    <a href={to} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
   ) : (
     <Link to={to} className={className}>{children}</Link>
   )
@@ -91,6 +94,15 @@ const Solution = () => {
   const { slug } = useParams<{ slug: string }>()
   const s = findSolution(slug)
   if (!s) return <NotFound />
+
+  // The close offers what the hero does, and a page that leads with sign-up also offers the call
+  const leadsWithCall = s.primary.to === TALK.to
+  const closeSecondary = leadsWithCall ? s.secondary : TALK
+  const closeLine =
+    s.ctaLine ??
+    (leadsWithCall
+      ? 'Tell us about your platform and we will scope the integration with you.'
+      : 'Sign up free and pay only when money moves, or talk to us first.')
 
   return (
     <>
@@ -120,6 +132,11 @@ const Solution = () => {
             </>
           }
           visual={VISUALS[s.visual]()}
+          // Regulation is the first proof, so it sits under the buttons, in its approved words
+          trust={[
+            { icon: <ShieldCheck aria-hidden="true" />, label: FSCA },
+            { icon: <UserCheck aria-hidden="true" />, label: 'KYC/KYB, wallet screening and Travel Rule handled for you' },
+          ]}
           itemProps
         />
 
@@ -140,11 +157,12 @@ const Solution = () => {
                     <Eyebrow>Why Ezeebit</Eyebrow>
                     <h2 className="section-title">{s.why}</h2>
                   </div>
-                  <div className="feature-grid feature-grid-4">
+                  {/* Four across only from 1280px: at 1024px four columns squeeze each title onto three lines */}
+                  <div className="feature-grid xl:grid-cols-4">
                     {s.points.map(({ icon: Icon, title, body }) => (
                       <div key={title} className={`card feature-card ${tone === 'bg-white' ? '' : 'bg-white'}`}>
                         {/* The site's dark icon tile, as on the product pages */}
-                        <span className="flex items-center justify-center rounded-xl bg-neutral-950 text-primary-400 [&_svg]:w-5 [&_svg]:h-5 lg:[&_svg]:w-6 lg:[&_svg]:h-6">
+                        <span className="flex items-center justify-center rounded-xl bg-neutral-950 text-primary-400 [&_svg]:w-5 [&_svg]:h-5 lg:[&_svg]:w-6 lg:[&_svg]:h-6" aria-hidden="true">
                           <Icon className="w-6 h-6" />
                         </span>
                         <h3 className="feature-title">{title}</h3>
@@ -158,7 +176,7 @@ const Solution = () => {
             // Where to read more: the products behind the solution, as links
             const more = (
               <div className="mt-8 text-center lg:mt-10 lg:text-left">
-                <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">Check out more</p>
+                <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">Check out more</p>
                 <div className="flex flex-wrap justify-center gap-2 lg:justify-start">
                   {s.products.map((p) => (
                     <Link key={p.to} to={p.to} title={p.body} className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-sm font-semibold text-neutral-900 hover:border-neutral-400">
@@ -177,7 +195,7 @@ const Solution = () => {
                     <div className="lg:col-span-7">
                       <div className="text-center lg:text-left">
                         <Eyebrow>How it works</Eyebrow>
-                        <h2 className="text-3xl lg:text-4xl font-display font-bold text-neutral-900 leading-tight mb-8">{s.how}</h2>
+                        <h2 className="section-title mb-8">{s.how}</h2>
                       </div>
                       <Steps steps={s.steps} />
                       {more}
@@ -195,7 +213,7 @@ const Solution = () => {
                       <Eyebrow>How it works</Eyebrow>
                       <h2 className="section-title">{s.how}</h2>
                     </div>
-                    <div className="feature-grid feature-grid-4">
+                    <div className="feature-grid xl:grid-cols-4">
                       {s.steps.map((step, i) => (
                         <div key={step.title} className={`card step-card ${tone === 'bg-white' ? '' : 'bg-white'}`}>
                           <span className="font-display font-bold text-primary-500">{String(i + 1).padStart(2, '0')}</span>
@@ -220,19 +238,16 @@ const Solution = () => {
         <section className="section-padding relative overflow-hidden bg-neutral-950 text-white">
           <DarkBackdrop glow="left" />
           <div className="relative container-custom text-center">
-            <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">{s.cta ?? 'Ready when you are'}</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              {s.group === 'platforms'
-                ? 'Tell us about your platform and we will scope the integration with you.'
-                : 'Sign up free and pay only when money moves, or talk to us first.'}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">{s.cta}</h2>
+            <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">{closeLine}</p>
+            {/* Spaced as the hero's buttons are: the old phone rule caps a gap-4 row's buttons at 300px */}
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Go to={s.primary.to} className={HERO_PRIMARY}>
                 {s.primary.label}
                 <ArrowRight className="w-5 h-5 ml-2 inline" />
               </Go>
-              <Go to={s.secondary.to} className={HERO_SECONDARY}>
-                {s.secondary.label}
+              <Go to={closeSecondary.to} className={HERO_SECONDARY}>
+                {closeSecondary.label}
               </Go>
             </div>
           </div>

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  ArrowLeftRight, ArrowRight, BadgeCheck, Banknote, BarChart3, CandlestickChart, Check, ChevronDown, ChevronLeft,
-  ChevronRight, Clock, Code, Coins, Gamepad2, KeyRound, Landmark, LayoutDashboard, Lock, Mail, MessageCircle, MousePointerClick,
-  Network, Palette, Phone, Plug, Scale, ScrollText, Send, ShieldCheck, Smartphone,
-  Receipt, ShoppingCart, Star, Store, TrendingUp, UserCheck, Users, Wallet, Webhook, Workflow, type LucideIcon,
+  ArrowLeftRight, ArrowRight, BadgeCheck, Banknote, BarChart3, Check, ChevronDown, ChevronLeft,
+  ChevronRight, Clock, Code, Coins, KeyRound, Landmark, LayoutDashboard, Lock, Mail, MessageCircle, MousePointerClick,
+  Network, Palette, Phone, Plug, ScrollText, Send, ShieldCheck,
+  Receipt, ShoppingCart, Store, TrendingUp, UserCheck, Wallet, Webhook, type LucideIcon,
 } from 'lucide-react'
 import { motion } from '../lib/motion'
 import PartnerCarousel from '../components/PartnerCarousel'
@@ -19,7 +19,10 @@ import Intro from '../components/SectionHeader'
 import { PortalDashboard, PortalIncome, PortalTransactions } from '../components/demo/PortalScreens'
 import DarkBackdrop from '../components/DarkBackdrop'
 import { LIVE_MARKETS } from '../lib/schema'
-import { SOLUTIONS, solutionPath } from '../lib/solutions'
+import { FSCA, SOLUTIONS, SOLUTION_ICONS, TALK, solutionPath } from '../lib/solutions'
+
+/** Said to a screen reader on a link that opens in a new tab, such as sign-up. */
+const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
 
 /**
  * The facts the homepage repeats, worded as the product pages, the FAQ and
@@ -257,10 +260,10 @@ const ACCOUNTS: Stop = {
   label: 'Customer accounts',
   short: 'Accounts',
   heading: 'A stablecoin wallet for every customer, under your account',
-  body: 'Open a USDT wallet for each customer with one API call, with USDC coming soon. Their deposits are credited to them rather than to your balance, and you move funds between your wallet and theirs instantly.',
+  body: 'Open a USDT wallet for each customer with one API call, with USDC coming soon. Their deposits are credited to them rather than to your balance, and you can move funds between your wallet and theirs.',
   facts: [
     [Network, 'Deposit networks', 'Ethereum, BSC, Tron, and Solana'],
-    [ArrowLeftRight, 'Transfers', 'Instant book transfers, with no fee'],
+    [ArrowLeftRight, 'Transfers', 'Book transfers between your wallet and theirs, within your account'],
     [ShieldCheck, 'Withdrawals', 'To whitelisted addresses, with Travel Rule screening'],
     [ScrollText, 'Records', 'A ledger for every account, with the balance after each entry'],
   ],
@@ -305,10 +308,15 @@ const MARKETS = [
   { flag: '/us-flag.svg', name: 'Global', note: 'Settle in USD' },
 ]
 
+/** Regulation comes second, straight after getting started: it is the first proof a buyer checks. */
 const FAQS: { q: string; a: string }[] = [
   {
     q: 'How do I get started with Ezeebit?',
     a: "Sign up for a merchant account, complete our quick online KYC, then choose either an in-store ePOS device, Ezeebit Pay QR code or plug in our online payment plugin. We guide you through every step until you're live.",
+  },
+  {
+    q: 'Is Ezeebit regulated?',
+    a: "Yes. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. The FSCA is South Africa's Financial Sector Conduct Authority. That covers the South African company, Ezee Solutions Group (Pty) Ltd. In Kenya, Ezee Solutions Group (Kenya) Limited operates under the transitional provisions of the Virtual Asset Service Providers Act, 2025. In Canada, Ezeebit Canada Ltd. is on FINTRAC's money services business registry, MSB No. N300001912.",
   },
   {
     q: 'Which cryptocurrencies are supported?',
@@ -341,10 +349,6 @@ const FAQS: { q: string; a: string }[] = [
   {
     q: 'Can I hold a balance with Ezeebit?',
     a: 'Yes. You have a fiat wallet and a USDT wallet, and you can convert between them at a quoted rate. What you take in funds what you pay out. Withdraw fiat to your bank, or stablecoin to your own wallet.',
-  },
-  {
-    q: 'Is Ezeebit regulated?',
-    a: "Yes. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. The FSCA is South Africa's Financial Sector Conduct Authority. That covers the South African company, Ezee Solutions Group (Pty) Ltd. In Kenya, Ezee Solutions Group (Kenya) Limited operates under the transitional provisions of the Virtual Asset Service Providers Act, 2025. In Canada, Ezeebit Canada Ltd. is on FINTRAC's money services business registry, MSB No. N300001912.",
   },
   {
     q: 'Which countries does Ezeebit operate in?',
@@ -382,7 +386,7 @@ function Facts({ facts }: { facts: Fact[] }) {
             <Icon className="size-[18px]" />
           </span>
           <div className="min-w-0">
-            <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 mb-1">{term}</dt>
+            <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 mb-1">{term}</dt>
             <dd className="text-sm text-neutral-800 leading-relaxed">{detail}</dd>
             {marks && (
               <dd className="mt-2.5 flex items-center gap-2">
@@ -425,7 +429,7 @@ function StopCopy({ stop }: { stop: Stop }) {
           <p className="mx-auto max-w-2xl text-neutral-600 leading-relaxed lg:mx-0">{stop.body}</p>
         </div>
         <div>
-          <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 lg:text-right">Check out more</p>
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 lg:text-right">Check out more</p>
           {/* One line on a phone, with the shorter labels */}
           <div className="flex justify-center gap-2 sm:flex-wrap lg:justify-end">
             {stop.links.map((l) => {
@@ -438,7 +442,7 @@ function StopCopy({ stop }: { stop: Stop }) {
                 </>
               )
               return l.to.startsWith('http') ? (
-                <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer" className={cls}>{body}</a>
+                <a key={l.to} href={l.to} target="_blank" rel="noopener noreferrer" className={cls}>{body}<NewTab /></a>
               ) : (
                 <Link key={l.to} to={l.to} className={cls}>{body}</Link>
               )
@@ -477,18 +481,6 @@ const STATS: { n: string; l: string; detail: string }[] = [
   { n: '9', l: 'Cryptocurrencies accepted', detail: 'BTC, ETH, USDT, USDC, BNB, DAI, PAXG, ZARP and ZARU on 5 networks' },
   { n: '5', l: 'Currencies held and converted', detail: 'ZAR, KES, NGN, USD, and USDT, with USDC coming soon' },
 ]
-
-/** An icon for each solution's card, by its slug. */
-const SOLUTION_ICONS: Record<string, LucideIcon> = {
-  'gaming-and-betting': Gamepad2,
-  'trading-and-investment': CandlestickChart,
-  'payment-gateways': Workflow,
-  'wallets-and-neobanks': Smartphone,
-  'online-stores': ShoppingCart,
-  'shops-and-hospitality': Store,
-  marketplaces: Users,
-  'large-trades': Scale,
-}
 
 /** The pricing section's figures, each with what it covers. */
 const PRICE_SUMMARY = [
@@ -578,7 +570,7 @@ function SideColumn({ stop, col, showing }: { stop: Stop; col: 0 | 1; showing: s
         // The heading goes in with each set, so it sits on top of whichever is showing, however tall
         <div key={i} className={`${fade(cards === shown)} flex flex-col justify-center gap-3 ${align}`}>
           {/* Set against the edge nearest the demo */}
-          {stop.sideTitles && !isShots(cards) && <p className={`w-full text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500 ${col === 0 ? 'text-right' : ''}`}>{stop.sideTitles[col]}</p>}
+          {stop.sideTitles && !isShots(cards) && <p className={`w-full text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 ${col === 0 ? 'text-right' : ''}`}>{stop.sideTitles[col]}</p>}
           <div className={`w-full flex flex-col gap-4 ${align}`}>
             {isShots(cards) ? <Shots shots={cards} /> : cards.map((side) => <SideCard key={side.caption} side={side} />)}
           </div>
@@ -755,8 +747,8 @@ function ProductTour() {
                   className={`${item} flex w-full items-center justify-center gap-1 sm:gap-1.5 ${on ? 'bg-primary-500 text-white' : 'text-neutral-300 hover:text-white'}`}
                 >
                   {tabLabel(stop)}
-                  {/* The screen showing is named beside the tab only where the tab is wide enough for it */}
-                  <span className={`hidden lg:inline font-medium ${on ? 'text-white/75' : 'text-neutral-500'}`}>· {shown.label}</span>
+                  {/* The screen showing is named beside the tab only where the tab is wide enough for it: lighter in weight than the tab, and at full contrast on blue and on near-black */}
+                  <span className={`hidden lg:inline font-normal ${on ? 'text-white' : 'text-neutral-400'}`}>· {shown.label}</span>
                   <ChevronDown className={`w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {/* The padding, not a margin, bridges the gap to the menu so hover holds while the pointer crosses */}
@@ -897,12 +889,18 @@ const Home = () => {
               <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
                 Get started free
                 <ArrowRight className="w-5 h-5 ml-2" />
+                <NewTab />
               </a>
-              <Link to="/book-a-call" className={HERO_SECONDARY}>
-                Talk to sales
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
               </Link>
             </>
           }
+          // Regulation is the first proof, so it sits under the buttons, in its approved words, as on the Solutions pages
+          trust={[
+            { icon: <ShieldCheck aria-hidden="true" />, label: FSCA },
+            { icon: <UserCheck aria-hidden="true" />, label: 'KYC/KYB, wallet screening and Travel Rule handled for you' },
+          ]}
           wideVisual={<HomeFlowVisual />}
         />
 
@@ -931,12 +929,14 @@ const Home = () => {
               title={<>Names your customers<br />already trust.</>}
               intro="Merchants that take payments with Ezeebit, and the exchanges, wallets, platforms and stablecoin issuers we work with."
             />
-            {/* The companies we integrate with on the first row, merchants on the second */}
-            <div className="partner-carousel-container mb-4 lg:mb-6">
-              <PartnerCarousel partners={PARTNERS_B} direction="left" speed={40} />
+            {/* Merchants on the first row and the companies we work with on the second, each row named so the two never blur */}
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 lg:text-left">Taking payments with Ezeebit</p>
+            <div className="partner-carousel-container mb-7 lg:mb-9">
+              <PartnerCarousel partners={PARTNERS_A} direction="left" speed={40} />
             </div>
+            <p className="mb-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 lg:text-left">Works with</p>
             <div className="partner-carousel-container">
-              <PartnerCarousel partners={PARTNERS_A} direction="right" speed={40} />
+              <PartnerCarousel partners={PARTNERS_B} direction="right" speed={40} />
             </div>
           </div>
         </section>
@@ -950,20 +950,38 @@ const Home = () => {
               title={<>For anyone who accepts,<br />holds, and sends money.</>}
               intro="Pick the flow you need. Every one runs from the same account."
             />
-            {/* Two to a row on a phone, so several show at once; four across on a wide screen */}
-            <div className="grid w-full grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-              {SOLUTIONS.map((s) => {
-                const Icon = SOLUTION_ICONS[s.slug] ?? Wallet
-                return (
-                  <Link key={s.slug} to={solutionPath(s)} className="group block h-full rounded-2xl border border-neutral-200 bg-white p-4 lg:p-5 text-center lg:text-left hover:border-neutral-400">
-                    <span className={`${TILE} size-9 lg:size-10 mb-3 mx-auto lg:mx-0`} aria-hidden="true">
-                      <Icon className="size-[18px] lg:size-5" />
-                    </span>
-                    <h3 className="text-[15px] lg:text-lg font-semibold text-neutral-900 leading-snug mb-1">{s.name}</h3>
-                    <p className="text-[13px] lg:text-sm text-neutral-600 leading-snug lg:leading-relaxed">{s.card}</p>
-                  </Link>
-                )
-              })}
+            {/*
+              The two front doors, each named, as the header's Solutions menu
+              groups them. A card is a compact row on a phone, the icon beside
+              the words; two across from md and four from lg, the icon above.
+            */}
+            <div className="space-y-8 lg:space-y-10">
+              {(['platforms', 'businesses'] as const).map((group) => (
+                <div key={group}>
+                  <h3 className="mb-3 text-left text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">
+                    {group === 'platforms' ? 'For platforms' : 'For businesses'}
+                  </h3>
+                  <div className="home-grid-4 lg:gap-4">
+                    {SOLUTIONS.filter((s) => s.group === group).map((s) => {
+                      const Icon = SOLUTION_ICONS[s.slug] ?? Wallet
+                      return (
+                        <Link key={s.slug} to={solutionPath(s)} className="group flex h-full items-start gap-3.5 rounded-2xl border border-neutral-200 bg-white p-4 text-left hover:border-neutral-400 lg:block lg:p-5">
+                          <span className={`${TILE} size-9 lg:mb-3 lg:size-10`} aria-hidden="true">
+                            <Icon className="size-[18px] lg:size-5" />
+                          </span>
+                          <div className="min-w-0">
+                            <h4 className="mb-1 flex items-center gap-1.5 text-base font-semibold leading-snug text-neutral-900 lg:text-lg">
+                              {s.name}
+                              <ArrowRight className="size-4 shrink-0 text-primary-600 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                            </h4>
+                            <p className="text-sm leading-snug text-neutral-600 lg:leading-relaxed">{s.card}</p>
+                          </div>
+                        </Link>
+                      )
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -993,7 +1011,7 @@ const Home = () => {
                 <div>
                   <p className="flex flex-wrap items-center gap-2 font-semibold text-neutral-900">
                     Payout countries
-                    <span className="rounded-full bg-warning-100 px-2 py-0.5 text-[11px] font-semibold text-warning-700">Soon</span>
+                    <span className="rounded-full bg-warning-100 px-2 py-0.5 text-xs font-semibold text-warning-700">Soon</span>
                   </p>
                   <p className="mt-0.5 text-sm leading-relaxed text-neutral-600">By bank, mobile wallet, and cash pickup. Crypto payouts reach any wallet worldwide today.</p>
                 </div>
@@ -1015,8 +1033,9 @@ const Home = () => {
             <div className="grid gap-7 border-t border-neutral-200 pt-10 text-center lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:text-left">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-600 mb-3">Our investors</p>
-                <h2 className="text-2xl lg:text-3xl font-display font-bold text-neutral-900 leading-tight tracking-[-0.02em]">Backed by leading investors.</h2>
-                <p className="mx-auto mt-2 max-w-md text-neutral-600 leading-relaxed lg:mx-0">Global funds and industry veterans who share our belief in the future of payments.</p>
+                <h2 className="text-2xl lg:text-3xl font-display font-bold text-neutral-900 leading-tight tracking-[-0.02em]">Backed by global funds and fintech operators.</h2>
+                {/* Named, not described: the funds beside their logos, and the angels by where they built payments */}
+                <p className="mx-auto mt-2 max-w-md text-neutral-600 leading-relaxed lg:mx-0">Founder Collective, Raba Partnership and Digital Currency Group, with angel investors from BVNK, Talos and Hello Group, and formerly of Visa and Revolut.</p>
                 <Link to="/resources/about" className="hidden lg:inline-flex items-center gap-1.5 mt-4 font-semibold text-primary-600 hover:text-primary-700">
                   Meet our investors and angels
                   <ArrowRight className="w-4 h-4" />
@@ -1049,10 +1068,8 @@ const Home = () => {
               intro="What merchants say about taking stablecoin and crypto payments with Ezeebit."
             />
             <div className="w-full lg:col-span-7">
-              <figure className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8">
-                <div className="flex gap-1 mb-4" aria-label="5 stars">
-                  {Array.from({ length: 5 }).map((_, i) => <Star key={i} className="w-4 h-4 text-warning-500 fill-current" />)}
-                </div>
+              {/* The quote speaks for itself, with no rating nobody gave; a new one is read out when the visitor moves to it */}
+              <figure className="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8" aria-live="polite">
                 <blockquote className="text-lg text-neutral-700 leading-relaxed">“{current.content}”</blockquote>
                 <figcaption className="mt-6 flex items-center gap-4">
                   <img src={current.logo} alt="" width={64} height={64} className="w-16 h-16 object-contain !mx-0" />
@@ -1091,9 +1108,10 @@ const Home = () => {
               title={<>Every payment checked,<br />every key split.</>}
               intro="How funds are held, and how every payment is checked before it reaches you."
             />
-            {/* A row each on a phone, the icon beside the words; three across from md */}
-            <div className="home-grid-3">
+            {/* A row each on a phone, the icon beside the words; two across from md and four from lg. The licence leads. */}
+            <div className="home-grid-4">
               {([
+                [Landmark, 'Regulated', FSCA],
                 [Lock, 'Custody', 'Balances held by an FSCA-regulated provider, in MPC wallets on SOC 2 audited infrastructure.'],
                 [ShieldCheck, 'Screening', 'Every payer, payee, and wallet is screened before funds move.'],
                 [BadgeCheck, 'No chargebacks', 'A confirmed payment is final, at a rate locked when it is made.'],
@@ -1110,6 +1128,7 @@ const Home = () => {
             <a href="https://trust.ezeebit.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 mt-6 font-semibold text-primary-600 hover:text-primary-700">
               Trust Centre
               <ArrowRight className="w-4 h-4" />
+              <NewTab />
             </a>
           </div>
         </section>
@@ -1200,42 +1219,42 @@ const Home = () => {
                 >
                   Get started free
                   <ArrowRight className="w-5 h-5 ml-2" />
+                  <NewTab />
                 </a>
               </div>
 
-              {/* Talking first: every way to reach the team, each one a link */}
+              {/* Talking first: the call is this panel's one action, and support's contacts sit quieter beneath it */}
               <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 lg:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary-400 mb-3">Talk to us</p>
                 <h3 className="text-2xl font-display font-bold text-white mb-3">Rather talk it through first?</h3>
                 <p className="text-neutral-300 leading-relaxed mb-6">
                   Best for platforms and enterprises with larger volumes or a custom integration. Bring your use case, and we’ll walk through pay-ins, payouts, and which plan fits.
                 </p>
-                <ul className="divide-y divide-white/10 border-y border-white/10 mb-6">
-                  {CONTACTS.map(({ icon: Icon, label, value, href, hours }) => (
-                    <li key={label}>
-                      <a
-                        href={href}
-                        {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                        className="group flex items-center gap-4 py-3.5"
-                      >
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-primary-400">
-                          <Icon className="w-5 h-5" />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-white font-semibold group-hover:text-primary-300">{value}</span>
-                          <span className="block text-sm text-neutral-400">{label} · {hours}</span>
-                        </span>
-                        <ArrowRight className="w-4 h-4 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-primary-300" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/book-a-call"
-                  className={`${HERO_SECONDARY} w-full`}
-                >
-                  Book a call
+                <Link to={TALK.to} className={`${HERO_SECONDARY} w-full`}>
+                  {TALK.label}
                 </Link>
+                <p className="mt-7 mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">Or reach support</p>
+                <ul className="divide-y divide-white/10">
+                  {CONTACTS.map(({ icon: Icon, label, value, href, hours }) => {
+                    const external = href.startsWith('http')
+                    return (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          className="group flex items-center gap-3 py-2.5 text-sm"
+                        >
+                          <Icon className="w-4 h-4 shrink-0 text-primary-400" aria-hidden="true" />
+                          <span className="min-w-0 flex-1">
+                            <span className="font-medium text-white group-hover:text-primary-300">{value}</span>
+                            <span className="text-neutral-400"> · {label}, {hours}</span>
+                          </span>
+                          {external && <NewTab />}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
               </div>
             </div>
           </div>

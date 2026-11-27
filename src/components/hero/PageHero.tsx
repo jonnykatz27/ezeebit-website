@@ -131,8 +131,9 @@ const PageHero = ({ title, accent, description, actions, trust, visual, children
 
       {trust && (
         <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-neutral-400 ${justify}`}>
+          {/* The icon sits in the line of text, so a label that wraps keeps it beside its first word, centred or not */}
           {trust.map((t) => (
-            <div key={t.label} className="flex items-center gap-1.5 [&>svg]:w-4 [&>svg]:h-4 [&>svg]:text-primary-400">
+            <div key={t.label} className="[&>svg]:inline-block [&>svg]:w-4 [&>svg]:h-4 [&>svg]:mr-1.5 [&>svg]:align-[-0.2em] [&>svg]:text-primary-400">
               {t.icon}
               {t.label}
             </div>

@@ -1,9 +1,11 @@
 import {
-  ArrowDownLeft, ArrowUpRight, Ban, Building2, Clock, Globe, Layers, Lock, Plug, Printer, QrCode,
-  Receipt, RefreshCw, ShieldCheck, SlidersHorizontal, UserCheck, Users, Wallet, Zap,
+  ArrowDownLeft, ArrowUpRight, Ban, Building2, CandlestickChart, Clock, Gamepad2, Globe, Layers, Lock, Plug, Printer, QrCode,
+  Receipt, RefreshCw, Scale, ShieldCheck, ShoppingCart, SlidersHorizontal, Smartphone, Store, UserCheck, Users, Wallet, Workflow, Zap,
+  type LucideIcon,
 } from 'lucide-react'
 import type { Feature, Step } from '../components/PayFlowSections'
 import { SUNBET, type CaseStudy } from './caseStudies'
+import { FSCA_LINE } from './faqSchema'
 
 /**
  * The Solutions pages: one per kind of business, each a page at
@@ -34,7 +36,13 @@ type Base = {
   /** A live customer, where there is a story we can tell, shown in full. */
   caseStudy?: { title: string; intro: string; study: CaseStudy }
   /** The heading over the page's closing call to action, in the solution's own words. */
-  cta?: string
+  cta: string
+  /**
+   * The line under that heading, where the default for its buttons does not
+   * fit: by default a page that leads with a call is asked about its
+   * platform, and one that leads with sign-up is offered both.
+   */
+  ctaLine?: string
 }
 
 /** What sits beside a solution's steps: one of the live demos, or the merchant tree a gateway builds. */
@@ -77,7 +85,11 @@ export type Solution = Base &
   )
 
 const SIGNUP = { label: 'Get started free', to: 'https://merchant.ezeebit.com/#/signup' }
-const TALK = { label: 'Talk to the team', to: '/book-a-call' }
+/** The site's one label for a call with the team, wherever it appears. */
+export const TALK = { label: 'Talk to the team', to: '/book-a-call' }
+
+/** The regulatory sentence, word for word as approved (the one FAQ structured data allows): every page that states it uses this. */
+export const FSCA = FSCA_LINE
 
 const SETTLE = 'Settle the same day, in ZAR, KES, NGN, or USD, or in stablecoin.'
 
@@ -87,7 +99,7 @@ export const SOLUTIONS: Solution[] = [
     name: 'Gaming and betting',
     group: 'platforms',
     nav: 'Crypto deposits and stablecoin withdrawals',
-    card: 'Instant crypto deposits and stablecoin withdrawals.',
+    card: 'Crypto deposits and stablecoin withdrawals for players.',
     seo: {
       title: 'Crypto deposits for gaming and betting',
       description: 'Let players deposit in crypto and withdraw winnings in stablecoin, with no chargebacks. Ezeebit is live in South Africa, Kenya, and Nigeria.',
@@ -95,7 +107,7 @@ export const SOLUTIONS: Solution[] = [
     hero: {
       title: 'Crypto deposits for',
       accent: 'gaming and betting.',
-      description: 'Players deposit from the wallet or exchange their money already sits in, and withdraw winnings in stablecoin. You never hold crypto, and a confirmed deposit can never be charged back.',
+      description: 'Players deposit from the wallet or exchange their money already sits in, and withdraw winnings in stablecoin. You never have to hold crypto, and a confirmed deposit can never be charged back.',
     },
     visual: 'platforms',
     primary: TALK,
@@ -104,7 +116,7 @@ export const SOLUTIONS: Solution[] = [
       { icon: ArrowDownLeft, title: 'Take deposits without holding crypto', body: 'Players pay in crypto or stablecoin. Each deposit is hedged the moment it lands, so you credit a fixed amount and never carry the asset.' },
       { icon: ArrowUpRight, title: 'Pay winnings in stablecoin', body: "Fund payouts from your fiat balance. We reserve the amount, convert it, and send the stablecoin to the player's wallet." },
       { icon: SlidersHorizontal, title: 'Choose your exposure', body: `${SETTLE} How much crypto you hold is up to you.` },
-      { icon: ShieldCheck, title: 'We handle the rest', body: 'Ezeebit is regulated by the FSCA and takes care of KYC and AML, the Travel Rule, address screening, hedging, and on-chain settlement.' },
+      { icon: ShieldCheck, title: 'We handle the rest', body: `${FSCA} We take care of KYC and AML, the Travel Rule, address screening, hedging, and on-chain settlement.` },
     ],
     flows: {
       why: {
@@ -149,10 +161,11 @@ export const SOLUTIONS: Solution[] = [
       { question: 'How do players withdraw?', answer: 'You create a payout in your own currency. The player opens the payout link, adds their own wallet, and receives USDT, usually within minutes.' },
     ],
     caseStudy: {
-      title: 'Live with regulated operators',
+      title: 'Live with a regulated operator',
       intro: 'Sunbet takes its crypto deposits through Ezeebit.',
       study: SUNBET,
     },
+    cta: 'Add crypto to your cashier',
   },
   {
     slug: 'trading-and-investment',
@@ -221,7 +234,7 @@ export const SOLUTIONS: Solution[] = [
       { icon: Users, title: 'Sub-merchants through the API', body: 'Create, read, and remove sub-merchants from your own systems, with no manual onboarding.' },
       { icon: Layers, title: 'Their own stores and history', body: 'Each merchant has its own stores, fees, and transaction history, kept apart from the rest.' },
       { icon: Globe, title: 'Every channel', body: 'In store, online checkout, and platform deposits all open the same checkout.' },
-      { icon: ShieldCheck, title: 'Compliance handled', body: 'KYC and KYB, AML, address screening, and the Travel Rule are handled by Ezeebit, which is regulated by the FSCA as a Crypto Asset Service Provider.' },
+      { icon: ShieldCheck, title: 'Compliance handled', body: `${FSCA} KYC and KYB, AML, address screening, and the Travel Rule are handled for you.` },
     ],
     why: 'Crypto as one more rail on your gateway',
     how: 'From onboarding a merchant to settlement',
@@ -241,7 +254,7 @@ export const SOLUTIONS: Solution[] = [
     faqs: [
       { question: 'How do we onboard our merchants?', answer: 'Create each one as a sub-merchant through the API. Each gets its own stores, fees, and transaction history.' },
       { question: 'Can our merchants take payments in store?', answer: 'Yes. In store, online checkout, and platform deposits all open the same Ezeebit checkout.' },
-      { question: 'What does it cost?', answer: 'Platforms get volume pricing, based on their volumes. Book a call and we will put a price together.' },
+      { question: 'What does it cost?', answer: 'Pricing for platforms is set by volume. Book a call and we will put a price together.' },
     ],
   },
   {
@@ -265,7 +278,7 @@ export const SOLUTIONS: Solution[] = [
     points: [
       { icon: ArrowDownLeft, title: 'Top up from anywhere', body: 'On-chain from any wallet, 700+ wallets through WalletConnect, and straight from Luno, VALR, and Binance.' },
       { icon: ArrowUpRight, title: 'Cash out in stablecoin', body: 'Users withdraw USDT to their own wallet, usually within minutes, at any hour.' },
-      { icon: Wallet, title: 'A USDT wallet for every user', body: 'Customer accounts give each user a USDT wallet under your account, with instant, free transfers between your wallet and theirs.' },
+      { icon: Wallet, title: 'A USDT wallet for every user', body: 'Customer accounts give each user a USDT wallet under your account, and you can move funds between your wallet and theirs.' },
       { icon: ShieldCheck, title: 'Screened and compliant', body: 'Addresses are screened before funds move, with the Travel Rule applied.' },
     ],
     why: 'Crypto as a first-class way in and out',
@@ -275,7 +288,7 @@ export const SOLUTIONS: Solution[] = [
     steps: [
       { title: 'Open a wallet per user', body: 'One API call, with your own customer ID.' },
       { title: 'They top up', body: 'Deposits to their addresses on Tron, Ethereum, BSC, or Solana are credited to them.' },
-      { title: 'Move funds instantly', body: 'Book transfers between your wallet and theirs are instant, with no fee.' },
+      { title: 'Move funds between wallets', body: 'A book transfer moves funds between your wallet and theirs, within your account.' },
       { title: 'They cash out', body: 'To a whitelisted address, screened before it goes.' },
     ],
     products: [
@@ -406,7 +419,8 @@ export const SOLUTIONS: Solution[] = [
     why: 'Payouts without the admin',
     how: 'From payout to reconciliation',
     demo: 'payout',
-    cta: 'Pay your sellers in stablecoin',
+    cta: 'Add stablecoin payouts to your marketplace',
+    ctaLine: 'Tell us how you pay your sellers, and we will scope the integration with you.',
     steps: [
       { title: 'Create the payout', body: 'In your own currency, through the API.' },
       { title: 'Send the link', body: 'The recipient chooses the network and adds their own wallet.' },
@@ -445,11 +459,12 @@ export const SOLUTIONS: Solution[] = [
       { icon: Lock, title: 'A firm price', body: 'Locked when you accept the quote, without moving the market.' },
       { icon: UserCheck, title: 'A named dealer', body: 'A dedicated dealer handles every trade, from quote to settlement.' },
       { icon: Zap, title: 'Same-day settlement', body: 'Settle the same day in ZAR, KES, NGN, or USD.' },
-      { icon: ShieldCheck, title: 'Regulated', body: 'Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664.' },
+      { icon: ShieldCheck, title: 'Regulated', body: FSCA },
     ],
     why: 'What the desk gives you',
     how: 'From quote to settlement',
     cta: 'Ask the desk for a quote',
+    ctaLine: 'Tell the desk what you want to buy or sell, and get a firm price for the full size.',
     steps: [
       { title: 'Ask for a quote', body: 'Tell the desk what you want to buy or sell.' },
       { title: 'Get a firm price', body: 'From your dealer, for the full size.' },
@@ -469,5 +484,17 @@ export const SOLUTIONS: Solution[] = [
 ]
 
 export const solutionPath = (s: Solution) => `/solutions/${s.slug}`
+
+/** The icon each solution's card carries, by slug: the same on the homepage and on Platforms. */
+export const SOLUTION_ICONS: Record<string, LucideIcon> = {
+  'gaming-and-betting': Gamepad2,
+  'trading-and-investment': CandlestickChart,
+  'payment-gateways': Workflow,
+  'wallets-and-neobanks': Smartphone,
+  'online-stores': ShoppingCart,
+  'shops-and-hospitality': Store,
+  marketplaces: Users,
+  'large-trades': Scale,
+}
 export const findSolution = (slug: string | undefined) => SOLUTIONS.find((s) => s.slug === slug)
 

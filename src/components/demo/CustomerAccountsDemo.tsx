@@ -19,7 +19,7 @@ import { Plus } from 'lucide-react'
  * wallet per customer under the merchant's account, opened with the
  * merchant's own customer ID; deposit addresses on Tron, Ethereum, BSC and
  * Solana, with Ethereum and BSC sharing one; deposits credited to the
- * customer; instant, no-fee book transfers from the merchant's USDT wallet;
+ * customer; book transfers from the merchant's USDT wallet;
  * conversions from a customer account into the merchant's own fiat wallet;
  * withdrawals to whitelisted addresses, held until they complete; frozen
  * accounts that receive deposits but can't move funds; and a ledger with the
@@ -35,6 +35,8 @@ const T = {
   input: '#e5e7eb',
   panel: '#e9f2ff',
   primary: '#0074e3',
+  /** Ezeebit Blue Dark, for a link set on the blue panel, where primary reads at 4:1 */
+  primaryDark: '#00509e',
   green: '#216e4e',
   greenBg: '#dcfff1',
 }
@@ -202,7 +204,7 @@ export default function CustomerAccountsDemo({ compact = false }: { compact?: bo
     }))
     setMerchant((m) => m - SEND)
     flash(id)
-    say('Sent instantly, with no fee')
+    say("Sent to the customer's wallet")
   }
   /** A conversion quotes the customer's USDT against rand and pays the rand into the merchant's own fiat wallet. */
   const convert = () => {
@@ -299,10 +301,10 @@ export default function CustomerAccountsDemo({ compact = false }: { compact?: bo
         {account.frozen
           ? "Frozen: it still receives deposits, but can't send or withdraw"
           : !account.whitelist
-            ? 'Sends come from your USDT wallet, instantly and free. Whitelist an address before this account can withdraw.'
+            ? 'Sends come from your USDT wallet. Whitelist an address before this account can withdraw.'
             : available(account) < WITHDRAW
               ? `Withdrawals go to ${account.whitelist.label}, a whitelisted address. Send funds first: a withdrawal needs ${WITHDRAW} USDT available.`
-              : `Sends come from your USDT wallet, free. Converting pays rand into your fiat wallet. Withdrawals go to ${account.whitelist.label}.`}
+              : `Sends come from your USDT wallet. Converting pays rand into your fiat wallet. Withdrawals go to ${account.whitelist.label}.`}
       </p>
 
       <div className="mt-4">
@@ -336,7 +338,7 @@ export default function CustomerAccountsDemo({ compact = false }: { compact?: bo
                 say('Address copied')
               }}
               className="mt-1.5 flex items-center gap-1 text-[12px] font-semibold"
-              style={{ color: T.primary }}
+              style={{ color: T.primaryDark }}
             >
               <img src="/portal/copy.svg" alt="" width={14} height={14} />
               Copy

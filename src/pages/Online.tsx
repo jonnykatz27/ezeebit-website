@@ -198,7 +198,8 @@ const Online = () => {
                           rel="noopener noreferrer"
                           className="btn-primary flex items-center justify-center w-full sm:w-auto"
                         >
-                          Get Started
+                          Get started
+                          <span className="sr-only"> (opens in a new tab)</span>
                         </a>
                       ) : (
                         <button className="btn-primary flex items-center justify-center opacity-50 cursor-not-allowed w-full sm:w-auto" disabled>

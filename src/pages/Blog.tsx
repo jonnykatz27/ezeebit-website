@@ -7,6 +7,7 @@ import {
 import SEO from '../components/SEO'
 import PageHero, { HeroSearch, HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
 
 /**
  * A post's date as the post itself shows it, "November 10, 2026". The locale
@@ -65,7 +66,7 @@ const Blog = () => {
     },
     {
       id: 'most-comprehensive-crypto-payment-gateway-africa',
-      title: "Africa's most comprehensive crypto checkout",
+      title: "A crypto checkout for Africa that takes any wallet",
       excerpt: "A single integration that accepts payments from any wallet, 700+ wallets via WalletConnect, and directly from Luno, VALR, and Binance. Merchants settle the same day, in stablecoins or local currency, with zero crypto volatility exposure.",
       author: 'Jonathan Katz',
       date: '2026-05-13',
@@ -164,6 +165,8 @@ const Blog = () => {
   }, [selectedCategory, searchTerm])
 
   const featuredPost = filteredPosts.find(post => post.hero) || filteredPosts.find(post => post.featured) || filteredPosts[0]
+  // The featured post has its own card above, so it is not listed a second time below
+  const gridPosts = featuredPost ? filteredPosts.filter(post => post.id !== featuredPost.id) : filteredPosts
 
   return (
     <>
@@ -185,33 +188,37 @@ const Blog = () => {
         kicker="Blog"
         title="News and insights"
         accent="from Ezeebit"
-        description="Stay updated with the latest news, insights, and tutorials from the world of stablecoin and cryptocurrency payments and African fintech."
+        description="News, product notes and policy updates from Ezeebit, on stablecoin and crypto payments in Africa."
       >
-        <HeroSearch placeholder="Search articles..." value={searchTerm} onChange={setSearchTerm} />
+        <HeroSearch
+          placeholder="Search articles..."
+          value={searchTerm}
+          onChange={setSearchTerm}
+          status={searchTerm.trim() ? `${filteredPosts.length} ${filteredPosts.length === 1 ? 'post' : 'posts'} found` : undefined}
+        />
       </PageHero>
 
-      {/* Categories */}
-      <section className="bg-white border-b border-neutral-200 sticky top-14 lg:top-[4.5rem] z-40">
-        <div className="container-custom">
-          <div className="flex items-center py-3 md:py-4">
-            <div className="flex space-x-2 md:space-x-4 overflow-x-auto">
-              {categories.map((category) => (
+      {/* Categories: the same dark pill bar as the FAQ. On a phone the chips wrap into rows and scroll away with the page, so none sits past the edge; from sm up the strip sticks. */}
+      <section className="bg-white border-b border-neutral-200 sm:sticky sm:top-14 lg:top-[4.5rem] z-40">
+        <div className="container-custom py-3">
+          <div role="group" aria-label="Post category" className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-3xl bg-neutral-950 p-1 sm:flex-nowrap sm:overflow-x-auto sm:rounded-full sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden">
+            {categories.map((category) => {
+              const on = selectedCategory === category.id
+              return (
                 <button
                   key={category.id}
+                  type="button"
+                  aria-pressed={on}
                   onClick={() => setSelectedCategory(category.id)}
-                  className={`flex items-center space-x-1 md:space-x-2 px-3 md:px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap text-sm md:text-base ${
-                    selectedCategory === category.id
-                      ? 'bg-primary-100 text-primary-700'
-                      : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
+                  className={`flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                    on ? 'bg-primary-500 text-white' : 'text-neutral-300 hover:text-white'
                   }`}
                 >
                   <span>{category.name}</span>
-                  <span className="bg-neutral-100 text-neutral-600 px-1.5 md:px-2 py-0.5 rounded-full text-xs">
-                    {category.count}
-                  </span>
+                  <span className={`text-xs font-medium ${on ? 'text-white' : 'text-neutral-400'}`}>{category.count}</span>
                 </button>
-              ))}
-            </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -230,11 +237,11 @@ const Blog = () => {
                   <img
                     src={featuredPost.image}
                     alt={featuredPost.title}
-                    className="w-full h-48 md:h-64 lg:h-full object-cover"
+                    className="w-full h-48 md:h-64 lg:h-full object-contain bg-neutral-950"
                   />
                   {featuredPost.featured && (
                     <div className="absolute top-3 left-3 md:top-4 md:left-4">
-                      <span className="bg-primary-500 text-white px-2 md:px-3 py-1 rounded-full text-xs md:text-sm font-medium">
+                      <span className="bg-neutral-950 text-white px-2 md:px-3 py-1 rounded-full text-xs md:text-sm font-medium">
                         Featured
                       </span>
                     </div>
@@ -256,6 +263,7 @@ const Blog = () => {
                       <h2 className="text-lg md:text-2xl lg:text-3xl font-bold text-neutral-900 mb-3 md:mb-4 hover:text-primary-500 transition-colors cursor-pointer">
                         {featuredPost.title}
                       </h2>
+                      <NewTab />
                     </a>
                   ) : (
                     <Link to={`/blog/${featuredPost.id}`}>
@@ -269,9 +277,12 @@ const Blog = () => {
                   </p>
                   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-semibold text-sm md:text-base">
-                        {featuredPost.author.split(' ').map(n => n[0]).join('')}
-                      </div>
+                      {/* Initials only for a person; a publication such as MyBroadband would show as "M" */}
+                      {featuredPost.author.includes(' ') && (
+                        <div aria-hidden="true" className="w-8 h-8 md:w-10 md:h-10 bg-primary-700 rounded-full flex items-center justify-center text-white font-semibold text-sm md:text-base">
+                          {featuredPost.author.split(' ').map(n => n[0]).join('')}
+                        </div>
+                      )}
                       <div>
                         <div className="font-medium text-neutral-900 text-sm md:text-base">{featuredPost.author}</div>
                         <div className="text-xs md:text-sm text-neutral-500">{featuredPost.category}</div>
@@ -282,19 +293,20 @@ const Blog = () => {
                         href={featuredPost.externalUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary flex items-center justify-center space-x-2 text-sm md:text-base px-4 md:px-6 py-2 md:py-3 w-full sm:w-auto transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                        className="btn-primary flex items-center justify-center space-x-2 text-sm md:text-base px-4 md:px-6 py-2 md:py-3 w-full sm:w-auto"
                         aria-label={`Read the full article about ${featuredPost.title}`}
                       >
-                        <span>Read Full Article</span>
+                        <span>Read the full article</span>
                         <ArrowRight className="w-4 h-4 flex-shrink-0" />
+                        <NewTab />
                       </a>
                     ) : (
                       <Link
                         to={`/blog/${featuredPost.id}`}
-                        className="btn-primary flex items-center justify-center space-x-2 text-sm md:text-base px-4 md:px-6 py-2 md:py-3 w-full sm:w-auto transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                        className="btn-primary flex items-center justify-center space-x-2 text-sm md:text-base px-4 md:px-6 py-2 md:py-3 w-full sm:w-auto"
                         aria-label={`Read the full article about ${featuredPost.title}`}
                       >
-                        <span>Read Full Article</span>
+                        <span>Read the full article</span>
                         <ArrowRight className="w-4 h-4 flex-shrink-0" />
                       </Link>
                     )}
@@ -314,32 +326,36 @@ const Blog = () => {
           </h2>
           {filteredPosts.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-neutral-500 text-lg">No posts found matching your criteria.</p>
+              <p className="text-neutral-600 text-lg">No posts match that search.</p>
+              <p className="mt-1 text-neutral-600">Try a different word, or browse every post.</p>
               <button
+                type="button"
                 onClick={() => { setSelectedCategory('all'); setSearchTerm(''); }}
-                className="mt-4 text-primary-500 hover:text-primary-700 font-medium"
+                className="mt-4 text-primary-600 hover:text-primary-700 font-medium"
               >
                 Clear filters
               </button>
             </div>
-          ) : (
+          ) : gridPosts.length === 0 ? null : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {filteredPosts.map((post) => (
+            {gridPosts.map((post) => (
               <motion.article
                 key={post.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                className="card overflow-hidden group hover:shadow-xl transition-shadow duration-300"
+                className="card overflow-hidden group hover:border-neutral-400 transition-colors duration-300"
               >
                 <div className="relative overflow-hidden bg-neutral-100">
                   <img
                     src={post.image}
                     alt={post.title}
-                    className="w-full h-48 object-contain group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-48 object-contain"
                   />
                   {post.featured && (
                     <div className="absolute top-3 left-3">
-                      <span className="bg-primary-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+                      <span className="bg-neutral-950 text-white px-2 py-1 rounded-full text-xs font-medium">
                         Featured
                       </span>
                     </div>
@@ -361,6 +377,7 @@ const Blog = () => {
                       <h3 className="text-lg font-bold text-neutral-900 mb-2 line-clamp-2 group-hover:text-primary-500 transition-colors cursor-pointer">
                         {post.title}
                       </h3>
+                      <NewTab />
                     </a>
                   ) : (
                     <Link to={`/blog/${post.id}`}>
@@ -374,9 +391,11 @@ const Blog = () => {
                   </p>
                   <div className="flex items-center">
                     <div className="flex items-center space-x-2">
-                      <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-semibold text-xs">
-                        {post.author.split(' ').map(n => n[0]).join('')}
-                      </div>
+                      {post.author.includes(' ') && (
+                        <div aria-hidden="true" className="w-8 h-8 bg-primary-700 rounded-full flex items-center justify-center text-white font-semibold text-xs">
+                          {post.author.split(' ').map(n => n[0]).join('')}
+                        </div>
+                      )}
                       <div>
                         <div className="text-sm font-medium text-neutral-900">{post.author}</div>
                         <div className="text-xs text-neutral-500">{post.category}</div>
@@ -393,6 +412,7 @@ const Blog = () => {
                     >
                       Read More
                       <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                      <NewTab />
                     </a>
                   ) : (
                     <Link
@@ -420,20 +440,21 @@ const Blog = () => {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">
-              Ready to accept stablecoin and crypto payments?
+              Start with Ezeebit
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Join the merchants featured in our stories. Get started in minutes with no setup fees.
+              Sign up and go live on your own, or talk to the team about your platform. There are no setup fees.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="https://merchant.ezeebit.com/#/signup"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={HERO_PRIMARY}
               >
-                Get started
+                Get started free
                 <ArrowRight className="w-5 h-5 ml-2" />
+                <NewTab />
               </a>
               <Link to="/book-a-call" className={HERO_SECONDARY}>
                 Talk to the team

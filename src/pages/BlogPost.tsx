@@ -1,13 +1,13 @@
 import { motion } from '../lib/motion'
 import { Link, useParams } from 'react-router-dom'
-import {
-  Calendar, Clock, ArrowLeft, Twitter, Linkedin,
-  Mail, Tag
-} from 'lucide-react'
+import { Twitter, Linkedin, Mail } from 'lucide-react'
 import SEO from '../components/SEO'
 import DarkBackdrop from '../components/DarkBackdrop'
+import HeroBackdrop from '../components/hero/HeroBackdrop'
 import { ORG_ID, absoluteUrl, canonicalUrl } from '../lib/schema'
 import { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
+import NewTab from '../components/NewTab'
+import { TALK } from '../lib/solutions'
 
 /* ---------- Restricted wallets and platforms ---------- */
 
@@ -246,7 +246,7 @@ const restrictedWalletsContent = (
 const SUNBET_FAQS: { q: string; a: string }[] = [
             {
               q: 'How is a crypto deposit different from a crypto checkout?',
-              a: 'A checkout pays a merchant a fixed amount for goods. A deposit funds the paying user\'s own account, so every payment must be attributed to a specific account and credited to their balance in real time, then reconciled to an auditable ledger. The attribution, instant crediting, and compliance controls are what make deposits harder.'
+              a: 'A checkout pays a merchant a fixed amount for goods. A deposit funds the paying user\'s own account, so every payment must be attributed to a specific account and credited to their balance as soon as it is final, then reconciled to an auditable ledger. The attribution, crediting, and compliance controls are what make deposits harder.'
             },
             {
               q: 'Which wallets and exchanges can users deposit from?',
@@ -254,15 +254,15 @@ const SUNBET_FAQS: { q: string; a: string }[] = [
             },
             {
               q: 'How fast is the user credited?',
-              a: 'In seconds. Ezeebit confirms finality on the relevant network and fires a signed callback to the platform the moment the deposit is final, so the user\'s balance updates almost immediately.'
+              a: 'As soon as the deposit is final. Ezeebit confirms finality on the relevant network and fires a signed callback to the platform the moment it is, so the user\'s balance updates then.'
             },
             {
               q: 'Does the platform carry any crypto price risk?',
-              a: 'No. The fiat value of each deposit is locked at the moment of payment and hedged instantly. The platform receives a fixed amount, settled the same day, in stablecoin or local currency.'
+              a: 'No. The fiat value of each deposit is locked and hedged at the moment of payment. The platform receives a fixed amount, settled the same day, in stablecoin or local currency.'
             },
             {
               q: 'Is this compliant for a regulated operator?',
-              a: 'Yes. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664, and operates with FIC compliance, POPIA compliance, and Travel Rule infrastructure — with KYC, AML, and source-of-funds controls applied to deposits.'
+              a: 'Yes. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. It operates with FIC compliance, POPIA compliance, and Travel Rule infrastructure, with KYC, AML, and source-of-funds controls applied to deposits.'
             },
             {
               q: 'Can this be used for platforms other than iGaming?',
@@ -277,11 +277,11 @@ const CHECKOUT_FAQS: { q: string; a: string }[] = [
             },
             {
               q: 'How fast is settlement?',
-              a: 'The same day. Stablecoin settles within minutes, and fiat (ZAR, KES, NGN or USD) reaches the merchant\'s bank account the same day.'
+              a: 'The same day, in local currency (ZAR, KES, NGN or USD) or in stablecoin.'
             },
             {
               q: 'What happens if the crypto price moves between payment and settlement?',
-              a: 'Nothing for the merchant. Ezeebit locks the rate at the point of sale and hedges the position instantly. The merchant always receives 100% of the agreed sale value.'
+              a: 'Nothing for the merchant. Ezeebit locks the rate at the point of sale and hedges the position at the moment of payment, so the merchant receives the agreed sale value at the locked rate.'
             },
             {
               q: 'Do I need to hold any crypto?',
@@ -289,11 +289,11 @@ const CHECKOUT_FAQS: { q: string; a: string }[] = [
             },
             {
               q: 'Is Ezeebit regulated?',
-              a: 'Yes. Ezeebit (Ezee Solutions Group Pty Ltd) is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. The company is FIC compliant, POPIA compliant, and operates under Travel Rule infrastructure.'
+              a: 'Yes. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. The company is FIC compliant, POPIA compliant, and operates under Travel Rule infrastructure.'
             },
             {
               q: 'What does it cost?',
-              a: '1% per transaction or lower depending on volume (excluding VAT). The same rate applies across Ezeebit Pay, ePOS, Checkout, and API. Roughly 68% cheaper than card processing. No setup fees. No chargebacks.'
+              a: '1% per transaction or lower depending on volume (excluding VAT). The same rate applies across Ezeebit Pay, ePOS, Checkout, and API. No setup fees. No chargebacks.'
             },
             {
               q: 'How long does integration take?',
@@ -348,7 +348,7 @@ const blogPostsData: Record<string, {
     content: (
       <>
         <p className="text-lg font-semibold text-neutral-900 mb-8">
-          Sunbet — South Africa's sports betting and online casino platform, and a subsidiary of JSE-listed Sun International — is now one of the first online gaming operators in the country to accept crypto deposits. Players fund their accounts in seconds, directly from any crypto wallet, and Sunbet receives clean, reconciled funds with zero exposure to crypto prices. Ezeebit built the rail that makes it work.
+          Sunbet — South Africa's sports betting and online casino platform, and a subsidiary of JSE-listed Sun International — is now one of the first online gaming operators in the country to accept crypto deposits. Players fund their accounts directly from any crypto wallet, and Sunbet receives clean, reconciled funds with zero exposure to crypto prices. Ezeebit built the rail that makes it work.
         </p>
 
         <p className="text-lg text-neutral-600 mb-8">
@@ -382,7 +382,7 @@ const blogPostsData: Record<string, {
           </div>
           <div className="bg-neutral-50 p-6 rounded-lg">
             <h3 className="text-[1.375rem] font-semibold text-neutral-900 mb-2">Real-time crediting</h3>
-            <p className="text-neutral-700 text-sm">Ezeebit watches the relevant chains, applies the right confirmation rules per network, and fires a signed callback to Sunbet the instant a deposit is final — so the player's balance updates in seconds, not minutes.</p>
+            <p className="text-neutral-700 text-sm">Ezeebit watches the relevant chains, applies the right confirmation rules per network, and fires a signed callback to Sunbet as soon as a deposit is final, so the player's balance updates then.</p>
           </div>
           <div className="bg-neutral-50 p-6 rounded-lg">
             <h3 className="text-[1.375rem] font-semibold text-neutral-900 mb-2">Idempotency & reconciliation</h3>
@@ -406,15 +406,15 @@ const blogPostsData: Record<string, {
 
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li><strong>On-chain from any wallet:</strong> the player scans a QR code and sends from any self-custody or mobile wallet — Trust Wallet, MetaMask, Ledger, Phantom, and the rest — across Bitcoin, Ethereum, TRON, BSC, and Solana.</li>
-          <li><strong>700+ wallets via WalletConnect:</strong> the player taps "deposit with crypto", their wallet opens automatically, and the transaction signs and broadcasts in seconds.</li>
-          <li><strong>Exchange Pay — Luno, VALR, Binance:</strong> players who keep balances on a local exchange deposit straight from inside the exchange app. The transfer is internal, instant, and free of on-chain fees.</li>
+          <li><strong>700+ wallets via WalletConnect:</strong> the player taps "deposit with crypto", their wallet opens automatically, and they sign and broadcast the transaction there.</li>
+          <li><strong>Exchange Pay — Luno, VALR, Binance:</strong> players who keep balances on a local exchange deposit straight from inside the exchange app. The transfer is internal to the exchange.</li>
         </ul>
 
         <p>
           A player no longer has to off-ramp to a bank account and wait for an EFT, or hope a card deposit clears. They fund directly from wherever their money already lives.
         </p>
 
-        <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Instant crediting, zero volatility for the platform</h2>
+        <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Credited when final, zero volatility for the platform</h2>
 
         <p className="mb-4">
           A deposit rail is only useful if the platform receives dependable, spendable funds. Every deposit is hedged at the point of payment, and the platform chooses how it wants to be settled:
@@ -422,7 +422,7 @@ const blogPostsData: Record<string, {
 
         <ul className="list-disc pl-6 mb-4 space-y-2">
           <li><strong>Fiat (ZAR, KES, NGN, USD), same day:</strong> funds land in the platform's bank account the same day, at the rate locked when the player deposited. No crypto ever touches the balance sheet.</li>
-          <li><strong>Stablecoins (USDT or USDC), same day:</strong> settlement within minutes, for platforms running dollar-pegged treasury or operating across multiple markets.</li>
+          <li><strong>Stablecoins (USDT or USDC), same day:</strong> settled in stablecoin, for platforms running dollar-pegged treasury or operating across multiple markets.</li>
         </ul>
 
         <p>
@@ -436,11 +436,11 @@ const blogPostsData: Record<string, {
         </p>
 
         <p className="mb-4">
-          Funding a regulated gambling account raises the bar above a normal payment. Ezeebit (Ezee Solutions Group Pty Ltd) is regulated by the Financial Sector Conduct Authority as a Crypto Asset Service Provider under the FAIS Act, FSP No. 53664, and operates with FIC compliance, POPIA compliance, and Travel Rule infrastructure.
+          Funding a regulated gambling account raises the bar above a normal payment. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. It operates with FIC compliance, POPIA compliance, and Travel Rule infrastructure.
         </p>
 
         <p>
-          That means deposits arrive with the KYC, AML, and source-of-funds controls a regulated operator needs already applied — not bolted on afterwards — while the player still gets a frictionless, any-wallet, seconds-to-credit experience. The innovation lives in the customer flow; the compliance lives in the rail underneath it. Neither was compromised to ship the other.
+          That means deposits arrive with the KYC, AML, and source-of-funds controls a regulated operator needs already applied — not bolted on afterwards — while the player still gets a frictionless, any-wallet experience. The innovation lives in the customer flow; the compliance lives in the rail underneath it. Neither was compromised to ship the other.
         </p>
 
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">How a deposit works, end to end</h2>
@@ -449,9 +449,9 @@ const blogPostsData: Record<string, {
           {[
             { step: '01', text: 'The player selects "deposit with crypto" in their Sunbet account and is issued a deposit request tied to their user ID.' },
             { step: '02', text: 'They choose how to pay: on-chain from any wallet, via WalletConnect, or directly from Luno, VALR, or Binance.' },
-            { step: '03', text: 'The payment is broadcast or executed instantly, and Ezeebit hedges the crypto at the locked rate.' },
+            { step: '03', text: 'The payment is broadcast or executed, and Ezeebit hedges the crypto at the locked rate.' },
             { step: '04', text: 'Ezeebit confirms finality on the relevant network and attributes the deposit to the correct account.' },
-            { step: '05', text: 'A signed callback credits the player\'s balance in real time — they\'re ready to play in seconds.' },
+            { step: '05', text: 'A signed callback credits the player\'s balance as soon as the deposit is final, and they\'re ready to play.' },
             { step: '06', text: 'Settlement to Sunbet: the same day, in stablecoin or local currency, fully reconciled.' },
           ].map(({ step, text }) => (
             <div key={step} className="flex items-start gap-4">
@@ -474,11 +474,11 @@ const blogPostsData: Record<string, {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
           <div className="bg-neutral-50 p-6 rounded-lg">
             <h3 className="text-[1.375rem] font-semibold text-neutral-900 mb-2">FX &amp; CFD trading platforms</h3>
-            <p className="text-neutral-700 text-sm">Traders top up margin accounts instantly from any wallet, instead of waiting on card deposits or international wires that take days and attract steep fees.</p>
+            <p className="text-neutral-700 text-sm">Traders top up margin accounts from any wallet, instead of waiting on card deposits or international wires that take days and attract steep fees.</p>
           </div>
           <div className="bg-neutral-50 p-6 rounded-lg">
             <h3 className="text-[1.375rem] font-semibold text-neutral-900 mb-2">Stockbroking &amp; investment apps</h3>
-            <p className="text-neutral-700 text-sm">Investors fund brokerage and savings accounts from stablecoins they already hold, with funds credited and ready to allocate in seconds.</p>
+            <p className="text-neutral-700 text-sm">Investors fund brokerage and savings accounts from stablecoins they already hold, with funds credited and ready to allocate once the deposit is final.</p>
           </div>
           <div className="bg-neutral-50 p-6 rounded-lg">
             <h3 className="text-[1.375rem] font-semibold text-neutral-900 mb-2">Neobanks &amp; e-wallets</h3>
@@ -494,12 +494,12 @@ const blogPostsData: Record<string, {
           </div>
           <div className="bg-neutral-50 p-6 rounded-lg">
             <h3 className="text-[1.375rem] font-semibold text-neutral-900 mb-2">Gaming, esports &amp; prepaid wallets</h3>
-            <p className="text-neutral-700 text-sm">Users load in-app balances, prepaid credit, and top-ups instantly — the same any-wallet deposit experience, in any app.</p>
+            <p className="text-neutral-700 text-sm">Users load in-app balances, prepaid credit, and top-ups with the same any-wallet deposit experience, in any app.</p>
           </div>
         </div>
 
         <p>
-          Wherever users need to put money <em>into</em> an account, the same coverage, instant crediting, compliance, and stable settlement apply.
+          Wherever users need to put money <em>into</em> an account, the same coverage, crediting, compliance, and stable settlement apply.
         </p>
 
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Why this matters now</h2>
@@ -509,7 +509,7 @@ const blogPostsData: Record<string, {
         </p>
 
         <p>
-          For any platform that takes deposits, that's a funding channel that's faster, cheaper, and final — and that reaches users traditional rails leave out. Sunbet is the first iGaming operator in the country to switch it on.
+          For any platform that takes deposits, that's a funding channel that's final, and that reaches users traditional rails leave out. Sunbet is one of the first iGaming operators in the country to switch it on.
         </p>
 
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Get started</h2>
@@ -523,7 +523,7 @@ const blogPostsData: Record<string, {
         </ul>
 
         <p>
-          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to the team</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly</a>.
+          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to the team</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly<NewTab /></a>.
         </p>
 
         <hr className="my-12 border-neutral-200" />
@@ -731,7 +731,7 @@ const blogPostsData: Record<string, {
     )
   },
   'most-comprehensive-crypto-payment-gateway-africa': {
-    title: "Africa's most comprehensive crypto checkout",
+    title: "A crypto checkout for Africa that takes any wallet",
     subtitle: "A single integration that accepts payments from any wallet, 700+ wallets via WalletConnect, and directly from Luno, VALR, and Binance — with settlement in local currency or stablecoin, and zero crypto exposure.",
     author: 'Jonathan Katz',
     role: 'COO & Co-Founder of Ezeebit',
@@ -744,7 +744,7 @@ const blogPostsData: Record<string, {
     content: (
       <>
         <p className="text-lg font-semibold text-neutral-900 mb-8">
-          Ezeebit has launched Africa's most comprehensive crypto checkout: a single integration that accepts payments from any wallet, 700+ wallets via WalletConnect, and directly from Luno, VALR, and Binance. Merchants choose whether to settle in stablecoins or local currency, both the same day, with zero exposure to crypto volatility. The product is live across 130+ stores in South Africa, including iStore, Diesel, Le Creuset, and Sunbet.
+          Ezeebit has launched a crypto checkout for Africa: a single integration that accepts payments from any wallet, 700+ wallets via WalletConnect, and directly from Luno, VALR, and Binance. Merchants choose whether to settle in stablecoins or local currency, both the same day, with zero exposure to crypto volatility. Merchants taking payments through it include iStore, Diesel, Le Creuset, and Sunbet.
         </p>
 
         <p className="text-lg text-neutral-600 mb-8">
@@ -799,7 +799,7 @@ const blogPostsData: Record<string, {
         <h3 className="text-xl font-semibold text-neutral-900 mt-8 mb-3">700+ wallets via WalletConnect</h3>
 
         <p className="mb-4">
-          For mobile-first crypto holders, Ezeebit supports WalletConnect, the open protocol that links to over 700 wallets across every major chain. The customer taps "Pay with crypto", their wallet opens automatically, and the payment signs and broadcasts in seconds.
+          For mobile-first crypto holders, Ezeebit supports WalletConnect, the open protocol that links to over 700 wallets across every major chain. The customer taps "Pay with crypto", their wallet opens automatically, and they sign and broadcast the payment there.
         </p>
 
         <p>
@@ -819,7 +819,7 @@ const blogPostsData: Record<string, {
         </ul>
 
         <p>
-          The customer pays from inside their exchange app. The transfer is internal to the exchange, instant, and free of on-chain fees. This single integration covers a meaningful chunk of the country's crypto-holding population without asking anyone to learn anything new.
+          The customer pays from inside their exchange app. The transfer is internal to the exchange. This single integration covers a meaningful chunk of the country's crypto-holding population without asking anyone to learn anything new.
         </p>
 
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Settlement on your terms, never volatile</h2>
@@ -829,7 +829,7 @@ const blogPostsData: Record<string, {
         </p>
 
         <p className="mb-4">
-          Every Ezeebit transaction is hedged at the point of sale. The moment a customer pays, the fiat value is locked. Merchants receive 100% of the sale value regardless of what happens to crypto prices in the seconds, minutes, or days that follow.
+          Every Ezeebit transaction is hedged at the point of sale. The moment a customer pays, the fiat value is locked. Merchants receive the agreed sale value at the locked rate, regardless of what happens to crypto prices afterwards.
         </p>
 
         <h3 className="text-xl font-semibold text-neutral-900 mt-6 mb-3">Fiat (ZAR, KES, NGN, USD), same day</h3>
@@ -845,7 +845,7 @@ const blogPostsData: Record<string, {
         <h3 className="text-xl font-semibold text-neutral-900 mt-6 mb-3">Stablecoins (USDT or USDC), same day</h3>
 
         <p>
-          Some merchants prefer to receive payouts in stablecoins, particularly those operating across multiple African markets or running treasury in dollar-pegged assets. Settlement is instant. Funds land in the merchant's nominated wallet within minutes of the customer's payment.
+          Some merchants prefer to receive payouts in stablecoins, particularly those operating across multiple African markets or running treasury in dollar-pegged assets. Settlement is the same day, and funds land in the merchant's nominated wallet.
         </p>
 
         <h3 className="text-xl font-semibold text-neutral-900 mt-6 mb-3">Zero volatility exposure</h3>
@@ -857,11 +857,11 @@ const blogPostsData: Record<string, {
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Regulated infrastructure, not a workaround</h2>
 
         <p className="mb-4">
-          Ezeebit (Ezee Solutions Group Pty Ltd) is regulated by the Financial Sector Conduct Authority as a Crypto Asset Service Provider under the FAIS Act, FSP No. 53664. The company is FIC compliant, POPIA compliant, and operates under Travel Rule infrastructure.
+          Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, FSP No. 53664. The company is FIC compliant, POPIA compliant, and operates under Travel Rule infrastructure.
         </p>
 
         <p>
-          The merchant base reflects what regulated, production-grade infrastructure attracts: iStore (Apple Premium Reseller), Diesel, Amiri, Le Creuset, Goodman Gallery, Tintswalo Lodges, Luxity, The Scoin Shop, and Sunbet. The platform has processed over 40,000 transactions across 130+ live stores to date.
+          The merchant base reflects what regulated, production-grade infrastructure attracts: iStore (Apple Premium Reseller), Diesel, Amiri, Le Creuset, Goodman Gallery, Tintswalo Lodges, Luxity, The Scoin Shop, and Sunbet.
         </p>
 
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">How a payment works, end to end</h2>
@@ -870,7 +870,7 @@ const blogPostsData: Record<string, {
           {[
             { step: '01', text: 'The customer initiates payment by scanning a QR code at the till or selecting "Pay with crypto" at online checkout.' },
             { step: '02', text: 'The customer chooses how to pay: on-chain from any wallet, via WalletConnect, or directly from Luno, VALR, or Binance.' },
-            { step: '03', text: 'The transaction is broadcast or executed instantly.' },
+            { step: '03', text: 'The transaction is broadcast or executed.' },
             { step: '04', text: 'Ezeebit detects the payment and hedges the crypto at the locked rate.' },
             { step: '05', text: 'The merchant sees the payment confirmed in real time on the Merchant Portal.' },
             { step: '06', text: 'Settlement: the same day, in stablecoin or in fiat (ZAR, KES, NGN or USD) to the merchant\'s bank account.' },
@@ -889,7 +889,7 @@ const blogPostsData: Record<string, {
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">What it costs</h2>
 
         <p>
-          1% per transaction or lower depending on volume, excluding VAT. The same rate applies across Ezeebit Pay, ePOS, Checkout, and API. That's roughly 68% cheaper than the standard 2–3.5% on card processing. No setup fees, and no chargebacks — blockchain payments are final.
+          1% per transaction or lower depending on volume, excluding VAT. The same rate applies across Ezeebit Pay, ePOS, Checkout, and API. No setup fees, and no chargebacks — blockchain payments are final.
         </p>
 
         <h2 className="text-2xl font-bold text-neutral-900 mt-10 mb-4">Why this matters now</h2>
@@ -913,12 +913,12 @@ const blogPostsData: Record<string, {
         <ul className="list-disc pl-6 mb-6 space-y-2">
           <li><strong>Ezeebit Pay:</strong> static QR code, deployable on day one, no hardware required</li>
           <li><strong>ePOS:</strong> Android POS hardware with integrated crypto acceptance</li>
-          <li><strong>Checkout:</strong> native plugins for Shopify (only African crypto Shopify Payments Platform partner), WooCommerce, and more</li>
+          <li><strong>Checkout:</strong> a native plugin for Shopify, plugins for WooCommerce and Magento built to order, and the API</li>
           <li><strong>REST API:</strong> for custom integrations with existing systems</li>
         </ul>
 
         <p>
-          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to the team</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly</a>.
+          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to the team</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly<NewTab /></a>.
         </p>
 
         <hr className="my-12 border-neutral-200" />
@@ -1104,10 +1104,10 @@ const BlogPost = () => {
         className="pt-20 min-h-screen flex items-center justify-center"
       >
         <div className="text-center">
-          <h1 className="text-3xl font-bold text-neutral-900 mb-4">Post Not Found</h1>
+          <h1 className="text-3xl font-bold text-neutral-900 mb-4">Post not found</h1>
           <p className="text-neutral-600 mb-8">The blog post you're looking for doesn't exist.</p>
           <Link to="/resources/blog" className="btn-primary">
-            Back to Blog
+            Back to the blog
           </Link>
         </div>
         </motion.div>
@@ -1171,47 +1171,36 @@ const BlogPost = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="pt-14 lg:pt-[4.5rem]"
-    >
-      <section className="bg-white border-b border-neutral-100">
-        <div className="container-custom py-4">
-          {/* The article's column, so the link lines up with the headline under it */}
-          <Link
-            to="/resources/blog"
-            className="max-w-4xl mx-auto flex items-center text-neutral-600 hover:text-primary-600 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to Blog
-          </Link>
-        </div>
-      </section>
-
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-12"
-            >
-              <div className="flex items-center mb-6">
-                <span className="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium flex items-center">
-                  <Tag className="w-4 h-4 mr-1" />
-                  {post.category}
-                </span>
-              </div>
-
-              <h1 className="text-3xl lg:text-5xl font-display font-bold text-neutral-900 mb-6 leading-tight">
+        className="overflow-hidden -mt-20"
+      >
+        {/* The article's header on the same stage as every other page: where it sits, the headline, who and when, share, and the cover */}
+        <section className="relative overflow-hidden pt-[9.5rem] lg:pt-[10.5rem] pb-12 lg:pb-16">
+          <HeroBackdrop glow="side" />
+          <div className="container-custom relative z-10">
+            <div className="max-w-3xl">
+              <p className="hero-kicker text-xs font-semibold uppercase tracking-[0.14em] text-primary-400 mb-4">
+                <Link to="/resources/blog" className="hover:underline">Blog</Link>
+                <span aria-hidden="true"> · </span>
+                {post.category}
+              </p>
+              <h1 className="hero-title font-display font-bold text-white text-3xl lg:text-5xl tracking-[-0.02em] leading-[1.1] [text-wrap:balance] mb-5">
                 {post.title}
               </h1>
-
-              <p className="text-xl text-neutral-600 mb-8 leading-relaxed">
+              <p className="text-lg lg:text-xl text-neutral-300 leading-relaxed mb-8">
                 {post.subtitle}
               </p>
 
-              <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-500 mb-8">
-                <div className="flex items-center">
-                  <Calendar className="w-4 h-4 mr-2" />
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-neutral-400">
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-700 text-sm font-semibold text-white">
+                    {post.author.split(' ').map((n) => n[0]).join('')}
+                  </span>
+                  <span>
+                    <span className="block font-semibold text-neutral-100">{post.author}</span>
+                    {post.role}
+                  </span>
+                </div>
+                <time dateTime={post.date}>
                   {new Date(post.date).toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'long',
@@ -1219,106 +1208,90 @@ const BlogPost = () => {
                     // The date is a day in UTC; read in a zone west of it, it would show the day before
                     timeZone: 'UTC',
                   })}
-                </div>
-                <div className="flex items-center">
-                  <Clock className="w-4 h-4 mr-2" />
-                  {post.readTime}
-                </div>
+                </time>
+                <span>{post.readTime}</span>
               </div>
 
-              <div className="flex items-center mb-8">
-                <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-full flex items-center justify-center text-white font-semibold mr-4">
-                  {post.author.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div>
-                  <div className="font-semibold text-neutral-900">{post.author}</div>
-                  <div className="text-sm text-neutral-500">{post.role}</div>
-                </div>
+              <div className="mt-6 flex items-center gap-1 text-neutral-400">
+                <span className="mr-2 text-sm">Share</span>
+                {([
+                  ['twitter', 'Share on X (opens in a new tab)', Twitter],
+                  ['linkedin', 'Share on LinkedIn (opens in a new tab)', Linkedin],
+                  ['email', 'Share by email', Mail],
+                ] as const).map(([platform, label, Icon]) => (
+                  <button
+                    key={platform}
+                    type="button"
+                    aria-label={label}
+                    onClick={() => handleShare(platform)}
+                    className="flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:text-white"
+                  >
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </button>
+                ))}
               </div>
+            </div>
 
-              <div className="flex items-center space-x-4 mb-8">
-                <span className="text-sm text-neutral-500 mr-2">Share:</span>
-                <button
-                  onClick={() => handleShare('twitter')}
-                  className="p-2 text-neutral-400 hover:text-primary-500 transition-colors"
-                >
-                  <Twitter className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() => handleShare('linkedin')}
-                  className="p-2 text-neutral-400 hover:text-primary-600 transition-colors"
-                >
-                  <Linkedin className="w-5 h-5" />
-                </button>
-                <button
-                  onClick={() => handleShare('email')}
-                  className="p-2 text-neutral-400 hover:text-neutral-600 transition-colors"
-                >
-                  <Mail className="w-5 h-5" />
-                </button>
+            {/* The cover carries the post's own headline and is mostly 16:9, so the box is 16:9 and the image never crops */}
+            <div className="mt-10 max-w-4xl">
+              <div className="aspect-video overflow-hidden rounded-2xl border border-white/10 bg-neutral-950">
+                <img
+                  src={post.image}
+                  alt={post.title}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-full w-full object-contain"
+                />
               </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mb-12"
-            >
-              <img
-                src={post.image}
-                alt={post.title}
-                className="w-full h-auto object-contain rounded-xl shadow-lg"
-              />
-            </motion.div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
+        <section className="section-padding bg-white">
+          <div className="container-custom">
+            {/* Wide blocks in a post (card grids, lists of platforms) keep the full column; running text stops at about 68 characters a line */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="prose prose-lg max-w-none"
+              className="prose prose-lg max-w-4xl"
             >
-              <div className="text-neutral-700 leading-relaxed space-y-6 text-left">
+              {/* space-y-6 sets the gap between blocks; the h2 rules put back the space around a section heading, which space-y-6 flattens to 24px above and none below */}
+              <div className="text-neutral-700 leading-relaxed space-y-6 text-left [&_h2]:!mt-10 [&_h2]:!mb-4 [&_p]:max-w-[68ch] [&_li]:max-w-[68ch]">
                 {post.content}
               </div>
             </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section-padding relative overflow-hidden bg-neutral-950 text-white">
-        <DarkBackdrop glow="left" />
-        <div className="relative container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-2xl font-bold text-white mb-6">
-              Ready to experience Ezeebit?
-            </h2>
-            <p className="mb-8 text-neutral-300">
-              Join the future of stablecoin and cryptocurrency payments and start accepting stablecoin and crypto today.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href="https://merchant.ezeebit.com/#/signup"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={HERO_PRIMARY}
-              >
-                Get started today
-              </a>
-              <Link to="/contact" className={HERO_SECONDARY}>
-                Contact our team
-              </Link>
+        <section className="section-padding relative overflow-hidden bg-neutral-950 text-white">
+          <DarkBackdrop glow="left" />
+          <div className="relative container-custom">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-2xl font-bold text-white mb-6">
+                Start with Ezeebit
+              </h2>
+              <p className="mb-8 text-neutral-300">
+                Sign up and go live on your own, or talk to the team about your platform.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <a
+                  href="https://merchant.ezeebit.com/#/signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={HERO_PRIMARY}
+                >
+                  Get started free
+                  <NewTab />
+                </a>
+                <Link to={TALK.to} className={HERO_SECONDARY}>
+                  {TALK.label}
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
-    </motion.div>
+        </section>
+      </motion.div>
     </>
   )
 }

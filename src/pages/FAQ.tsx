@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { motion } from '../lib/motion'
 import {
   ChevronDown, HelpCircle,
@@ -10,9 +10,12 @@ import SEO from '../components/SEO'
 import PageHero, { HeroSearch, HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
 import { faqPageNode } from '../lib/faqSchema'
+import NewTab from '../components/NewTab'
 
 const FAQ = () => {
-  const [searchTerm, setSearchTerm] = useState('')
+  // /resources/faq?q=refund opens already searched, so the help centre can hand a search over
+  const location = useLocation()
+  const [searchTerm, setSearchTerm] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
   const [activeCategory, setActiveCategory] = useState('all')
   const [openItems, setOpenItems] = useState<string[]>([])
 
@@ -112,7 +115,7 @@ const FAQ = () => {
       id: '14',
       category: 'technical',
       question: 'Can I integrate with my existing e-commerce platform?',
-      answer: 'We have plugins for Shopify, WooCommerce, and Magento. For anything else, our API makes it easy to add stablecoin and crypto payments to any website or application.',
+      answer: 'We have a plugin for Shopify. For WooCommerce, Magento, or any other platform, we can build a plugin with you, or you can use our API to add stablecoin and crypto payments to any website or application.',
       popular: true
     },
     {
@@ -284,10 +287,13 @@ const FAQ = () => {
     if (!highlight.trim()) {
       return text
     }
-    const regex = new RegExp(`(${highlight})`, 'gi')
-    const parts = text.split(regex)
+    // What the visitor types is text, not a pattern: "+27" or "(" would otherwise
+    // reach RegExp as syntax and take the whole page down with a SyntaxError.
+    const escaped = highlight.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const parts = text.split(new RegExp(`(${escaped})`, 'gi'))
+    const wanted = highlight.toLowerCase()
     return parts.map((part, i) =>
-      regex.test(part) ? (
+      part.toLowerCase() === wanted ? (
         <mark key={i} className="bg-warning-200 px-1 rounded">
           {part}
         </mark>
@@ -319,7 +325,12 @@ const FAQ = () => {
         accent="questions"
         description="Find answers to common questions about Ezeebit's cryptocurrency payment solutions. Can't find what you're looking for? Our support team is here to help."
       >
-        <HeroSearch placeholder="Search frequently asked questions..." value={searchTerm} onChange={setSearchTerm} />
+        <HeroSearch
+          placeholder="Search frequently asked questions..."
+          value={searchTerm}
+          onChange={setSearchTerm}
+          status={searchTerm.trim() ? `${filteredFAQs.length} ${filteredFAQs.length === 1 ? 'question' : 'questions'} found` : undefined}
+        />
       </PageHero>
 
       {/* Categories */}
@@ -341,7 +352,7 @@ const FAQ = () => {
                 >
                   {category.icon}
                   <span>{category.name}</span>
-                  <span className={`text-xs font-medium ${on ? 'text-white/80' : 'text-neutral-500'}`}>{category.count}</span>
+                  <span className={`text-xs font-medium ${on ? 'text-white' : 'text-neutral-400'}`}>{category.count}</span>
                 </button>
               )
             })}
@@ -364,20 +375,24 @@ const FAQ = () => {
                   transition={{ delay: index * 0.02 }}
                   className="border-b border-neutral-200"
                 >
-                  <button
-                    type="button"
-                    aria-expanded={openItems.includes(item.id)}
-                    onClick={() => toggleItem(item.id)}
-                    className="w-full py-4 text-left flex items-center justify-between gap-4"
-                  >
-                    <span className="font-medium text-neutral-900 text-left">
-                      {highlightText(item.question, searchTerm)}
-                    </span>
-                    <ChevronDown className={`w-4 h-4 text-neutral-500 flex-shrink-0 transition-transform duration-200 ${
-                      openItems.includes(item.id) ? 'rotate-180' : ''
-                    }`} />
-                  </button>
-                  <div className={openItems.includes(item.id) ? 'pb-4' : 'hidden'}>
+                  {/* Each question is a heading, so a screen reader can list and jump between them */}
+                  <h3 className="text-base font-normal leading-[inherit] tracking-normal">
+                    <button
+                      type="button"
+                      aria-expanded={openItems.includes(item.id)}
+                      aria-controls={`faq-answer-${item.id}`}
+                      onClick={() => toggleItem(item.id)}
+                      className="w-full py-4 text-left flex items-center justify-between gap-4"
+                    >
+                      <span className="font-medium text-neutral-900 text-left">
+                        {highlightText(item.question, searchTerm)}
+                      </span>
+                      <ChevronDown aria-hidden="true" className={`w-4 h-4 text-neutral-500 flex-shrink-0 transition-transform duration-200 ${
+                        openItems.includes(item.id) ? 'rotate-180' : ''
+                      }`} />
+                    </button>
+                  </h3>
+                  <div id={`faq-answer-${item.id}`} className={openItems.includes(item.id) ? 'pb-4' : 'hidden'}>
                     <p className="text-neutral-600 text-sm text-left leading-relaxed whitespace-pre-line">
                       {highlightText(item.answer, searchTerm)}
                     </p>
@@ -494,6 +509,7 @@ const FAQ = () => {
                 className="btn-primary w-full flex items-center justify-center mt-auto"
               >
                 Start a chat
+                <NewTab />
               </a>
             </motion.div>
           </div>
@@ -522,6 +538,7 @@ const FAQ = () => {
               >
                 Get started
                 <ArrowRight className="w-5 h-5 ml-2" />
+                <NewTab />
               </a>
               <Link to="/contact" className={HERO_SECONDARY}>
                 Contact support

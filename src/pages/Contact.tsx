@@ -2,12 +2,14 @@ import { useEffect } from 'react'
 import { motion } from '../lib/motion'
 import {
   Mail, Phone, Clock,
-  Headphones, Users, ArrowRight, CheckCircle
+  MessageCircle, ArrowRight, ShieldCheck
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA, TALK } from '../lib/solutions'
 
 const ZENDESK_SRC = 'https://static.zdassets.com/ekr/snippet.js?key=a6ca5c3e-5ecf-45c9-82f0-40e61445fead'
 
@@ -15,6 +17,9 @@ const Contact = () => {
   useEffect(() => {
     let loaded = false
     let idleId = 0
+    // What is on the page before the chat widget loads, so the widget's own
+    // frames can be told apart from the page's and removed when it closes.
+    const before = new Set(Array.from(document.body.children))
     const load = () => {
       if (loaded || document.getElementById('ze-snippet')) return
       loaded = true
@@ -42,6 +47,13 @@ const Contact = () => {
       // Remove the Zendesk widget iframe/container on unmount
       document.getElementById('launcher')?.remove()
       document.querySelectorAll('[data-product="web_widget"]').forEach(el => el.remove())
+      // The widget also leaves frames the selectors above miss (a "Close message"
+      // button and a "Message from company" pop-up). They are invisible but stay in
+      // the keyboard order on every later page, so take out anything it added.
+      Array.from(document.body.children).forEach((el) => {
+        if (before.has(el)) return
+        if (el.tagName === 'IFRAME' || el.id === 'launcher' || el.hasAttribute('data-product') || el.querySelector('iframe')) el.remove()
+      })
     }
   }, [])
   const contactMethods = [
@@ -59,10 +71,10 @@ const Contact = () => {
       description: "Get detailed help via email",
       contact: "support@ezeebit.com",
       availability: "24/7",
-      action: { label: "Send an email", href: "mailto:support@ezeebit.com" }
+      action: { label: "Send an email", href: "mailto:support@ezeebit.com", primary: true }
     },
     {
-      icon: <Headphones className="w-6 h-6" />,
+      icon: <MessageCircle className="w-6 h-6" />,
       title: "WhatsApp support",
       description: "Quick support via WhatsApp",
       contact: "+27 79 443 9375",
@@ -93,9 +105,8 @@ const Contact = () => {
         accent="with our team"
         description="Have questions about our crypto payment solutions? Our team is here to help you get started and support your business every step of the way."
         trust={[
-          { icon: <Clock />, label: '24/7 support' },
-          { icon: <Users />, label: 'Expert team' },
-          { icon: <CheckCircle />, label: 'Quick response' },
+          { icon: <ShieldCheck />, label: FSCA },
+          { icon: <Clock />, label: 'Email 24/7. Phone and WhatsApp Monday to Friday, 8am to 6pm SAST.' },
         ]}
       />
 
@@ -108,10 +119,10 @@ const Contact = () => {
             className="section-head"
           >
             <h2 className="section-title">
-              Multiple ways to reach us
+              Contact support
             </h2>
             <p className="section-lead">
-              Choose the contact method that works best for you. We're available across multiple channels.
+              Email is answered 24/7. Phone and WhatsApp are staffed Monday to Friday, 8am to 6pm SAST.
             </p>
           </motion.div>
 
@@ -142,12 +153,14 @@ const Contact = () => {
                   </div>
                 </div>
                 <div className="mt-4">
+                  {/* One filled button per page: email, the channel that is always staffed */}
                   <a
                     href={method.action.href}
                     {...(method.action.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="btn-primary w-full flex items-center justify-center"
+                    className={`${method.action.primary ? 'btn-primary' : 'btn-outline'} w-full flex items-center justify-center`}
                   >
                     {method.action.label}
+                    {method.action.href.startsWith('http') && <NewTab />}
                   </a>
                 </div>
               </motion.div>
@@ -166,12 +179,12 @@ const Contact = () => {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">
-              Ready to get started?
+              Starting with Ezeebit?
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Don't wait to transform your payment system. Join 100+ platforms and businesses already accepting stablecoin and crypto payments.
+              Sign up and go live on your own, or talk to the team about your platform. Over 100 platforms and businesses already take stablecoin and crypto payments through Ezeebit.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="https://merchant.ezeebit.com/#/signup"
                 target="_blank"
@@ -180,9 +193,10 @@ const Contact = () => {
               >
                 Get started free
                 <ArrowRight className="w-5 h-5 ml-2 inline" />
+                <NewTab />
               </a>
-              <Link to="/book-a-call" className={HERO_SECONDARY}>
-                Book a call
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
               </Link>
             </div>
           </motion.div>

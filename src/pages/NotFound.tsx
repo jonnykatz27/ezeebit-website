@@ -1,7 +1,18 @@
 import { Link } from 'react-router-dom'
-import { Home, ArrowRight, HelpCircle, CreditCard, Mail, Store, Globe } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { motion } from '../lib/motion'
 import SEO from '../components/SEO'
+import { TALK } from '../lib/solutions'
+
+/** Where someone who landed on a dead address most likely wanted to go, the two front doors first. */
+const ROUTES = [
+  { to: '/platforms', title: 'Platforms', body: 'Pay-ins and payouts for your platform' },
+  { to: '/in-store', title: 'In-store payments', body: 'Accept crypto at your counter' },
+  { to: '/online', title: 'Online checkout', body: 'Add crypto checkout to your store' },
+  { to: '/pricing', title: 'Pricing', body: 'The published rates' },
+  { to: '/resources/faq', title: 'FAQ', body: 'Answers to common questions' },
+  { to: TALK.to, title: TALK.label, body: 'About your platform or business' },
+]
 
 const NotFound = () => {
   return (
@@ -13,110 +24,47 @@ const NotFound = () => {
         noindex
       />
 
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-neutral-50 to-neutral-100 px-4">
+      {/* The header is fixed, so the page starts below it; an address that matches no route cannot be told apart from a light page, so this stays light */}
+      <div className="min-h-[70vh] bg-white px-4 pt-32 pb-20 lg:pt-40">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="max-w-2xl w-full text-center"
+          className="mx-auto w-full max-w-2xl text-center"
         >
-          <div className="mb-8">
-            <h1 className="text-8xl md:text-9xl font-bold text-primary-500 mb-4">404</h1>
-            <h2 className="text-3xl md:text-4xl font-bold text-neutral-900 mb-4">
-              Page not found
-            </h2>
-            <p className="text-lg text-neutral-600 mb-8">
-              We couldn't find the page you're looking for. It may have been moved or doesn't exist.
-            </p>
-          </div>
+          <p className="mb-3 text-sm font-semibold text-primary-600">Error 404</p>
+          <h1 className="mb-4 text-4xl font-display font-bold text-neutral-900 md:text-5xl">Page not found</h1>
+          <p className="mb-8 text-lg text-neutral-600">
+            We couldn't find that page. It may have moved, or the address may have a typo.
+          </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center px-6 py-3 bg-primary-500 text-white rounded-lg hover:bg-primary-700 transition-colors font-semibold"
-            >
-              <Home className="w-5 h-5 mr-2" />
-              Back to Home
+          <div className="mb-12 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/" className="btn-primary inline-flex items-center justify-center">
+              Back to the homepage
             </Link>
-            <Link
-              to="/contact"
-              className="inline-flex items-center justify-center px-6 py-3 bg-white text-primary-500 border-2 border-primary-500 rounded-lg hover:bg-primary-50 transition-colors font-semibold"
-            >
-              <Mail className="w-5 h-5 mr-2" />
-              Contact Support
-            </Link>
+            <button type="button" onClick={() => window.history.back()} className="btn-outline inline-flex items-center justify-center">
+              Go back
+            </button>
           </div>
 
-          <div className="bg-white rounded-xl shadow-lg p-8">
-            <h3 className="text-xl font-semibold text-neutral-900 mb-6">
-              You might be looking for:
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Link
-                to="/pricing"
-                className="flex items-center p-4 border border-neutral-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group"
-              >
-                <span className="w-10 h-10 mr-3 flex-shrink-0 flex items-center justify-center rounded-xl bg-neutral-950 text-primary-400"><CreditCard className="w-5 h-5" /></span>
-                <div className="text-left">
-                  <div className="font-semibold text-neutral-900 group-hover:text-primary-500">
-                    Pricing
-                  </div>
-                  <div className="text-sm text-neutral-600">
-                    View our transparent rates
-                  </div>
-                </div>
-                <ArrowRight className="w-5 h-5 ml-auto text-neutral-400 group-hover:text-primary-500" />
-              </Link>
-
-              <Link
-                to="/resources/faq"
-                className="flex items-center p-4 border border-neutral-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group"
-              >
-                <span className="w-10 h-10 mr-3 flex-shrink-0 flex items-center justify-center rounded-xl bg-neutral-950 text-primary-400"><HelpCircle className="w-5 h-5" /></span>
-                <div className="text-left">
-                  <div className="font-semibold text-neutral-900 group-hover:text-primary-500">
-                    FAQ
-                  </div>
-                  <div className="text-sm text-neutral-600">
-                    Find answers to common questions
-                  </div>
-                </div>
-                <ArrowRight className="w-5 h-5 ml-auto text-neutral-400 group-hover:text-primary-500" />
-              </Link>
-
-              <Link
-                to="/in-store"
-                className="flex items-center p-4 border border-neutral-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group"
-              >
-                <span className="w-10 h-10 mr-3 flex-shrink-0 flex items-center justify-center rounded-xl bg-neutral-950 text-primary-400"><Store className="w-5 h-5" /></span>
-                <div className="text-left">
-                  <div className="font-semibold text-neutral-900 group-hover:text-primary-500">
-                    In-Store Payments
-                  </div>
-                  <div className="text-sm text-neutral-600">
-                    Accept crypto at your physical store
-                  </div>
-                </div>
-                <ArrowRight className="w-5 h-5 ml-auto text-neutral-400 group-hover:text-primary-500" />
-              </Link>
-
-              <Link
-                to="/online"
-                className="flex items-center p-4 border border-neutral-200 rounded-lg hover:border-primary-500 hover:bg-primary-50 transition-all group"
-              >
-                <span className="w-10 h-10 mr-3 flex-shrink-0 flex items-center justify-center rounded-xl bg-neutral-950 text-primary-400"><Globe className="w-5 h-5" /></span>
-                <div className="text-left">
-                  <div className="font-semibold text-neutral-900 group-hover:text-primary-500">
-                    Online Payments
-                  </div>
-                  <div className="text-sm text-neutral-600">
-                    Integrate crypto checkout online
-                  </div>
-                </div>
-                <ArrowRight className="w-5 h-5 ml-auto text-neutral-400 group-hover:text-primary-500" />
-              </Link>
-            </div>
-          </div>
+          <h2 className="mb-4 text-left text-xl font-semibold text-neutral-900">You might be looking for</h2>
+          <ul className="grid grid-cols-1 gap-3 text-left sm:grid-cols-2">
+            {ROUTES.map((route) => (
+              <li key={route.to}>
+                <Link to={route.to} className="card group flex h-full items-center gap-3 p-4 hover:border-neutral-400">
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-neutral-900">{route.title}</span>
+                    <span className="block text-sm text-neutral-600">{route.body}</span>
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-neutral-400 group-hover:text-primary-600" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 text-neutral-600">
+            Something that should be here is missing?{' '}
+            <Link to="/contact" className="font-medium text-primary-600 hover:text-primary-700">Contact support</Link>
+          </p>
         </motion.div>
       </div>
     </>

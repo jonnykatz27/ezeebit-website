@@ -1,100 +1,64 @@
 import { useState } from 'react'
 import { motion } from '../lib/motion'
 import { Link } from 'react-router-dom'
-import {
-  Book, HelpCircle, FileText, Newspaper, Users,
-  ArrowRight, Clock
-} from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import SEO from '../components/SEO'
 import PageHero, { HeroSearch, HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { TALK } from '../lib/solutions'
+
+/** The help centre: where each kind of help lives. "Includes" names what is really inside, nothing more. */
+const TOPICS = [
+  {
+    title: 'User manual',
+    description: 'Step-by-step guides for setting up and accepting payments: the ePOS, Ezeebit Pay QR codes and online checkout.',
+    href: '/resources/user-manual',
+    includes: ['Getting started', 'Accepting payments', 'Crypto basics', 'Downloads'],
+  },
+  {
+    title: 'FAQ',
+    description: 'Answers to the questions we are asked most, on fees, settlement, coins and compliance.',
+    href: '/resources/faq',
+    includes: ['Getting started', 'Payments', 'Security', 'Technical'],
+  },
+  {
+    title: 'Legal',
+    description: 'The Terms of Use, the Privacy Policy, and the regulatory status of the Ezeebit companies.',
+    href: '/resources/legal',
+    includes: ['Terms of Use', 'Privacy Policy', 'Compliance'],
+  },
+  {
+    title: 'Blog',
+    description: 'News, product notes and policy updates from Ezeebit.',
+    href: '/resources/blog',
+    includes: ['Product', 'Policy and regulation', 'Company news'],
+  },
+  {
+    title: 'About us',
+    description: 'Who we are, where we are going and who backs us.',
+    href: '/resources/about',
+    includes: ['Mission and values', 'Our journey', 'Co-founders', 'Investors'],
+  },
+]
+
+/** Tools and ways to get help, as plain links. */
+const TOOLS = [
+  { name: 'API documentation', body: 'Endpoints, signing and webhooks', to: '/developers', external: false },
+  { name: 'Merchant Portal', body: 'Log in to your account', to: 'https://merchant.ezeebit.com/#/login', external: true },
+  { name: 'Status page', body: 'Live service status', to: 'https://status.ezeebit.com', external: true },
+  { name: 'Contact support', body: 'Email, phone and WhatsApp', to: '/contact', external: false },
+]
 
 const Resources = () => {
   const [query, setQuery] = useState('')
-  const resourceCategories = [
-    {
-      title: 'About Us',
-      description: 'Learn about our mission, team, and journey in transforming African payments',
-      icon: <Users className="w-8 h-8" />,
-      href: '/resources/about',
-      items: ['Company Story', 'Our Team', 'Mission & Values', 'Pundi X Partnership']
-    },
-    {
-      title: 'FAQ',
-      description: 'Find answers to the most commonly asked questions about our platform',
-      icon: <HelpCircle className="w-8 h-8" />,
-      href: '/resources/faq',
-      items: ['Getting Started', 'Payments', 'Security', 'Compliance']
-    },
-    {
-      title: 'Legal',
-      description: 'Terms of use, privacy policy, and regulatory compliance information',
-      icon: <FileText className="w-8 h-8" />,
-      href: '/resources/legal',
-      items: ['Terms of Use', 'Privacy Policy', 'Compliance', 'Security']
-    },
-    {
-      title: 'Blog',
-      description: 'Latest news, insights, and updates from the world of stablecoin and crypto payments',
-      icon: <Newspaper className="w-8 h-8" />,
-      href: '/resources/blog',
-      items: ['Industry News', 'Product Updates', 'Case Studies', 'Tutorials']
-    },
-    {
-      title: 'User Manual',
-      description: 'Step-by-step guides and tutorials for using our platform effectively',
-      icon: <Book className="w-8 h-8" />,
-      href: '/resources/user-manual',
-      items: ['Setup Guides', 'Integration Help', 'Troubleshooting', 'Best Practices']
-    }
-  ]
-
-  const popularResources = [
-    {
-      title: 'Getting Started with Ezeebit',
-      type: 'Guide',
-      readTime: '5 min read',
-      href: '/resources/user-manual',
-      description: 'Complete setup guide for new merchants'
-    },
-    {
-      title: 'Understanding Crypto Payment Fees',
-      type: 'FAQ',
-      readTime: '3 min read',
-      href: '/resources/faq',
-      description: 'Transparent breakdown of all costs'
-    },
-    {
-      title: 'FSCA Compliance Explained',
-      type: 'Legal',
-      readTime: '7 min read',
-      href: '/resources/legal',
-      description: 'How we ensure regulatory compliance'
-    },
-    {
-      title: 'The Future of African Fintech',
-      type: 'Blog',
-      readTime: '8 min read',
-      href: '/resources/blog',
-      description: 'Industry insights and trends'
-    }
-  ]
-
-  const quickLinks = [
-    { name: 'API Documentation', href: '/developers', icon: <Book className="w-4 h-4" /> },
-    { name: 'Contact Support', href: '/contact', icon: <HelpCircle className="w-4 h-4" /> },
-    { name: 'Merchant Portal', href: 'https://merchant.ezeebit.com/#/login', icon: <Users className="w-4 h-4" /> },
-    { name: 'Status Page', href: 'https://status.ezeebit.com', icon: <Clock className="w-4 h-4" /> }
-  ]
 
   const needle = query.trim().toLowerCase()
   const matches = (parts: string[]) => !needle || parts.join(' ').toLowerCase().includes(needle)
-  const visibleCategories = resourceCategories.filter((category) =>
-    matches([category.title, category.description, ...category.items])
-  )
-  const visiblePopular = popularResources.filter((resource) =>
-    matches([resource.title, resource.type, resource.description])
-  )
+  const visibleTopics = TOPICS.filter((topic) => matches([topic.title, topic.description, ...topic.includes]))
+  const visibleTools = TOOLS.filter((tool) => matches([tool.name, tool.body]))
+  const total = visibleTopics.length + visibleTools.length
+  const q = encodeURIComponent(query.trim())
 
   return (
     <>
@@ -102,7 +66,7 @@ const Resources = () => {
         title="Guides, FAQs, and support for merchants"
         description="Guides, FAQs, legal information, and the blog for merchants and platforms using Ezeebit for crypto and stablecoin payments."
         canonicalUrl="/resources"
-        crumbs={[{ name: 'Guides and support', path: '/resources' }]}
+        crumbs={[{ name: 'Resources', path: '/resources' }]}
         pageType="CollectionPage"
       />
       <motion.div
@@ -113,156 +77,100 @@ const Resources = () => {
     >
       {/* Hero Section */}
       <PageHero
-        kicker="Resources"
+        kicker="Help centre"
         title="Resources"
         accent="and support"
-        description="Everything you need to succeed with Ezeebit. From getting started guides to legal documentation, we've got you covered."
+        description="Guides for setting up and accepting payments, answers to common questions, and the legal documents, in one place."
       >
-        <HeroSearch placeholder="Search resources, guides, and FAQs..." value={query} onChange={setQuery} />
+        <HeroSearch
+          placeholder="Search the help centre..."
+          value={query}
+          onChange={setQuery}
+          status={needle ? `${total} ${total === 1 ? 'result' : 'results'} found` : undefined}
+        />
       </PageHero>
 
-      {/* Resource Categories */}
+      {/* Topics */}
       <section className="section-padding bg-white">
         <div className="container-custom">
           <h2 className="sr-only">Browse by topic</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {needle && visibleCategories.length === 0 && (
-              <p className="col-span-full text-center text-neutral-600">No guides match “{query.trim()}”.</p>
-            )}
-            {visibleCategories.map((category, index) => (
+          {needle && total === 0 && (
+            <div className="mb-8 max-w-2xl">
+              <p className="text-lg font-semibold text-neutral-900">Nothing here matches “{query.trim()}”.</p>
+              <p className="mt-1 text-neutral-600">
+                The answer may be inside a guide. Search the{' '}
+                <Link to={`/resources/faq?q=${q}`} className="font-medium text-primary-600 hover:text-primary-700">FAQ</Link>
+                {' '}or the{' '}
+                <Link to={`/resources/user-manual?q=${q}`} className="font-medium text-primary-600 hover:text-primary-700">user manual</Link>
+                {' '}for it, or{' '}
+                <Link to="/contact" className="font-medium text-primary-600 hover:text-primary-700">contact support</Link>.
+              </p>
+            </div>
+          )}
+          {/* A row each on a phone; three across from lg. The name is the one way in to a card, a link stretched over it. */}
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {visibleTopics.map((topic, index) => (
               <motion.div
-                key={category.title}
+                key={topic.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="card p-6 hover:border-neutral-300 group"
+                transition={{ delay: index * 0.05 }}
+                className="card relative flex items-start gap-3 p-4 hover:border-neutral-400 md:block md:p-6"
               >
-                <div className="w-12 h-12 bg-neutral-950 text-primary-400 rounded-xl flex items-center justify-center mb-4 [&_svg]:w-6 [&_svg]:h-6">
-                  {category.icon}
+                <div className="min-w-0 flex-1">
+                  <h3 className="mb-1 text-lg font-semibold text-neutral-900 md:mb-2 md:text-xl">
+                    <Link to={topic.href} className="after:absolute after:inset-0 after:content-[''] focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-primary-500">
+                      {topic.title}
+                    </Link>
+                  </h3>
+                  <p className="text-sm text-neutral-600 md:text-base">{topic.description}</p>
+                  <p className="mt-3 hidden text-sm text-neutral-600 md:block">
+                    <span className="font-medium text-neutral-900">Includes:</span> {topic.includes.join(', ')}
+                  </p>
                 </div>
-                <h3 className="text-xl font-semibold text-neutral-900 mb-3">
-                  {category.title}
-                </h3>
-                <p className="text-neutral-600 mb-4">
-                  {category.description}
-                </p>
-                <ul className="space-y-2 mb-6">
-                  {category.items.map((item) => (
-                    <li key={item} className="text-sm text-neutral-500 flex items-center">
-                      <div className="w-1.5 h-1.5 bg-neutral-300 rounded-full mr-2"></div>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={category.href}
-                  className="flex items-center text-primary-500 hover:text-primary-700 font-medium group-hover:translate-x-1 transition-transform"
-                >
-                  Explore {category.title}
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
+                <ArrowRight aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-neutral-400 md:hidden" />
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Popular Resources */}
-      <section className="section-padding bg-neutral-50">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="section-head"
-          >
-            <h2 className="section-title">
-              Popular resources
-            </h2>
-            <p className="section-lead">
-              Most accessed guides and articles to help you get the most out of Ezeebit.
-            </p>
-          </motion.div>
+      {/* Tools and support */}
+      {visibleTools.length > 0 && (
+        <section className="section-padding bg-neutral-50">
+          <div className="container-custom">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              className="section-head"
+            >
+              <h2 className="section-title">Tools and support</h2>
+              <p className="section-lead">Where to go to log in, check the service, read the API docs or reach a person.</p>
+            </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {needle && visiblePopular.length === 0 && (
-              <p className="col-span-full text-center text-neutral-600">No articles match “{query.trim()}”.</p>
-            )}
-            {visiblePopular.map((resource, index) => (
-              <motion.div
-                key={resource.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="card p-6 hover:shadow-xl transition-shadow"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <span className="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm font-medium">
-                    {resource.type}
-                  </span>
-                  <div className="flex items-center text-neutral-500 text-sm">
-                    <Clock className="w-4 h-4 mr-1" />
-                    {resource.readTime}
-                  </div>
-                </div>
-                <h3 className="text-lg font-semibold text-neutral-900 mb-2">
-                  {resource.title}
-                </h3>
-                <p className="text-neutral-600 mb-4">
-                  {resource.description}
-                </p>
-                <Link
-                  to={resource.href}
-                  className="text-primary-500 hover:text-primary-700 font-medium flex items-center"
-                >
-                  Read More
-                  <ArrowRight className="w-4 h-4 ml-1" />
-                </Link>
-              </motion.div>
-            ))}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-4">
+              {visibleTools.map((tool) => {
+                const inner = (
+                  <>
+                    <span className="block font-semibold text-neutral-900">{tool.name}</span>
+                    <span className="block text-sm text-neutral-600">{tool.body}</span>
+                  </>
+                )
+                return tool.external ? (
+                  <a key={tool.name} href={tool.to} target="_blank" rel="noopener noreferrer" className="card block p-5 hover:border-neutral-400">
+                    {inner}
+                    <NewTab />
+                  </a>
+                ) : (
+                  <Link key={tool.name} to={tool.to} className="card block p-5 hover:border-neutral-400">
+                    {inner}
+                  </Link>
+                )
+              })}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Quick Links */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            className="section-head"
-          >
-            <h2 className="section-title">
-              Quick links
-            </h2>
-            <p className="section-lead">
-              Fast access to the most important tools and support channels.
-            </p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {quickLinks.map((link, index) => (
-              <motion.div
-                key={link.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <Link
-                  to={link.href}
-                  className="card p-6 text-center lg:text-left hover:border-neutral-300 group"
-                >
-                  <div className="w-12 h-12 bg-neutral-950 rounded-xl flex items-center justify-center mx-auto lg:mx-0 mb-3 text-primary-400 [&_svg]:w-6 [&_svg]:h-6">
-                    {link.icon}
-                  </div>
-                  <span className="text-sm font-medium text-neutral-900 group-hover:text-primary-500 transition-colors">
-                    {link.name}
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* CTA Section */}
       <section className="section-padding relative overflow-hidden bg-neutral-950 text-white">
@@ -273,23 +181,18 @@ const Resources = () => {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">
-              Need more help?
+              Can't find it?
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Can't find what you're looking for? Our support team is here to help you succeed.
+              Contact support, or talk to the team about your business.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="https://merchant.ezeebit.com/#/signup" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className={HERO_PRIMARY}
-              >
-                Get started
-                <ArrowRight className="w-5 h-5 ml-2 inline" />
-              </a>
-              <Link to="/contact" className={HERO_SECONDARY}>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Link to="/contact" className={HERO_PRIMARY}>
                 Contact support
+                <ArrowRight className="w-5 h-5 ml-2 inline" />
+              </Link>
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
               </Link>
             </div>
           </motion.div>

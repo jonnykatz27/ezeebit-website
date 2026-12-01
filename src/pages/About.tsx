@@ -2,18 +2,21 @@ import { motion } from '../lib/motion'
 import { Link } from 'react-router-dom'
 import {
   Users, Award, Globe, TrendingUp, Shield, Zap,
-  ArrowRight, Heart
+  ArrowRight, Heart, Coins
 } from 'lucide-react'
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA, TALK } from '../lib/solutions'
 
 const About = () => {
+  // The same four figures as the homepage, so a number never differs between pages
   const stats = [
     { number: "$25M+", label: "Moved every year", icon: <TrendingUp className="w-6 h-6" /> },
     { number: "100+", label: "Platforms and businesses", icon: <Users className="w-6 h-6" /> },
     { number: "9", label: "Supported cryptocurrencies", icon: <Globe className="w-6 h-6" /> },
-    { number: "99.99%", label: "Uptime", icon: <Shield className="w-6 h-6" /> }
+    { number: "5", label: "Currencies held and converted", icon: <Coins className="w-6 h-6" /> }
   ]
 
   const team = [
@@ -41,7 +44,7 @@ const About = () => {
     {
       icon: <Shield className="w-8 h-8" />,
       title: "Security First",
-      description: "We prioritize the security of your funds and data above everything else, implementing bank-grade security measures."
+      description: "We put the security of your funds and data first. Every address is screened before funds move, and balances sit in MPC wallets where every key is split."
     },
     {
       icon: <Zap className="w-8 h-8" />,
@@ -60,11 +63,6 @@ const About = () => {
       year: "2023",
       title: "Operations Begin",
       description: "Kicked off live operations, onboarding our very first merchants and enabling real-world stablecoin and crypto payments."
-    },
-    {
-      year: "2024",
-      title: "10,000 Transactions Processed",
-      description: "Hit a major milestone with our 10,000th transaction, as demand for stablecoin and crypto payments surged across the region."
     },
     {
       year: "2025",
@@ -100,8 +98,8 @@ const About = () => {
         accent="payments in Africa and beyond"
         description="We're on a mission to make stablecoin payments as simple and secure as traditional ones: money in, money held, and money out, so businesses in Africa and beyond can move value as easily as information."
         trust={[
-          { icon: <Award />, label: 'FSCA regulated' },
-          { icon: <Shield />, label: 'Bank-grade security' },
+          { icon: <Award />, label: FSCA },
+          { icon: <Shield />, label: 'KYC/KYB, wallet screening and Travel Rule handled for you' },
           { icon: <Users />, label: '100+ platforms and businesses' },
         ]}
       />
@@ -121,7 +119,7 @@ const About = () => {
                 <div className="w-12 h-12 bg-neutral-950 rounded-xl flex items-center justify-center mx-auto mb-4 text-primary-400 [&_svg]:w-6 [&_svg]:h-6">
                   {stat.icon}
                 </div>
-                <div className="text-3xl lg:text-4xl font-bold text-gradient mb-2">
+                <div className="text-3xl lg:text-4xl font-bold text-neutral-900 mb-2">
                   {stat.number}
                 </div>
                 <div className="text-neutral-600">{stat.label}</div>
@@ -140,9 +138,13 @@ const About = () => {
               whileInView={{ opacity: 1, x: 0 }}
               className="relative order-first lg:order-last flex justify-center lg:block"
             >
-              <img 
-                src="/africa-pic.png" 
-                alt="Africa map" 
+              <img
+                src="/africa-pic.png"
+                alt=""
+                width={2012}
+                height={2264}
+                loading="lazy"
+                decoding="async"
                 className="w-2/5 lg:w-4/5"
               />
             </motion.div>
@@ -241,7 +243,7 @@ const About = () => {
               <div className="space-y-8">
                 {milestones.map((milestone, index) => (
                   <motion.div
-                    key={milestone.year}
+                    key={`${milestone.year}-${milestone.title}`}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.2 }}
@@ -297,11 +299,12 @@ const About = () => {
                   className="block w-[5.75rem] h-[5.75rem] lg:w-[9.2rem] lg:h-[9.2rem] mx-auto mb-3 rounded-full overflow-hidden bg-gradient-to-br from-primary-100 to-secondary-100 hover:ring-4 hover:ring-primary-200 transition-all"
                   aria-label={`${member.name} LinkedIn profile`}
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={member.image}
                     alt={member.name}
                     className="w-full h-full object-cover"
                   />
+                  <NewTab />
                 </a>
                 <h3 className="text-sm font-semibold text-neutral-900 leading-tight mb-1">
                   {member.name.split(' ').map((part, i) => (
@@ -350,11 +353,12 @@ const About = () => {
                   rel="noopener noreferrer"
                   className="flex items-center hover:opacity-80 transition-opacity"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/founder_collective_logo.png"
                     alt="Founder Collective"
                     className="h-7 md:h-8 w-auto object-contain"
                   />
+                  <NewTab />
                 </a>
                 <a
                   href="https://rabacap.com/"
@@ -362,11 +366,12 @@ const About = () => {
                   rel="noopener noreferrer"
                   className="flex items-center hover:opacity-80 transition-opacity"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/Raba_logo.webp"
                     alt="Raba Partnership"
                     className="h-6 md:h-7 w-auto object-contain"
                   />
+                  <NewTab />
                 </a>
               </div>
             </motion.div>
@@ -387,11 +392,12 @@ const About = () => {
                   rel="noopener noreferrer"
                   className="flex items-center hover:opacity-80 transition-opacity"
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/digital-currency-group-logo-nobg.png"
                     alt="Digital Currency Group"
                     className="h-14 md:h-[70px] w-auto object-contain"
                   />
+                  <NewTab />
                 </a>
               </div>
             </motion.div>
@@ -426,11 +432,12 @@ const About = () => {
                         className="block w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden bg-gradient-to-br from-primary-100 to-secondary-100 hover:ring-4 hover:ring-primary-200 transition-all"
                         aria-label={`${investor.name.replace('|', ' ')} LinkedIn profile`}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={investor.image}
                           alt={investor.name.replace('|', ' ')}
                           className="w-full h-full object-cover"
                         />
+                        <NewTab />
                       </a>
                       <p className="text-sm font-medium text-neutral-700 leading-tight">
                         {investor.name.includes('|')
@@ -448,7 +455,7 @@ const About = () => {
                             ))
                         }
                       </p>
-                      <p className="text-[10px] text-neutral-400 mt-0.5">{investor.note}</p>
+                      <p className="text-xs text-neutral-600 mt-0.5">{investor.note}</p>
                     </motion.div>
                   ))}
                 </div>
@@ -471,11 +478,12 @@ const About = () => {
                         className="block w-20 h-20 mx-auto mb-3 rounded-full overflow-hidden bg-gradient-to-br from-primary-100 to-secondary-100 hover:ring-4 hover:ring-primary-200 transition-all"
                         aria-label={`${investor.name} LinkedIn profile`}
                       >
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={investor.image}
                           alt={investor.name}
                           className="w-full h-full object-cover"
                         />
+                        <NewTab />
                       </a>
                       <p className="text-sm font-medium text-neutral-700 leading-tight">
                         {investor.name.split(' ').map((part, i) => (
@@ -485,24 +493,10 @@ const About = () => {
                           </span>
                         ))}
                       </p>
-                      <p className="text-[10px] text-neutral-400 mt-0.5">{investor.note}</p>
+                      <p className="text-xs text-neutral-600 mt-0.5">{investor.note}</p>
                     </motion.div>
                   ))}
                 </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="mt-12 text-center"
-            >
-              <div className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-neutral-200 rounded-full shadow-xs">
-                <Shield className="w-5 h-5 text-secondary-600" />
-                <span className="text-sm font-medium text-neutral-700">
-                  Trusted by industry leaders and backed by experienced investors
-                </span>
               </div>
             </motion.div>
           </div>
@@ -517,23 +511,24 @@ const About = () => {
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">
-              Join our mission
+              Start with Ezeebit
             </h2>
             <p className="text-base lg:text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Be part of the stablecoin and crypto payment revolution in Africa and beyond. Start accepting stablecoin and cryptocurrency payments today.
+              Take payments in, hold a balance and pay customers out through one account. Sign up and go live on your own, or talk to the team first.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="https://merchant.ezeebit.com/#/signup"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={HERO_PRIMARY}
               >
-                Get started today
+                Get started free
                 <ArrowRight className="w-5 h-5 ml-2" />
+                <NewTab />
               </a>
-              <Link to="/contact" className={HERO_SECONDARY}>
-                Contact our team
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
               </Link>
             </div>
           </motion.div>

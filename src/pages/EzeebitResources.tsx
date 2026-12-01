@@ -4,6 +4,7 @@ import { motion } from '../lib/motion'
 import SEO from '../components/SEO'
 import DarkBackdrop from '../components/DarkBackdrop'
 import { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
+import NewTab from '../components/NewTab'
 
 /** The coins a customer can pay in. ETH and PAXG ship as bare marks, so they sit on a white disc. */
 const COINS = [
@@ -78,6 +79,7 @@ const EzeebitResources = () => (
             <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
               Merchant sign-up
               <ArrowRight className="w-5 h-5 ml-2" />
+              <NewTab />
             </a>
             <div className="grid gap-3 sm:grid-cols-2">
               <Link to="/resources/where-to-spend" className={`${HERO_SECONDARY} gap-2 whitespace-nowrap !px-4 !text-base`}>

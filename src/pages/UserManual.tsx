@@ -1,6 +1,6 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { motion } from '../lib/motion'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import {
   Download, ArrowRight, Book, FileText,
   Rocket, QrCode, GraduationCap, HelpCircle,
@@ -24,7 +24,7 @@ const TABS: { id: TabId; label: string; icon: JSX.Element }[] = [
 ]
 
 const accountSteps = [
-  'Visit ezeebit.com and click "Sign Up".',
+  'Visit ezeebit.com and click "Get started".',
   'Fill in your business information.',
   'Verify your email address.',
   'Complete KYC verification.',
@@ -99,7 +99,7 @@ const paymentFlows: {
       {
         title: 'Wait for the receipt',
         icon: <CheckCircle2 className="w-5 h-5" />,
-        body: 'Wait for the confirmation receipt before releasing goods. Transactions are usually instant — Bitcoin can take up to 30 minutes depending on network fees.'
+        body: 'Wait for the confirmation receipt before releasing goods. Most payments confirm in under a minute, and Bitcoin can take up to 30 minutes depending on network fees.'
       }
     ]
   },
@@ -184,6 +184,10 @@ const paymentMethods: PaymentMethod[] = [
   { ticker: 'USDT', name: 'Tether', tags: ['TRC20', 'BSC-BEP20', 'ERC20', 'SPL'], logo: '/usdt-round.svg' },
   { ticker: 'BNB', name: 'BNB', tags: ['BSC-BEP20'], logo: '/bnb-logo.svg' },
   { ticker: 'USDC', name: 'USD Coin', tags: ['ERC20', 'SPL'], logo: '/usdc-logo.svg' },
+  { ticker: 'DAI', name: 'Dai', tags: ['BSC-BEP20'], logo: '/dai-logo.svg' },
+  { ticker: 'PAXG', name: 'PAX Gold', tags: ['ERC20'], logo: '/paxg-logo.svg' },
+  { ticker: 'ZARP', name: 'ZARP', tags: ['ERC20', 'SPL'], logo: '/zarp-logo.png' },
+  { ticker: 'ZARU', name: 'ZARU', tags: ['ERC20', 'SPL'], logo: '/zaru-logo.png' },
   { name: 'Luno', logo: '/luno_logo (clean).png' },
   { name: 'VALR', logo: '/valr_logo (clean).png' },
   { name: 'Binance', logo: '/Binance-Logo (clean).png' },
@@ -234,7 +238,7 @@ const basics = [
 const faqs = [
   {
     q: 'Which crypto can my customer pay with?',
-    a: 'BTC, ETH, USDT, USDC or BNB — whichever they hold. See the Accepting Payments tab for the full list of supported networks for each coin.'
+    a: 'BTC, ETH, USDT, USDC, BNB, DAI, PAXG, ZARP or ZARU, whichever they hold. See the Accepting Payments tab for the full list of supported networks for each coin.'
   },
   {
     q: 'Which network should they choose?',
@@ -274,12 +278,15 @@ const downloads = [
 ]
 
 // Flat, maintainable search index built from the section data above.
-const searchIndex: { tab: TabId; title: string; text: string }[] = [
+// `flow` and `faq` say which flow or question to open, so a result lands on the
+// answer that was clicked and not on the first one in the tab.
+type SearchItem = { tab: TabId; title: string; text: string; flow?: FlowId; faq?: number }
+const searchIndex: SearchItem[] = [
   ...accountSteps.map((s, i) => ({ tab: 'getting-started' as TabId, title: `Create your account · Step ${i + 1}`, text: s })),
   ...portalSteps.map((s) => ({ tab: 'getting-started' as TabId, title: `Portal setup · ${s.title}`, text: s.body })),
   ...qrSteps.map((s, i) => ({ tab: 'getting-started' as TabId, title: `Payment QR code · Step ${i + 1}`, text: s })),
   ...paymentFlows.flatMap((f) =>
-    f.steps.map((s) => ({ tab: 'payments' as TabId, title: `${f.label} · ${s.title}`, text: s.body }))
+    f.steps.map((s) => ({ tab: 'payments' as TabId, flow: f.id, title: `${f.label} · ${s.title}`, text: s.body }))
   ),
   ...paymentMethods.map((m) => ({
     tab: 'payments' as TabId,
@@ -288,7 +295,7 @@ const searchIndex: { tab: TabId; title: string; text: string }[] = [
   })),
   ...goldenRules.map((r) => ({ tab: 'payments' as TabId, title: 'Golden rule', text: r })),
   ...basics.map((b) => ({ tab: 'basics' as TabId, title: b.term, text: b.body })),
-  ...faqs.map((f) => ({ tab: 'faq' as TabId, title: f.q, text: f.a })),
+  ...faqs.map((f, i) => ({ tab: 'faq' as TabId, faq: i, title: f.q, text: f.a })),
   ...downloads.map((d) => ({ tab: 'downloads' as TabId, title: d.title, text: d.desc }))
 ]
 
@@ -304,7 +311,8 @@ const MethodBadge = ({ method }: { method: PaymentMethod }) => {
   if (method.logo) {
     return (
       <div className="w-12 h-12 rounded-full bg-neutral-50 border border-neutral-100 flex items-center justify-center">
-        <img src={method.logo} alt={method.name} className="w-8 h-8 object-contain" />
+        {/* The name sits beside it as a heading, so the mark is decoration for a screen reader */}
+        <img src={method.logo} alt="" width={32} height={32} loading="lazy" className="w-8 h-8 object-contain" />
       </div>
     )
   }
@@ -319,7 +327,9 @@ const MethodBadge = ({ method }: { method: PaymentMethod }) => {
 }
 
 const UserManual = () => {
-  const [searchTerm, setSearchTerm] = useState('')
+  // /resources/user-manual?q=refund opens already searched, so the help centre can hand a search over
+  const location = useLocation()
+  const [searchTerm, setSearchTerm] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
   const [activeTab, setActiveTab] = useState<TabId>('getting-started')
   const [activeFlow, setActiveFlow] = useState<FlowId>('epos')
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -336,9 +346,19 @@ const UserManual = () => {
     )
   }, [query, isSearching])
 
-  const goToTab = (id: TabId) => {
+  // A tab can be linked to and bookmarked: /resources/user-manual#payments
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    const tab = TABS.find((t) => t.id === id)
+    if (tab) setActiveTab(tab.id)
+  }, [])
+
+  const goToTab = (id: TabId, open?: { flow?: FlowId; faq?: number }) => {
     setSearchTerm('')
     setActiveTab(id)
+    if (open?.flow) setActiveFlow(open.flow)
+    if (open?.faq !== undefined) setOpenFaq(open.faq)
+    window.history.replaceState(null, '', `#${id}`)
   }
 
   return (
@@ -362,21 +382,29 @@ const UserManual = () => {
           accent="user manual"
           description="Everything you need to set up Ezeebit and accept crypto payments with confidence — no technical background required."
         >
-          <HeroSearch placeholder="Search the manual… e.g. 'network', 'VAT', 'QR code'" value={searchTerm} onChange={setSearchTerm} />
+          <HeroSearch
+            placeholder="Search the manual… e.g. 'network', 'VAT', 'QR code'"
+            value={searchTerm}
+            onChange={setSearchTerm}
+            status={isSearching ? `${results.length} ${results.length === 1 ? 'result' : 'results'} found` : undefined}
+          />
         </PageHero>
 
         {/* Sticky Tab Bar */}
-        <section className="bg-white border-b border-neutral-200 sticky top-14 lg:top-[4.5rem] z-40">
+        {/* On a phone the five tabs wrap into rows and scroll away with the page, so none is hidden off the edge; from sm up they stick as one strip */}
+        <section className="bg-white border-b border-neutral-200 sm:sticky sm:top-14 lg:top-[4.5rem] z-40">
           <div className="container-custom">
             {/* The same column as the guide below, so the tabs line up with its headings */}
-            <div className="max-w-5xl mx-auto flex gap-1 overflow-x-auto scrollbar-hide py-3">
+            <div className="max-w-5xl mx-auto flex flex-wrap sm:flex-nowrap gap-1 sm:overflow-x-auto scrollbar-hide py-3">
               {TABS.map((tab) => {
                 const active = !isSearching && tab.id === activeTab
                 return (
                   <button
                     key={tab.id}
+                    type="button"
+                    aria-pressed={active}
                     onClick={() => goToTab(tab.id)}
-                    className={`flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                    className={`flex items-center gap-2 whitespace-nowrap px-4 py-2 min-h-[44px] rounded-lg text-sm font-medium transition-all duration-200 ${
                       active
                         ? 'bg-primary-500 text-white shadow-md'
                         : 'text-neutral-600 hover:bg-neutral-100'
@@ -419,7 +447,8 @@ const UserManual = () => {
                       {results.map((r, i) => (
                         <button
                           key={i}
-                          onClick={() => goToTab(r.tab)}
+                          type="button"
+                          onClick={() => goToTab(r.tab, { flow: r.flow, faq: r.faq })}
                           className="w-full text-left card p-5 hover:border-primary-200 transition-all"
                         >
                           <div className="flex items-center justify-between gap-4">
@@ -512,8 +541,10 @@ const UserManual = () => {
                         return (
                           <button
                             key={flow.id}
+                            type="button"
+                            aria-pressed={active}
                             onClick={() => setActiveFlow(flow.id)}
-                            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border transition-all duration-200 ${
+                            className={`flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-lg text-sm font-medium border transition-all duration-200 ${
                               active
                                 ? 'bg-primary-50 border-primary-300 text-primary-700 shadow-sm'
                                 : 'bg-white border-neutral-200 text-neutral-600 hover:border-neutral-300'
@@ -557,7 +588,7 @@ const UserManual = () => {
                           <div className="min-w-0">
                             <h3 className="font-semibold text-neutral-900">
                               {m.name}
-                              {m.ticker && <span className="text-neutral-400 font-normal"> {m.ticker}</span>}
+                              {m.ticker && m.ticker !== m.name && <span className="text-neutral-500 font-normal"> {m.ticker}</span>}
                             </h3>
                             {m.tags && m.tags.length > 0 && (
                               <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -621,19 +652,25 @@ const UserManual = () => {
                   <div className="space-y-3">
                     {faqs.map((faq, i) => (
                       <div key={i} className="card overflow-hidden">
-                        <button
-                          onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                          className="w-full flex items-center justify-between gap-4 p-5 text-left"
-                        >
-                          <span className="font-semibold text-neutral-900">{faq.q}</span>
-                          <ChevronDown
-                            className={`w-5 h-5 text-neutral-400 flex-shrink-0 transition-transform duration-200 ${
-                              openFaq === i ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </button>
+                        <h3 className="text-base font-normal leading-[inherit] tracking-normal">
+                          <button
+                            type="button"
+                            aria-expanded={openFaq === i}
+                            aria-controls={`manual-faq-${i}`}
+                            onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                            className="w-full flex items-center justify-between gap-4 p-5 text-left"
+                          >
+                            <span className="font-semibold text-neutral-900">{faq.q}</span>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className={`w-5 h-5 text-neutral-500 flex-shrink-0 transition-transform duration-200 ${
+                                openFaq === i ? 'rotate-180' : ''
+                              }`}
+                            />
+                          </button>
+                        </h3>
                         {openFaq === i && (
-                          <div className="px-5 pb-5 -mt-1 text-neutral-600 leading-relaxed">{faq.a}</div>
+                          <div id={`manual-faq-${i}`} className="px-5 pb-5 -mt-1 text-neutral-600 leading-relaxed">{faq.a}</div>
                         )}
                       </div>
                     ))}

@@ -3,6 +3,8 @@ import { MapPin, Clock, Briefcase, ExternalLink, Zap, Compass, ShieldCheck, Spar
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA } from '../lib/solutions'
 
 const jobPostings = [
   {
@@ -14,7 +16,7 @@ const jobPostings = [
     type: 'Full-time',
     level: 'Senior',
     notionUrl: 'https://ezeebit.notion.site/Senior-Software-Engineer-07048424fe63421d9c688119334d8958?source=copy_link',
-    description: "We're looking for a Senior Software Engineer to help build the infrastructure powering Africa's stablecoin payment rails. You'll work across our core backend services — designing APIs, integrating with blockchain networks, and building the reliability guarantees that merchants and users depend on.",
+    description: "We're looking for a Senior Software Engineer to help build the infrastructure powering Africa's stablecoin payment rails. You'll work across our core backend services: designing APIs, integrating with blockchain networks, and building the reliability that merchants and users depend on.",
     skills: ['Java', 'Spring Boot', 'REST APIs', 'Microservices', 'PostgreSQL', 'Docker'],
   },
   {
@@ -35,7 +37,7 @@ const principles = [
   {
     icon: Zap,
     title: 'Iterate relentlessly',
-    description: "We move fast and learn faster — laying the tracks as we ride the train. Your work ships to real merchants, and we treat every mistake as a lesson, not a loss.",
+    description: "We move fast and learn faster, laying the tracks as we ride the train. Your work ships to real merchants, and we treat every mistake as a lesson, not a loss.",
   },
   {
     icon: Compass,
@@ -45,7 +47,7 @@ const principles = [
   {
     icon: ShieldCheck,
     title: 'Compliance by design',
-    description: "We're FSCA-regulated and we build for legitimacy from day one. Regulation isn't a blocker here — it's part of the product, and it's our edge.",
+    description: `${FSCA} We build for legitimacy from day one. Regulation isn't a blocker here, it's part of the product, and it's our edge.`,
   },
   {
     icon: Sparkles,
@@ -74,7 +76,7 @@ const Careers = () => {
           kicker="Careers"
           title="Build the future of"
           accent="payments in Africa and beyond"
-          description="We're a small team in Cape Town building the rails that let merchants in Africa and beyond accept stablecoins and crypto, instantly hedged and settled the same day. 100+ platforms and businesses already run on Ezeebit. We're just getting started."
+          description="We're a small team in Cape Town building the rails that let merchants in Africa and beyond accept stablecoins and crypto, hedged the moment each payment is made and settled the same day. 100+ platforms and businesses already run on Ezeebit. We're just getting started."
         />
 
         {/* How we work */}
@@ -87,7 +89,7 @@ const Careers = () => {
             >
               <h2 className="section-title">How we work</h2>
               <p className="section-lead">
-                FSCA-regulated, backed by Founder Collective, Raba, and DCG — and small enough that what you build reaches real merchants this week. These are the principles we actually run on.
+                Backed by Founder Collective, Raba, and DCG, and small enough that what you build reaches real merchants this week. These are the principles we actually run on.
               </p>
             </motion.div>
             <div className="feature-grid">
@@ -212,6 +214,7 @@ const Careers = () => {
                         >
                           View Full Role
                           <ExternalLink className="w-4 h-4" />
+                          <NewTab />
                         </a>
                       </div>
                     </div>

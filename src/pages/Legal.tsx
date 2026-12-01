@@ -1,52 +1,58 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from '../lib/motion'
-import { Link, useLocation } from 'react-router-dom'
-import {
-  Shield, FileText, Eye, Scale, Award
-} from 'lucide-react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { FileText, Eye, ShieldCheck } from 'lucide-react'
 import SEO from '../components/SEO'
 import DarkBackdrop from '../components/DarkBackdrop'
-import { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
+import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
+import NewTab from '../components/NewTab'
+import { ENTITIES } from '../lib/entities'
+import { FSCA, TALK } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
+
+const SECTIONS = ['terms', 'privacy', 'compliance'] as const
+type Section = (typeof SECTIONS)[number]
 
 const Legal = () => {
   const location = useLocation()
-  const [activeSection, setActiveSection] = useState('terms')
+  const navigate = useNavigate()
+  const docRef = useRef<HTMLDivElement>(null)
+  const [activeSection, setActiveSection] = useState<Section>('terms')
+  const [toc, setToc] = useState<{ id: string; text: string }[]>([])
 
+  // The hash names a tab (#privacy) or a clause inside one (#privacy-9-...), so one link can point at either
   useEffect(() => {
-    const hash = location.hash.replace('#', '')
-    if (hash === 'privacy' || hash === 'terms' || hash === 'compliance') {
-      setActiveSection(hash)
-    }
+    const tab = decodeURIComponent(location.hash.replace('#', '')).split('-')[0] as Section
+    if (SECTIONS.includes(tab)) setActiveSection(tab)
   }, [location.hash])
 
-  const legalSections = [
-    { id: 'terms', name: 'Terms of Use', icon: <FileText className="w-5 h-5" /> },
-    { id: 'privacy', name: 'Privacy Policy', icon: <Eye className="w-5 h-5" /> },
-    { id: 'compliance', name: 'Compliance', icon: <Shield className="w-5 h-5" /> }
-  ]
+  // Each numbered clause heading gets an anchor and a line in "On this page", and a
+  // link that names one lands on it. The legal text itself is not touched.
+  useEffect(() => {
+    const root = docRef.current
+    if (!root) return
+    const used = new Set<string>()
+    const items = Array.from(root.querySelectorAll('h3'))
+      .filter((h) => /^\d+\./.test(h.textContent ?? ''))
+      .map((h) => {
+        const text = (h.textContent ?? '').trim()
+        let id = `${activeSection}-${text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`
+        while (used.has(id)) id += '-2'
+        used.add(id)
+        h.id = id
+        // Clear of the sticky header and tab bar when a link lands on it
+        h.classList.add('scroll-mt-36')
+        return { id, text }
+      })
+    setToc(items)
+    const wanted = decodeURIComponent(window.location.hash.replace('#', ''))
+    if (wanted && !SECTIONS.includes(wanted as Section)) document.getElementById(wanted)?.scrollIntoView({ block: 'start' })
+  }, [activeSection])
 
-  const complianceItems = [
-    {
-      title: 'FSCA Regulated',
-      description: 'Operating under the exemption as a Crypto Assets Services Provider under the Financial Sector Conduct Authority',
-      status: 'Active',
-      number: 'FSP 53664',
-      icon: <Award className="w-6 h-6" />
-    },
-    {
-      title: 'FIC Compliance',
-      description: 'Fully compliant with the Financial Intelligence Centre Act for anti-money laundering',
-      status: 'Certified',
-      number: '',
-      icon: <Shield className="w-6 h-6" />
-    },
-    {
-      title: 'FAIS Regulated',
-      description: 'Operating under the Financial Advisory and Intermediary Services Act',
-      status: 'Regulated',
-      number: '',
-      icon: <Scale className="w-6 h-6" />
-    }
+  const legalSections = [
+    { id: 'terms', name: 'Terms of Use', icon: <FileText className="w-4 h-4" /> },
+    { id: 'privacy', name: 'Privacy Policy', icon: <Eye className="w-4 h-4" /> },
+    { id: 'compliance', name: 'Compliance', icon: <ShieldCheck className="w-4 h-4" /> }
   ]
 
   /* The Terms of Use, word for word as issued (version 1.0, effective 13 November 2026). Legal text: change it only from a new issued version. */
@@ -668,36 +674,38 @@ const Legal = () => {
   const renderCompliance = () => (
     <div className="space-y-8">
       <div>
-        <h2 className="!text-2xl font-bold text-neutral-900 mb-4">Regulatory Compliance</h2>
-        <p className="text-neutral-600 mb-8">
-          Ezeebit operates under full regulatory compliance with South African financial authorities. 
-          We maintain the highest standards of regulatory adherence to ensure safe and legal operations.
+        <h2 className="!text-2xl font-bold text-neutral-900 mb-4">Regulatory status</h2>
+        <p className="text-neutral-900 font-medium mb-2">{FSCA}</p>
+        <p className="text-neutral-600">
+          The Ezeebit companies and their registrations are below. Which company provides your service is set out in clause 2 of the Terms of Use.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {complianceItems.map((item, index) => (
+        {ENTITIES.map((entity, index) => (
           <motion.div
-            key={item.title}
+            key={entity.country}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.1 }}
             className="card p-6"
           >
-            <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 bg-neutral-950 rounded-xl flex items-center justify-center text-primary-400">
-                {item.icon}
-              </div>
-              <span className="bg-success-100 text-success-700 px-2 py-1 rounded-full text-xs font-medium">
-                {item.status}
-              </span>
+            <div className="flex items-center gap-3 mb-4">
+              <img src={entity.flag} alt="" width={28} height={20} loading="lazy" className="h-5 w-7 shrink-0 rounded-sm object-cover !mx-0" />
+              <h3 className="text-lg font-semibold text-neutral-900">{entity.country}</h3>
             </div>
-            <h3 className="text-lg font-semibold text-neutral-900 mb-2">{item.title}</h3>
-            <p className="text-neutral-600 mb-3">{item.description}</p>
-            <p className="text-sm text-neutral-500 font-mono">{item.number}</p>
+            <p className="font-medium text-neutral-900 mb-1">{entity.entity}</p>
+            {entity.reg && <p className="text-sm text-neutral-600 mb-3">Registration no. {entity.reg}</p>}
+            <ul className="space-y-2 text-sm text-neutral-600">
+              {entity.points.map((point, i) => <li key={i}>{point}</li>)}
+            </ul>
           </motion.div>
         ))}
       </div>
+
+      <p className="text-sm text-neutral-600">
+        Being regulated in one country does not mean that we are licensed, or that a Service is available, in any other country.
+      </p>
 
       {/* Trust Centre */}
       <motion.div
@@ -708,7 +716,7 @@ const Legal = () => {
         <div>
           <h3 className="text-lg font-semibold text-neutral-900 mb-1">Trust Centre</h3>
           <p className="text-neutral-600 text-sm leading-relaxed">
-            View Ezeebit's security posture, compliance certifications, and data protection controls — powered by Vanta.
+            View Ezeebit's security posture and data protection controls on its Trust Centre, powered by Vanta.
           </p>
         </div>
         <a
@@ -718,6 +726,7 @@ const Legal = () => {
           className="btn-primary whitespace-nowrap shrink-0"
         >
           Visit Trust Centre
+          <NewTab />
         </a>
       </motion.div>
 
@@ -737,6 +746,19 @@ const Legal = () => {
     }
   }
 
+  // "On this page": a list beside the document on a wide screen, a fold-out above it on a phone
+  const tocLinks = (
+    <ul className="space-y-1 text-sm">
+      {toc.map((item) => (
+        <li key={item.id}>
+          <a href={`#${item.id}`} className="block py-1.5 text-neutral-600 hover:text-neutral-900 hover:underline">
+            {item.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+
   return (
     <>
       <SEO
@@ -749,59 +771,37 @@ const Legal = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="overflow-clip"
+        className="overflow-clip -mt-20"
     >
-      {/* Hero Section */}
-      <section className="section-padding gradient-bg pt-[7.5rem] md:pt-[6.5rem]">
-        <div className="container-custom text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <h1 className="text-4xl lg:text-5xl font-display font-bold text-neutral-900 mb-6">
-              Legal & <span className="text-gradient">compliance</span>
-            </h1>
-            <p className="text-xl text-neutral-600 mb-8 max-w-3xl mx-auto">
-              Transparent legal documentation and regulatory compliance information. 
-              We operate with full transparency and adherence to South African financial regulations.
-            </p>
-            <div className="flex items-center justify-center space-x-6 text-sm text-neutral-500">
-              <div className="flex items-center">
-                <Shield className="w-4 h-4 mr-2" />
-                <span>FSCA Regulated</span>
-              </div>
-              <div className="flex items-center">
-                <Award className="w-4 h-4 mr-2" />
-                <span>FIC Compliant</span>
-              </div>
-              <div className="flex items-center">
-                <Scale className="w-4 h-4 mr-2" />
-                <span>FAIS Regulated</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        kicker="Legal"
+        title="Legal and"
+        accent="compliance"
+        description="The Terms of Use, the Privacy Policy and the regulatory status of the Ezeebit companies."
+        trust={HERO_TRUST}
+      />
 
-      {/* Legal Navigation */}
+      {/* The same dark pill bar as the FAQ. Choosing a tab writes it to the address, so a tab can be linked to and bookmarked. */}
       <section className="bg-white border-b border-neutral-200 sticky top-14 lg:top-[4.5rem] z-40">
-        <div className="container-custom">
-          {/* The same column as the document below, so the tabs line up with its headings */}
-          <div className="max-w-4xl mx-auto flex space-x-8 overflow-x-auto py-4">
-            {legalSections.map((section) => (
-              <button
-                key={section.id}
-                onClick={() => setActiveSection(section.id)}
-                className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-colors whitespace-nowrap ${
-                  activeSection === section.id
-                    ? 'bg-primary-100 text-primary-700'
-                    : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
-                }`}
-              >
-                {section.icon}
-                <span>{section.name}</span>
-              </button>
-            ))}
+        <div className="container-custom py-3">
+          <div className="mx-auto flex w-fit max-w-full gap-1 overflow-x-auto rounded-full bg-neutral-950 p-1 scrollbar-hide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {legalSections.map((section) => {
+              const on = activeSection === section.id
+              return (
+                <button
+                  key={section.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => navigate({ hash: section.id }, { replace: true })}
+                  className={`flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
+                    on ? 'bg-primary-500 text-white' : 'text-neutral-300 hover:text-white'
+                  }`}
+                >
+                  {section.icon}
+                  <span>{section.name}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -809,14 +809,30 @@ const Legal = () => {
       {/* Content Section */}
       <section className="section-padding bg-white">
         <div className="container-custom">
-          <motion.div
-            key={activeSection}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl mx-auto"
-          >
-            {renderContent()}
-          </motion.div>
+          <div className={`mx-auto max-w-6xl ${toc.length > 0 ? 'lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12' : ''}`}>
+            {toc.length > 0 && (
+              <aside className="hidden lg:block">
+                <nav aria-label="On this page" className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto pr-2">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600">On this page</p>
+                  {tocLinks}
+                </nav>
+              </aside>
+            )}
+            <motion.div
+              key={activeSection}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`min-w-0 ${activeSection === 'compliance' ? 'max-w-4xl' : 'max-w-[72ch]'}`}
+            >
+              {toc.length > 0 && (
+                <details className="mb-8 rounded-xl border border-neutral-200 bg-neutral-50 px-4 lg:hidden">
+                  <summary className="flex min-h-[44px] cursor-pointer items-center text-sm font-semibold text-neutral-900">On this page</summary>
+                  <nav aria-label="On this page" className="pb-3">{tocLinks}</nav>
+                </details>
+              )}
+              <div ref={docRef}>{renderContent()}</div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -832,16 +848,16 @@ const Legal = () => {
               Questions about our legal terms?
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Our legal team is available to answer any questions about our terms,
+              Our legal team is available to answer questions about our terms,
               privacy policy, or compliance requirements.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/contact" className={HERO_PRIMARY}>
-                Contact legal team
-              </Link>
-              <a href="mailto:legal@ezeebit.com" className={HERO_SECONDARY}>
-                Email: legal@ezeebit.com
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <a href="mailto:legal@ezeebit.com" className={HERO_PRIMARY}>
+                Email legal@ezeebit.com
               </a>
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
+              </Link>
             </div>
           </motion.div>
         </div>

@@ -6,9 +6,12 @@ import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageH
 import DarkBackdrop from '../components/DarkBackdrop'
 import FaqBlock from '../components/FaqBlock'
 import PricingPlans from '../components/pricing/PricingPlans'
+import NewTab from '../components/NewTab'
+import { TALK } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
 
 /** What comes with every account, whichever products it uses. */
-const INCLUDED = ['Merchant Portal', 'Ezeebit Pay QR codes', 'E-commerce plugins and API access', '24/7 support', 'No setup fees']
+const INCLUDED = ['Merchant Portal', 'Ezeebit Pay QR codes', 'The Shopify plugin and API access', 'Email support 24/7', 'No setup fees']
 
 const pricingFaqs = [
   {
@@ -28,8 +31,12 @@ const pricingFaqs = [
     answer: 'The same day, in local currency or in stablecoin.',
   },
   {
+    question: 'What does "or less" mean?',
+    answer: 'Crypto In is 1% per payment, or lower depending on volume. Crypto Out is $0.75 per payout, or lower. Both exclude VAT.',
+  },
+  {
     question: 'Can I get lower rates?',
-    answer: 'Yes. Enterprise gives businesses moving money both ways at scale volume pricing, based on their volumes. Book a call and we will put a price together.',
+    answer: 'Yes. Businesses moving money both ways at scale get volume pricing, set by their volumes. Talk to the team and we will put a price together.',
   },
 ]
 
@@ -53,6 +60,19 @@ const Pricing = () => (
         title="Pay when"
         accent="money moves"
         description="A percentage on the way in, a flat fee on the way out. No setup fees and no monthly platform fees."
+        actions={
+          <>
+            <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
+              Get started free
+              <ArrowRight className="w-5 h-5 ml-2" />
+              <NewTab />
+            </a>
+            <Link to={TALK.to} className={HERO_SECONDARY}>
+              {TALK.label}
+            </Link>
+          </>
+        }
+        trust={HERO_TRUST}
       />
 
       <section className="section-padding bg-neutral-50">
@@ -62,7 +82,7 @@ const Pricing = () => (
             <p className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500">Every account includes</p>
             <ul className="flex flex-wrap gap-x-8 gap-y-3">
               {INCLUDED.map((item) => (
-                <li key={item} className="flex items-center gap-2 text-[15px] text-neutral-700">
+                <li key={item} className="flex items-center gap-2 text-neutral-700">
                   <Check className="w-4 h-4 text-primary-600 shrink-0" strokeWidth={2.5} />
                   {item}
                 </li>
@@ -82,23 +102,24 @@ const Pricing = () => (
             whileInView={{ opacity: 1, y: 0 }}
           >
             <h2 className="text-3xl lg:text-4xl font-display font-bold text-white mb-4">
-              Ready to get started?
+              Start with Ezeebit
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Sign up free and pay only when money moves, or talk to us about volume pricing.
+              Sign up and pay only when money moves, or talk to the team about volume pricing.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="https://merchant.ezeebit.com/#/signup"
                 target="_blank"
                 rel="noopener noreferrer"
                 className={HERO_PRIMARY}
               >
-                Start free
+                Get started free
                 <ArrowRight className="w-5 h-5 ml-2 inline" />
+                <NewTab />
               </a>
-              <Link to="/book-a-call" className={HERO_SECONDARY}>
-                Contact sales
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
               </Link>
             </div>
           </motion.div>

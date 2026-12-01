@@ -1,122 +1,105 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check } from 'lucide-react'
+import { TALK } from '../../lib/solutions'
 
-const DOCS = 'https://docs.ezeebit.com'
-
-type Plan = {
-  name: string
-  tag?: string
-  price: string
-  unit?: string
-  fee: string
-  body: string
-  points: string[]
-  cta: { label: string; href: string }
-}
-
-/** What each product costs: a rate on the way in, a flat fee on the way out, and custom pricing at volume. */
-const PLANS: Plan[] = [
+/**
+ * The two rates every account pays: a percentage on the way in and a flat fee
+ * on the way out. They are not alternatives, so they sit side by side as one
+ * panel and not as a choice of plan.
+ */
+const RATES = [
   {
     name: 'Crypto In',
-    price: '1%',
+    figure: '1%',
     unit: 'or less per payment',
-    fee: 'Excluding VAT',
-    body: 'You receive exactly the amount you charged. Your customer sees and accepts the rate before paying.',
-    points: ['In store, online checkout and platform deposits', 'Settled the same day, in local currency or stablecoin', 'Lower rates at volume on Enterprise'],
-    cta: { label: 'Start free', href: 'https://merchant.ezeebit.com/#/signup' },
+    note: 'Excluding VAT',
+    points: [
+      'In store, online checkout and platform deposits',
+      'Settled the same day, in local currency or stablecoin',
+      'The customer sees and accepts the rate before paying, and it is locked when they pay',
+    ],
   },
   {
     name: 'Crypto Out',
-    price: '$0.75',
+    figure: '$0.75',
     unit: 'or less per payout',
-    fee: 'Excluding VAT',
-    body: 'Converted at a quoted rate that your customer accepts before the payout goes out to their wallet.',
-    points: ['A payout link per order', 'USDT today, more stablecoins soon', 'Funded straight from your Crypto In balance'],
-    cta: { label: 'Payout docs', href: `${DOCS}/payout-gateway/overview` },
-  },
-  {
-    name: 'Balances and conversion',
-    price: 'Quoted rate',
-    fee: 'Shown before you convert',
-    body: 'Hold fiat and USDT, convert whenever it suits you, and withdraw to your bank or your own wallet.',
-    points: ['A fiat wallet and a USDT wallet', 'Fiat to your bank, USDT to your own wallet', 'OTC desk for large trades'],
-    cta: { label: 'Wallet docs', href: `${DOCS}/wallets-and-withdrawal/overview` },
-  },
-  {
-    name: 'Enterprise',
-    tag: 'Volume pricing',
-    price: 'Custom',
-    fee: 'Based on your volumes',
-    body: 'For gaming operators, PSPs and platforms moving money both ways at scale.',
-    points: ['Crypto In and Crypto Out in one account', 'Dedicated account manager', 'Custom integrations and white-label options'],
-    cta: { label: 'Book a call', href: '/book-a-call' },
+    note: 'Excluding VAT',
+    points: [
+      'A payout link per order',
+      'USDT today, more stablecoins soon',
+      'Funded from your fiat balance, at a quoted rate your customer accepts',
+    ],
   },
 ]
 
-/** The four plans, the optional ePOS rental under them, and the VAT note. */
+/** What else can appear on a bill, in one place. */
+const LEDGER = [
+  { name: 'Converting fiat and USDT', value: 'Quoted rate', note: 'Shown before you convert. Hold both, withdraw to your bank or your own wallet.' },
+  { name: 'Setup', value: 'No setup fees', note: 'Create an account and go live with nothing to pay up front.' },
+  { name: 'Platform', value: 'No monthly platform fees', note: 'You pay when money moves.' },
+]
+
+/** The rate panel, the other charges, volume pricing, the optional ePOS rental, and the VAT note. */
 const PricingPlans = () => (
   <>
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {PLANS.map((plan) => {
-        const external = plan.cta.href.startsWith('http')
-        const ctaClass = `mt-auto inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3 font-semibold ${
-          plan.tag ? 'bg-primary-500 text-white hover:bg-primary-600' : 'border border-neutral-300 text-neutral-900 hover:border-neutral-900'
-        }`
-        return (
-          <article
-            key={plan.name}
-            className={`flex flex-col gap-4 rounded-3xl bg-white p-6 lg:p-7 ${
-              // A ring rather than a thicker border, so the featured card's contents line up with the others
-              plan.tag ? 'border border-primary-500 ring-1 ring-primary-500 shadow-[0_20px_50px_rgba(0,74,145,0.12)]' : 'border border-neutral-200'
-            }`}
-          >
-            <h2 className="flex flex-wrap items-center justify-between gap-2 text-xl font-semibold text-neutral-900">
-              {plan.name}
-              {plan.tag && <span className="rounded-full bg-primary-500 px-2.5 py-0.5 text-[11px] leading-4 font-semibold text-white">{plan.tag}</span>}
-            </h2>
-            <div>
-              <p className="text-4xl font-semibold tracking-[-0.02em] text-neutral-900 leading-none">
-                {plan.price}
-                {plan.unit && <span className="ml-1.5 text-[15px] font-normal tracking-normal text-neutral-500">{plan.unit}</span>}
-              </p>
-              <p className="mt-2 text-sm text-neutral-500">{plan.fee}</p>
-            </div>
-            <p className="text-[15px] text-neutral-600 leading-relaxed">{plan.body}</p>
-            <ul className="space-y-2.5 mb-2">
-              {plan.points.map((p) => (
-                <li key={p} className="flex items-start gap-2.5 text-[15px] text-neutral-700">
-                  <Check className="w-4 h-4 text-primary-600 mt-1 shrink-0" strokeWidth={2.5} />
-                  {p}
-                </li>
-              ))}
-            </ul>
-            {external ? (
-              <a href={plan.cta.href} target="_blank" rel="noopener noreferrer" className={ctaClass}>
-                {plan.cta.label}
-              </a>
-            ) : (
-              <Link to={plan.cta.href} className={ctaClass}>
-                {plan.cta.label}
-              </Link>
-            )}
-          </article>
-        )
-      })}
+    <div className="grid gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 md:grid-cols-2">
+      {RATES.map((rate) => (
+        <article key={rate.name} className="bg-white p-6 lg:p-8">
+          <h2 className="text-xl font-semibold text-neutral-900">{rate.name}</h2>
+          <p className="mt-4 text-5xl font-bold leading-none tracking-[-0.03em] text-neutral-900">
+            {rate.figure}
+            <span className="ml-2 text-base font-normal tracking-normal text-neutral-600">{rate.unit}</span>
+          </p>
+          <p className="mt-2 text-sm text-neutral-600">{rate.note}</p>
+          <ul className="mt-6 space-y-2.5">
+            {rate.points.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-neutral-700">
+                <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-primary-600" strokeWidth={2.5} />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
     </div>
+
+    <dl className="mt-4 divide-y divide-neutral-200 rounded-2xl border border-neutral-200 bg-white">
+      {LEDGER.map((row) => (
+        <div key={row.name} className="grid gap-x-6 gap-y-1 px-5 py-4 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline">
+          <dt className="text-sm font-medium text-neutral-600">{row.name}</dt>
+          <dd className="font-semibold text-neutral-900">{row.value}</dd>
+          <dd className="text-neutral-600">{row.note}</dd>
+        </div>
+      ))}
+    </dl>
+
+    {/* Volume pricing is set with the team: a plain band, not a fourth plan */}
+    <div className="mt-4 flex flex-col gap-4 rounded-2xl border border-neutral-200 bg-white p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
+      <div>
+        <h2 className="text-xl font-semibold text-neutral-900">Moving money both ways at scale?</h2>
+        <p className="mt-1 max-w-2xl text-neutral-600">
+          Volume pricing is set with the team, based on your volumes. It suits gaming operators, PSPs and platforms paying out as well as taking in.
+        </p>
+      </div>
+      <Link to={TALK.to} className="btn-primary inline-flex shrink-0 items-center justify-center">
+        {TALK.label}
+      </Link>
+    </div>
+
     {/* The one monthly charge, and only for a shop that wants the device */}
     <div className="mt-4 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl border border-neutral-200 bg-white px-5 py-4">
       <div className="flex min-w-0 items-center gap-4">
         <img src="/tour/epos.webp" alt="" width={224} height={601} loading="lazy" className="h-14 w-auto mx-0 shrink-0" />
-        <p className="text-[15px] text-neutral-600 leading-relaxed">
+        <p className="text-neutral-600 leading-relaxed">
           <b className="font-semibold text-neutral-900">Taking payments in a shop?</b> The Ezeebit ePOS is optional: rent one for R150 a month per device, with printable receipts and cash-ups, or take payments with a free Ezeebit Pay QR code.
         </p>
       </div>
-      <Link to="/in-store" className="inline-flex items-center gap-1.5 whitespace-nowrap font-semibold text-primary-600 hover:text-primary-700">
+      <Link to="/in-store" className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap font-semibold text-primary-600 hover:text-primary-700">
         In-store payments
-        <ArrowRight className="w-4 h-4" />
+        <ArrowRight aria-hidden="true" className="w-4 h-4" />
       </Link>
     </div>
-    <p className="mt-3 text-[13px] text-neutral-500">Prices exclude VAT. Payout fees are in US dollars and the ePOS rental in rand.</p>
+    <p className="mt-3 text-sm text-neutral-600">Prices exclude VAT. Payout fees are in US dollars and the ePOS rental in rand.</p>
   </>
 )
 

@@ -3,7 +3,7 @@ import { motion } from '../lib/motion'
 import { Link } from 'react-router-dom'
 import {
   Code, ExternalLink, Copy,
-  Terminal, Webhook, Key, Shield, Zap, CheckCircle,
+  Terminal, Webhook, Key, Shield, ShieldCheck, Zap, CheckCircle,
   Globe, Database, Wallet, Send, Store,
   Fingerprint, Users
 } from 'lucide-react'
@@ -11,6 +11,8 @@ import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DevelopersHeroVisual from '../components/hero/DevelopersHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA } from '../lib/solutions'
 
 const DOCS = 'https://docs.ezeebit.com'
 
@@ -504,8 +506,14 @@ app.post(
       setTimeout(() => setCopiedCode(''), 2000)
     } catch (err) {
       console.error('Failed to copy:', err)
+      // Say so on the button too, so a failed copy is not mistaken for a working one
+      setCopiedCode(`failed-${tab}`)
+      setTimeout(() => setCopiedCode(''), 3000)
     }
   }
+
+  const copyLabel = (tab: 'request' | 'response') =>
+    copiedCode === tab ? 'Copied!' : copiedCode === `failed-${tab}` ? 'Copy failed' : 'Copy'
 
 
   return (
@@ -532,45 +540,43 @@ app.post(
         actions={
           <>
           <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
-            Get API keys
+            Get started free
             <Key className="w-5 h-5 ml-2" />
+            <NewTab />
           </a>
           <a href={DOCS} target="_blank" rel="noopener noreferrer" className={HERO_SECONDARY}>
             Full documentation
             <ExternalLink className="w-5 h-5 ml-2" />
+            <NewTab />
           </a>
           </>
         }
         trust={[
+          { icon: <ShieldCheck aria-hidden="true" />, label: FSCA },
           { icon: <CheckCircle />, label: 'Signed REST API' },
           { icon: <CheckCircle />, label: 'HMAC-SHA512' },
           { icon: <CheckCircle />, label: 'Signed webhooks' },
         ]}
         visual={<DevelopersHeroVisual environment={environment} baseUrl={baseUrls[environment]} checkoutHost={checkoutHosts[environment]} />}
       >
+        {/* A choice, so a pill; the selected one is Ezeebit Blue like every other selected tab, and the dot beside each name says which is test and which is live */}
         <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8">
-          <span className="text-sm font-medium text-neutral-300">Environment:</span>
-          <div className="flex bg-white/5 border border-white/10 rounded-lg p-1">
-            <button
-              onClick={() => setEnvironment('uat')}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                environment === 'uat'
-                  ? 'bg-warning-500 text-white shadow-sm'
-                  : 'text-neutral-300 hover:text-white'
-              }`}
-            >
-              UAT (Testing)
-            </button>
-            <button
-              onClick={() => setEnvironment('live')}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-                environment === 'live'
-                  ? 'bg-success-500 text-white shadow-sm'
-                  : 'text-neutral-300 hover:text-white'
-              }`}
-            >
-              Live (Production)
-            </button>
+          <span id="environment-label" className="text-sm font-medium text-neutral-300">Environment:</span>
+          <div role="group" aria-labelledby="environment-label" className="flex bg-white/5 border border-white/10 rounded-full p-1">
+            {([['uat', 'UAT (Testing)', 'bg-warning-400'], ['live', 'Live (Production)', 'bg-success-400']] as const).map(([env, label, dot]) => (
+              <button
+                key={env}
+                type="button"
+                aria-pressed={environment === env}
+                onClick={() => setEnvironment(env)}
+                className={`flex min-h-[44px] items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors ${
+                  environment === env ? 'bg-primary-500 text-white' : 'text-neutral-300 hover:text-white'
+                }`}
+              >
+                <span aria-hidden="true" className={`h-2 w-2 rounded-full ${dot}`} />
+                {label}
+              </button>
+            ))}
           </div>
         </div>
       </PageHero>
@@ -644,7 +650,7 @@ app.post(
                 <div className="w-10 h-10 lg:w-12 lg:h-12 shrink-0 bg-neutral-950 rounded-xl flex items-center justify-center text-primary-400 lg:mb-4 [&_svg]:w-5 [&_svg]:h-5 lg:[&_svg]:w-6 lg:[&_svg]:h-6">
                   {product.icon}
                 </div>
-                <span className="absolute right-4 top-4 lg:right-6 lg:top-6 text-[11px] lg:text-xs font-medium text-neutral-500 bg-neutral-100 px-2 py-1 rounded">
+                <span className="absolute right-4 top-4 lg:right-6 lg:top-6 text-xs font-medium text-neutral-600 bg-neutral-100 px-2 py-1 rounded">
                   {product.count}
                 </span>
                 <div className="min-w-0">
@@ -656,6 +662,7 @@ app.post(
                     {product.description}
                   </p>
                 </div>
+                <NewTab />
               </a>
             ))}
 
@@ -676,15 +683,16 @@ app.post(
           </div>
 
           {/* Endpoint Tabs */}
+          {/* Three across and two rows on a phone, so no endpoint sits past the edge; one pill row from sm up */}
           <div className="flex justify-center mb-6 lg:mb-8">
-            <div className="flex gap-1 rounded-full bg-neutral-950 p-1 overflow-x-auto max-w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div role="group" aria-label="API endpoint" className="grid w-full max-w-md grid-cols-3 gap-1 rounded-3xl bg-neutral-950 p-1 sm:flex sm:w-auto sm:max-w-full sm:rounded-full sm:overflow-x-auto sm:[scrollbar-width:none] sm:[&::-webkit-scrollbar]:hidden">
               {Object.entries(apiEndpoints).map(([key, endpoint]) => (
                 <button
                   key={key}
                   type="button"
                   aria-pressed={activeTab === key}
                   onClick={() => setActiveTab(key)}
-                  className={`min-h-[40px] rounded-full px-3.5 lg:px-5 text-sm font-semibold whitespace-nowrap transition-colors ${
+                  className={`min-h-[44px] rounded-full px-2 sm:px-3.5 lg:px-5 text-center text-sm font-semibold leading-tight sm:whitespace-nowrap transition-colors ${
                     activeTab === key
                       ? 'bg-primary-500 text-white'
                       : 'text-neutral-300 hover:text-white'
@@ -705,7 +713,7 @@ app.post(
             className="w-full"
           >
             <div className="flex flex-wrap items-center justify-center gap-3 mb-4 lg:mb-6">
-              <span className="px-2 py-1 bg-success-600 text-white rounded text-xs font-medium">
+              <span className="px-2 py-1 bg-success-700 text-white rounded text-xs font-medium">
                 {currentEndpoint.method}
               </span>
               <code className="text-sm font-mono text-neutral-700 bg-neutral-50 border border-neutral-200 px-3 py-1 rounded break-all">
@@ -742,11 +750,12 @@ app.post(
                     </div>
                     <button
                       type="button"
+                      aria-label={`${copyLabel('request')} ${currentEndpoint.inbound ? 'raw payload' : 'request'}`}
                       onClick={() => copyCode(currentEndpoint[lang], 'request')}
-                      className="flex shrink-0 items-center text-sm text-neutral-400 hover:text-white transition-colors"
+                      className="flex min-h-[44px] shrink-0 items-center px-2 text-sm text-neutral-400 hover:text-white transition-colors"
                     >
-                      <Copy className="w-4 h-4 mr-1" />
-                      {copiedCode === 'request' ? 'Copied!' : 'Copy'}
+                      <Copy aria-hidden="true" className="w-4 h-4 mr-1" />
+                      {copyLabel('request')}
                     </button>
                   </div>
                   <pre className={CODE}>
@@ -764,17 +773,18 @@ app.post(
                       <span className="text-neutral-300 text-sm">
                         {currentEndpoint.inbound ? 'Payload' : 'Response'}
                       </span>
-                      <span className="px-2 py-1 bg-success-600 rounded text-xs font-medium">
+                      <span className="px-2 py-1 bg-success-700 rounded text-xs font-medium">
                         {currentEndpoint.inbound ? 'signed' : 'code 200'}
                       </span>
                     </div>
                     <button
                       type="button"
+                      aria-label={`${copyLabel('response')} ${currentEndpoint.inbound ? 'payload' : 'response'}`}
                       onClick={() => copyCode(currentEndpoint.response, 'response')}
-                      className="flex shrink-0 items-center text-sm text-neutral-400 hover:text-white transition-colors"
+                      className="flex min-h-[44px] shrink-0 items-center px-2 text-sm text-neutral-400 hover:text-white transition-colors"
                     >
-                      <Copy className="w-4 h-4 mr-1" />
-                      {copiedCode === 'response' ? 'Copied!' : 'Copy'}
+                      <Copy aria-hidden="true" className="w-4 h-4 mr-1" />
+                      {copyLabel('response')}
                     </button>
                   </div>
                   <pre className={CODE}>
@@ -795,6 +805,7 @@ app.post(
                 className="text-primary-700 underline hover:text-primary-900 whitespace-nowrap text-sm"
               >
                 Read the reference
+                <NewTab />
               </a>
             </div>
           </motion.div>
@@ -827,6 +838,7 @@ app.post(
               >
                 Merchant &amp; store management
                 <ExternalLink className="w-4 h-4 ml-2" />
+                <NewTab />
               </a>
             </div>
 
@@ -838,7 +850,7 @@ app.post(
                   <Database className="w-5 h-5 text-primary-500 mr-3 flex-shrink-0" />
                   <div>
                     <div className="font-semibold text-neutral-900 text-sm">Merchant</div>
-                    <div className="text-xs text-neutral-500">Your account, your credentials, your KYB</div>
+                    <div className="text-xs text-neutral-600">Your account, your credentials, your KYB</div>
                   </div>
                 </div>
                 <div className="ml-4 pl-4 border-l-2 border-neutral-200 space-y-2 pt-2">
@@ -919,8 +931,9 @@ app.post(
                 rel="noopener noreferrer"
                 className={HERO_PRIMARY}
               >
-                Get API keys
+                Get started free
                 <Key className="w-5 h-5 ml-2 inline" />
+                <NewTab />
               </a>
               <a
                 href={DOCS}
@@ -930,6 +943,7 @@ app.post(
               >
                 Full documentation
                 <ExternalLink className="w-5 h-5 ml-2 inline" />
+                <NewTab />
               </a>
             </div>
           </div>

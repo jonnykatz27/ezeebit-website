@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import PageLoader from './components/PageLoader'
+import RouteErrorBoundary from './components/RouteErrorBoundary'
 import { hasDarkHero } from './lib/darkHero'
 import {
   Home, InStore, Online, OTC, Payouts, Platforms, Wallets, Pricing, Developers,
@@ -14,7 +15,10 @@ function ScrollToTop() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
-    window.scrollTo(0, 0)
+    // A link to a heading on the page (#terms-5-...) goes to that heading; anything else goes to the top
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null
+    if (target) target.scrollIntoView({ block: 'start' })
+    else window.scrollTo(0, 0)
   }, [pathname, hash])
 
   return null
@@ -30,6 +34,7 @@ function App() {
       <Header />
       <ScrollToTop />
       <main id="main">
+      <RouteErrorBoundary resetKey={pathname}>
       <AnimatePresence mode="wait">
           <Routes>
             <Route path="/" element={<Suspense fallback={<PageLoader />}><Home /></Suspense>} />
@@ -59,6 +64,7 @@ function App() {
             <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFound /></Suspense>} />
           </Routes>
       </AnimatePresence>
+      </RouteErrorBoundary>
       </main>
       <Footer />
     </div>

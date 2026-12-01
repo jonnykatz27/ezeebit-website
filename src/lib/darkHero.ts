@@ -10,8 +10,14 @@ import { SOLUTIONS, solutionPath } from './solutions'
 const DARK_HERO_PATHS = new Set([
   '/', '/in-store', '/online', '/platforms', '/payouts', '/wallets', '/otc', '/pricing', '/developers',
   '/contact', '/book-a-call', '/careers', '/resources', '/resources/about', '/resources/faq', '/resources/blog',
-  '/resources/user-manual', '/resources/where-to-spend', '/ezeebit-resources',
+  '/resources/user-manual', '/resources/where-to-spend', '/ezeebit-resources', '/resources/legal', '/signup',
   ...SOLUTIONS.map(solutionPath),
 ])
 
-export const hasDarkHero = (pathname: string) => DARK_HERO_PATHS.has(pathname.replace(/\/+$/, '') || '/')
+/** Pages under these prefixes (a blog post, a store page) open on the dark hero too. */
+const DARK_HERO_PREFIXES = ['/blog/', '/resources/stores/']
+
+export const hasDarkHero = (pathname: string) => {
+  const path = pathname.replace(/\/+$/, '') || '/'
+  return DARK_HERO_PATHS.has(path) || DARK_HERO_PREFIXES.some((prefix) => path.startsWith(prefix))
+}

@@ -11,20 +11,26 @@ export const HERO_PRIMARY = 'btn-primary text-base sm:text-lg px-6 sm:px-8 py-3 
 export const HERO_SECONDARY =
   'rounded-xl font-medium text-white border border-white/20 hover:border-white/40 hover:bg-white/5 transition-all duration-200 text-base sm:text-lg px-6 sm:px-8 py-3 sm:py-4 min-h-[48px] flex items-center justify-center'
 
-/** The search field some heroes carry, styled the same on every page. */
-export const HeroSearch = ({ placeholder, value, onChange }: { placeholder: string; value?: string; onChange?: (value: string) => void }) => (
-  <div className="max-w-2xl mx-auto">
+/**
+ * The search field some heroes carry, styled the same on every page. Pass
+ * `status` ("3 questions found") and it is announced as the results change,
+ * for people who cannot see the list update underneath.
+ */
+export const HeroSearch = ({ placeholder, value, onChange, status }: { placeholder: string; value?: string; onChange?: (value: string) => void; status?: string }) => (
+  <div className="max-w-2xl mx-auto" role="search">
     <div className="relative">
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 w-5 h-5" />
+      <Search aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 w-5 h-5" />
       <input
-        type="text"
+        type="search"
         aria-label={placeholder}
         placeholder={placeholder}
         value={value}
         onChange={onChange && ((e) => onChange(e.target.value))}
-        className="w-full pl-12 pr-4 py-3.5 md:py-4 rounded-xl border border-white/10 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent text-base md:text-lg"
+        // Neutral 500 on white is 4.8:1; the browser's grey placeholder is 2.5:1
+        className="w-full pl-12 pr-4 py-3.5 md:py-4 rounded-xl border border-white/10 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-400 focus:border-transparent text-base md:text-lg placeholder:text-neutral-500"
       />
     </div>
+    <p role="status" className="sr-only">{status}</p>
   </div>
 )
 
@@ -104,6 +110,8 @@ const PageHero = ({ title, accent, description, actions, trust, visual, children
         }`}
       >
         <span className="block">{title}</span>
+        {/* The space is for anything that reads the heading as one line of text: "Get in touch with our team", not "touchwith" */}
+        {accent && ' '}
         {accent && <span className="block text-primary-400">{accent}</span>}
       </h1>
 

@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion'
 import { motion } from '../lib/motion'
 import { hasDarkHero } from '../lib/darkHero'
 import { SOLUTIONS, solutionPath } from '../lib/solutions'
+import NewTab from './NewTab'
 
 type NavLink = {
   name: string
@@ -343,6 +344,7 @@ const Header = () => {
               className={`text-base font-medium transition-colors px-2.5 xl:px-3 py-2 rounded-lg ${navLink(false)}`}
             >
               Login
+              <NewTab />
             </a>
             {/*
               Same size as Get started beside it, outlined so Get started stays the main call.
@@ -478,6 +480,7 @@ const Header = () => {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Login
+                    <NewTab />
                   </a>
                   <Link
                     to="/book-a-call"

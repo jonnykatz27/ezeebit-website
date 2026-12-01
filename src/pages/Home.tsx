@@ -20,9 +20,7 @@ import { PortalDashboard, PortalIncome, PortalTransactions } from '../components
 import DarkBackdrop from '../components/DarkBackdrop'
 import { LIVE_MARKETS } from '../lib/schema'
 import { FSCA, SOLUTIONS, SOLUTION_ICONS, TALK, solutionPath } from '../lib/solutions'
-
-/** Said to a screen reader on a link that opens in a new tab, such as sign-up. */
-const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>
+import NewTab from '../components/NewTab'
 
 /**
  * The facts the homepage repeats, worded as the product pages, the FAQ and
@@ -215,7 +213,7 @@ const PAY_INS: Stop = {
       label: 'Online checkout',
       sides: [
         [
-          { icon: Plug, caption: 'Plugins', value: 'Shopify, WooCommerce, Magento', sub: 'Or the API' },
+          { icon: Plug, caption: 'Plugin', value: 'Shopify', sub: 'Or the API, or a custom build' },
           { icon: MousePointerClick, caption: 'Checkout', value: 'Opens from Pay with crypto', sub: 'With the order total carried over' },
         ],
         CHECKOUT_SIDES,
@@ -583,7 +581,7 @@ function SideColumn({ stop, col, showing }: { stop: Stop; col: 0 | 1; showing: s
 /** What each screen in a tab's menu is: the Pay-ins channels and the portal's pages. */
 const SCREEN_NOTES: Record<string, { icon: LucideIcon; note: string }> = {
   'in-store': { icon: Store, note: 'On the Ezeebit ePOS or an Ezeebit Pay QR code' },
-  online: { icon: ShoppingCart, note: 'Shopify, WooCommerce, Magento, or the API' },
+  online: { icon: ShoppingCart, note: 'The Shopify plugin or the API' },
   platforms: { icon: Wallet, note: 'Deposits from your own cashier' },
   'portal-dashboard': { icon: LayoutDashboard, note: 'Your balance and the payments coming in' },
   'portal-transactions': { icon: Receipt, note: 'Every payment, by channel, store, and order' },

@@ -10,10 +10,13 @@ import FaqBlock from '../components/FaqBlock'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import OnlineHeroVisual from '../components/hero/OnlineHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { TALK } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
 
 /** The questions this page answers, shown above the closing section and emitted as FAQPage data. */
 const onlineFaqs = [
-  { question: "Which store platforms have plugins?", answer: "Shopify, WooCommerce, and Magento. Anything else can use the API." },
+  { question: "Which store platforms have plugins?", answer: "Shopify has a ready-made plugin. For WooCommerce, Magento, or any other platform, the team can build a plugin with you, or you can use the API directly." },
   { question: "How do customers pay?", answer: "They choose crypto at checkout and pay from any wallet on-chain, through WalletConnect, or directly from Luno, VALR, or Binance. The order total carries over and the rate is locked when they pay." },
   { question: "What does it cost?", answer: "1% or less per payment, excluding VAT. There are no setup fees and no monthly platform fees." },
   { question: "When do I get paid?", answer: "The same day, in local currency or in stablecoin." },
@@ -23,30 +26,36 @@ const onlineFaqs = [
 const Online = () => {
   const [activeTab, setActiveTab] = useState('shopify')
 
+  // Shopify has a ready-made plugin. WooCommerce and Magento do not: they are
+  // built to order with the team (confirmed 1 December 2026), so they are never
+  // shown as "coming soon" or as something to install.
   const platforms = [
     {
       id: 'shopify',
       name: 'Shopify',
       logo: '/shopify-icon.png',
+      live: true,
       description: 'One-click installation with full theme integration',
-      features: ['Seamless checkout', 'Real-time rates', 'Mobile optimized', 'Multi-currency'],
+      features: ['Seamless checkout', 'Real-time rates', 'Works on mobile', 'Multi-currency'],
       installTime: '2 minutes'
     },
     {
       id: 'woocommerce',
       name: 'WooCommerce',
       logo: '/woocommerce-logo.png',
-      description: 'WordPress plugin with advanced customization options',
-      features: ['Custom checkout', 'Order management', 'Tax integration', 'Analytics'],
-      installTime: '5 minutes'
+      live: false,
+      description: 'A WordPress plugin built around your store, scoped and built with our team.',
+      features: ['Built around your checkout', 'Scoped with the team on a call', 'Runs on the same API as every integration'],
+      installTime: ''
     },
     {
       id: 'magento',
       name: 'Magento',
       logo: '/magento-logo.png',
-      description: 'Enterprise-grade extension for complex stores',
-      features: ['Multi-store support', 'B2B features', 'Advanced reporting', 'API access'],
-      installTime: '10 minutes'
+      live: false,
+      description: 'An extension built around your store and its rules, scoped and built with our team.',
+      features: ['Built around your checkout', 'Scoped with the team on a call', 'Runs on the same API as every integration'],
+      installTime: ''
     }
   ]
 
@@ -54,30 +63,30 @@ const Online = () => {
     {
       icon: <Plug className="w-6 h-6" />,
       title: "Zero-code integration",
-      description: "Install our plugins in minutes without any technical knowledge required"
+      description: "Install the Shopify plugin in minutes with no technical knowledge, or build on the API for any other store"
     },
     {
       icon: <Zap className="w-6 h-6" />,
-      title: "Real-time processing",
-      description: "Instant transaction confirmation with live exchange rates and fees"
+      title: "Live rates",
+      description: "Customers see the exchange rate and fees before they pay, and the rate is locked when they pay"
     },
     {
       icon: <Shield className="w-6 h-6" />,
-      title: "Secure checkout",
-      description: "End-to-end encrypted payment flow ensuring maximum transaction security"
+      title: "Checked and signed",
+      description: "Wallet screening is handled for you, and signed webhooks let your store verify every payment notification"
     },
     {
       icon: <BarChart3 className="w-6 h-6" />,
-      title: "Advanced analytics",
-      description: "Detailed insights into crypto payment trends and customer behavior"
+      title: "Merchant Portal",
+      description: "Balances, transactions, reports and withdrawals in one place"
     }
   ]
 
   return (
     <>
       <SEO
-        title="Crypto checkout for Shopify, WooCommerce, and Magento"
-        description="Add crypto and stablecoin checkout to your website with a plugin for Shopify, WooCommerce, or Magento, or the API. 1% or less per payment, with no chargebacks."
+        title="Crypto checkout for Shopify and online stores"
+        description="Add crypto and stablecoin checkout with the Shopify plugin or the API, or have the team build one for WooCommerce or Magento. 1% or less per payment, no chargebacks."
         canonicalUrl="/online"
         crumbs={[{ name: 'Online payments', path: '/online' }]}
         service={{ name: 'Online crypto checkout', serviceType: 'Crypto payment gateway' }}
@@ -94,18 +103,20 @@ const Online = () => {
         kicker="Online checkout"
         title="Stablecoin checkout"
         accent="for your online store."
-        description="Add stablecoin and crypto payments to your store with zero-code plugins, or build on our API. Customers pay with Bitcoin, Ethereum, stablecoins, and more, and you're settled in ZAR, KES, NGN or USD."
+        description="Add stablecoin and crypto payments to your store with the Shopify plugin or our API. WooCommerce, Magento and other platforms can be built to order. Customers pay with Bitcoin, Ethereum, stablecoins, and more, and you're settled in ZAR, KES, NGN or USD."
         actions={
           <>
           <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
-            Install a plugin
+            Get started free
             <ArrowRight className="w-5 h-5 ml-2" />
+            <NewTab />
           </a>
-          <Link to="/developers" className={HERO_SECONDARY}>
-            View the docs
+          <Link to={TALK.to} className={HERO_SECONDARY}>
+            {TALK.label}
           </Link>
           </>
         }
+        trust={HERO_TRUST}
         visual={<OnlineHeroVisual />}
         itemProps
       />
@@ -119,10 +130,10 @@ const Online = () => {
             className="section-head"
           >
             <h2 className="section-title">
-              Seamless platform integration
+              Add it to the platform you already run
             </h2>
             <p className="section-lead">
-              Install our plugins on your favorite e-commerce platform in minutes. No coding required.
+              Use the Shopify plugin, have the team build one for your platform, or build on the API yourself.
             </p>
           </motion.div>
 
@@ -132,8 +143,10 @@ const Online = () => {
               {platforms.map((platform) => (
                 <button
                   key={platform.id}
+                  type="button"
+                  aria-pressed={activeTab === platform.id}
                   onClick={() => setActiveTab(platform.id)}
-                  className={`px-3 md:px-6 py-2 md:py-3 rounded-md font-medium transition-all text-sm md:text-base whitespace-nowrap flex-shrink-0 ${
+                  className={`px-3 md:px-6 py-2 md:py-3 min-h-[44px] rounded-md font-medium transition-all text-sm md:text-base whitespace-nowrap flex-shrink-0 ${
                     activeTab === platform.id
                       ? 'bg-white text-primary-500 shadow-sm'
                       : 'text-neutral-600 hover:text-neutral-900'
@@ -155,30 +168,27 @@ const Online = () => {
             {platforms.map((platform) => (
               activeTab === platform.id && (
                 <div key={platform.id} className="relative">
-                  {platform.id !== 'shopify' && (
-                    <div className="absolute inset-0 flex items-center justify-center z-10 rounded-lg">
-                      <div className="text-center">
-                        <div className="text-xl md:text-3xl font-bold text-neutral-900 mb-2">Coming Soon</div>
-                        <div className="text-sm md:text-base text-neutral-600">This integration is currently in development</div>
-                      </div>
-                    </div>
-                  )}
-                  <div className={`grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 items-center ${
-                    platform.id !== 'shopify' ? 'filter blur-sm opacity-50' : ''
-                  }`}>
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8 items-center">
                   <div>
                     <div className="flex items-center mb-4 justify-center lg:justify-start">
                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-lg flex items-center justify-center mr-4">
-                        <img src={platform.logo} alt={platform.name} className="w-8 h-8 object-contain" />
+                        {/* The name beside it is the label, so the logo is decoration */}
+                        <img src={platform.logo} alt="" width={32} height={32} className="w-8 h-8 object-contain" />
                       </div>
                       <div>
                         <h3 className="text-xl md:text-2xl font-bold text-neutral-900">{platform.name}</h3>
-                        <p className="text-xs md:text-sm text-neutral-500">Install time: {platform.installTime}</p>
+                        <p className="text-xs md:text-sm text-neutral-600">
+                          {platform.live ? `Install time: ${platform.installTime}` : 'Built to order with the team'}
+                        </p>
                       </div>
                     </div>
                     <img
                       src="/online-checkout.webp"
-                      alt={`${platform.name} integration`}
+                      alt="The Ezeebit checkout open in an online store"
+                      width={1500}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full max-w-sm mx-auto my-4 lg:hidden"
                     />
                     <p className="text-sm md:text-base text-neutral-600 mb-4 md:mb-6 text-center lg:text-left">{platform.description}</p>
@@ -191,42 +201,47 @@ const Online = () => {
                       ))}
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
-                      {platform.id === 'shopify' ? (
-                        <a
-                          href="https://merchant.ezeebit.com/#/signup"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary flex items-center justify-center w-full sm:w-auto"
-                        >
-                          Get started
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
+                      {platform.live ? (
+                        <>
+                          <a
+                            href="https://merchant.ezeebit.com/#/signup"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary flex items-center justify-center w-full sm:w-auto"
+                          >
+                            Get started free
+                            <NewTab />
+                          </a>
+                          <a
+                            href="https://youtu.be/nsju8wPu5oY?si=QTJfvOeNf8nV4b-l"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-outline flex items-center justify-center w-full sm:w-auto"
+                          >
+                            <ExternalLink aria-hidden="true" className="w-4 h-4 mr-2" />
+                            Watch the install guide
+                            <NewTab />
+                          </a>
+                        </>
                       ) : (
-                        <button className="btn-primary flex items-center justify-center opacity-50 cursor-not-allowed w-full sm:w-auto" disabled>
-                          Coming Soon
-                        </button>
-                      )}
-                      {platform.id === 'shopify' ? (
-                        <a
-                          href="https://youtu.be/nsju8wPu5oY?si=QTJfvOeNf8nV4b-l"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-outline flex items-center justify-center w-full sm:w-auto"
-                        >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          View Guide
-                        </a>
-                      ) : (
-                        <button className="btn-outline flex items-center justify-center w-full sm:w-auto opacity-50 cursor-not-allowed" disabled>
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          View Guide
-                        </button>
+                        <>
+                          <Link to={TALK.to} className="btn-primary flex items-center justify-center w-full sm:w-auto">
+                            {TALK.label}
+                          </Link>
+                          <Link to="/developers" className="btn-outline flex items-center justify-center w-full sm:w-auto">
+                            Build on the API
+                          </Link>
+                        </>
                       )}
                     </div>
                   </div>
                   <img
                     src="/online-checkout.webp"
-                    alt={`${platform.name} integration`}
+                    alt="The Ezeebit checkout open in an online store"
+                    width={1500}
+                    height={750}
+                    loading="lazy"
+                    decoding="async"
                     className="hidden lg:block lg:w-[120%] lg:max-w-none lg:-ml-16"
                   />
                   </div>
@@ -317,15 +332,16 @@ const Online = () => {
               Start accepting stablecoin and crypto payments today
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-              Install our plugin in minutes and start accepting stablecoin and cryptocurrency payments from customers worldwide.
+              Sign up and go live on your own with the Shopify plugin or the API, or talk to the team about a build for your platform.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
-                Install plugin now
+                Get started free
                 <ArrowRight className="w-5 h-5 ml-2 inline" />
+                <NewTab />
               </a>
-              <Link to="/developers" className={HERO_SECONDARY}>
-                View documentation
+              <Link to={TALK.to} className={HERO_SECONDARY}>
+                {TALK.label}
               </Link>
             </div>
           </motion.div>

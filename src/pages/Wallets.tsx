@@ -9,6 +9,9 @@ import FaqBlock from '../components/FaqBlock'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import WalletsHeroVisual from '../components/hero/WalletsHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA, TALK } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
 
 /** The questions this page answers, shown above the closing section and emitted as FAQPage data. */
 const walletFaqs = [
@@ -49,7 +52,7 @@ const Wallets = () => {
     {
       icon: <ShieldCheck className="w-6 h-6" />,
       title: "Regulated by the FSCA",
-      description: "Ezeebit holds your balances as a Crypto Asset Service Provider regulated by the FSCA, FSP No. 53664, with FIC and POPIA obligations built in."
+      description: `${FSCA} FIC and POPIA obligations are built in.`
     }
   ]
 
@@ -98,12 +101,14 @@ const Wallets = () => {
             <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
               Get started free
               <ArrowRight className="w-5 h-5 ml-2" />
+              <NewTab />
             </a>
             <Link to="/developers" className={HERO_SECONDARY}>
               View the API
             </Link>
             </>
           }
+          trust={HERO_TRUST}
           visual={<WalletsHeroVisual />}
           itemProps
         />
@@ -208,16 +213,20 @@ const Wallets = () => {
               <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
                 Sign up and your fiat and USDT wallets are ready from your first transaction.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
                   href="https://merchant.ezeebit.com/#/signup"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={HERO_PRIMARY}
                 >
-                  Sign up
+                  Get started free
                   <ArrowRight className="w-5 h-5 ml-2 inline" />
+                  <NewTab />
                 </a>
+                <Link to={TALK.to} className={HERO_SECONDARY}>
+                  {TALK.label}
+                </Link>
               </div>
             </motion.div>
           </div>

@@ -12,7 +12,7 @@ Ezeebit does not offer retail crypto trading and this site does not give investm
 
 - **Platforms**: crypto pay-ins and stablecoin payouts for gaming, trading, wallet, and payment platforms, through one API. <https://ezeebit.com/platforms>
 - **In-store**: the Ezeebit ePOS, an Android point of sale for physical stores, and free Ezeebit Pay QR codes. <https://ezeebit.com/in-store>
-- **Online**: plugins for Shopify, WooCommerce, and Magento, and a hosted checkout through the API. <https://ezeebit.com/online>
+- **Online**: a Shopify plugin and a hosted checkout through the API; WooCommerce, Magento and other platforms can be built to order. <https://ezeebit.com/online>
 - **Payouts**: pay customers from a fiat balance in USDT, with more stablecoins coming soon. The recipient opens a link, chooses the network, and adds their own wallet. <https://ezeebit.com/payouts>
 - **Wallets**: hold fiat and USDT, convert between them at a quoted rate, fund payouts, and withdraw to a bank account or a wallet. <https://ezeebit.com/wallets>
 - **Customer accounts**: a USDT wallet for each of a platform's customers, with deposit addresses on Ethereum, BNB Smart Chain, Tron, and Solana. <https://docs.ezeebit.com/customer-accounts/overview>
@@ -77,7 +77,7 @@ Supported assets are BTC, ETH, USDT, USDC, BNB, DAI, PAXG, ZARP, and ZARU, on Bi
 - Founders: Daniel Katz (CEO), Jonathan Katz (COO), David Katz (co-founder)
 - Investors: Founder Collective, Raba Partnership, and Digital Currency Group
 - Contact: support@ezeebit.com, +27 21 879 5074, WhatsApp +27 79 443 9375
-- Talk to sales: <https://ezeebit.com/book-a-call>
+- Talk to the team: <https://ezeebit.com/book-a-call>
 - Merchant Portal: <https://merchant.ezeebit.com/>
 - API documentation: <https://docs.ezeebit.com/>
 - Trust Centre: <https://trust.ezeebit.com/>
@@ -88,7 +88,7 @@ Supported assets are BTC, ETH, USDT, USDC, BNB, DAI, PAXG, ZARP, and ZARU, on Bi
 - [Home](https://ezeebit.com/): Crypto and stablecoin payment infrastructure for merchants and platforms
 - [Platforms](https://ezeebit.com/platforms): Crypto pay-ins and payouts for platforms
 - [In-store](https://ezeebit.com/in-store): The Ezeebit ePOS and Ezeebit Pay QR codes
-- [Online](https://ezeebit.com/online): Checkout for Shopify, WooCommerce, and Magento
+- [Online](https://ezeebit.com/online): Checkout for Shopify and online stores
 - [Payouts](https://ezeebit.com/payouts): Pay customers in USDT, with more stablecoins coming soon
 - [Wallets](https://ezeebit.com/wallets): Fiat and USDT balances
 - [OTC desk](https://ezeebit.com/otc): Large trades
@@ -104,7 +104,7 @@ Supported assets are BTC, ETH, USDT, USDC, BNB, DAI, PAXG, ZARP, and ZARU, on Bi
 - [Large trades](https://ezeebit.com/solutions/large-trades): Firm prices from the OTC desk
 - [About](https://ezeebit.com/resources/about): Company background, team, and investors
 - [FAQ](https://ezeebit.com/resources/faq): Common questions
-- [Book a call](https://ezeebit.com/book-a-call): Talk to sales
+- [Book a call](https://ezeebit.com/book-a-call): Talk to the team
 - [Contact](https://ezeebit.com/contact): Phone, email, and WhatsApp
 - [Blog](https://ezeebit.com/resources/blog): Product and company notes
 - [Where to spend](https://ezeebit.com/resources/where-to-spend): Stores in South Africa that accept crypto through Ezeebit

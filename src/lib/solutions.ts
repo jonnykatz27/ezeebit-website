@@ -310,18 +310,18 @@ export const SOLUTIONS: Solution[] = [
     card: 'Crypto checkout with a plugin or the API.',
     seo: {
       title: 'Crypto checkout for online stores',
-      description: 'Add stablecoin and crypto checkout to Shopify, WooCommerce, or Magento, or build on the API. 1% or less per payment, with no setup fees.',
+      description: 'Add stablecoin and crypto checkout with the Shopify plugin or the API, or have the team build one for WooCommerce or Magento. 1% or less per payment, no setup fees.',
     },
     hero: {
       title: 'Crypto checkout',
       accent: 'for online stores.',
-      description: 'Add stablecoin and crypto payments to your store with a plugin for Shopify, WooCommerce, or Magento, or build on the API. You receive exactly the amount you charged.',
+      description: 'Add stablecoin and crypto payments to your store with the Shopify plugin or the API, or have the team build a plugin for WooCommerce or Magento. You receive exactly the amount you charged.',
     },
     visual: 'online',
     primary: SIGNUP,
     secondary: { label: 'See online checkout', to: '/online' },
     points: [
-      { icon: Plug, title: 'A plugin or the API', body: 'Zero-code plugins for Shopify, WooCommerce, and Magento, or build on the API.' },
+      { icon: Plug, title: 'A plugin or the API', body: 'A zero-code Shopify plugin, or build on the API. WooCommerce and Magento plugins are built to order.' },
       { icon: Wallet, title: 'The wallet they already use', body: 'Customers pay from any wallet, 700+ wallets through WalletConnect, or Luno, VALR, and Binance.' },
       { icon: Lock, title: 'Exactly what you charged', body: 'The customer sees and accepts the rate before paying, so you receive the full amount.' },
       { icon: Ban, title: 'No chargebacks', body: 'Confirmed crypto payments are final.' },
@@ -342,7 +342,7 @@ export const SOLUTIONS: Solution[] = [
       { name: 'Pricing', to: '/pricing', body: '1% or less per payment, with no setup fees.' },
     ],
     faqs: [
-      { question: 'Which store platforms have plugins?', answer: 'Shopify, WooCommerce, and Magento. Anything else can use the API.' },
+      { question: 'Which store platforms have plugins?', answer: 'Shopify has a ready-made plugin. For WooCommerce, Magento, or any other platform, the team can build a plugin with you, or you can use the API directly.' },
       { question: 'What does it cost?', answer: '1% or less per payment, excluding VAT. There are no setup fees and no monthly platform fees.' },
       { question: 'When do I get paid?', answer: 'The same day, in local currency or in stablecoin.' },
     ],

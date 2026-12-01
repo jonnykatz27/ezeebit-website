@@ -21,10 +21,9 @@ const ORDERS = [
   { no: 1045, zar: 6_200, method: 1 },
 ]
 
+// Only Shopify has a ready-made plugin; WooCommerce and Magento are built to order
 const PLUGINS = [
   { name: 'Shopify', logo: '/shopify-icon.png' },
-  { name: 'WooCommerce', logo: '/woocommerce-logo.png' },
-  { name: 'Magento', logo: '/magento-logo.png' },
 ]
 
 /**
@@ -164,8 +163,9 @@ const OnlineHeroVisual = () => {
         <span className={LABEL}>Plugs into</span>
         <span className="flex items-center gap-2">
           {PLUGINS.map((p) => (
-            <img key={p.name} src={p.logo} alt="" title={p.name} className="w-8 h-8 rounded-lg bg-white border border-neutral-100 object-contain p-1" />
+            <img key={p.name} src={p.logo} alt="" title={p.name} width={32} height={32} className="w-8 h-8 rounded-lg bg-white border border-neutral-100 object-contain p-1" />
           ))}
+          <span className="text-xs font-medium text-neutral-600">or the API</span>
         </span>
       </motion.div>
     </HeroStage>

@@ -7,7 +7,8 @@ import {
 import SEO from '../components/SEO'
 import FaqBlock from '../components/FaqBlock'
 import SectionHeader from '../components/SectionHeader'
-import { SOLUTION_ICONS, findSolution, solutionPath } from '../lib/solutions'
+import { FSCA, SOLUTION_ICONS, findSolution, solutionPath } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
 import {
   PillarsSection, PayinsSection, DepositSection, PayoutSection, CaseStudiesSection,
   type Feature, type Step,
@@ -47,7 +48,7 @@ const Platforms = () => {
     {
       icon: ShieldCheck,
       title: "We handle the rest",
-      body: "Compliance, volatility and the movement of funds are on us. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider and handles KYC and AML, the Travel Rule, address screening, hedging and on-chain settlement."
+      body: "Compliance, volatility and the movement of funds are on us. " + FSCA + " We handle KYC and AML, the Travel Rule, address screening, hedging and on-chain settlement."
     }
   ]
 
@@ -59,7 +60,7 @@ const Platforms = () => {
     },
     {
       icon: Zap,
-      title: "Credited in seconds",
+      title: "Credited when it is final",
       body: "We watch the chains, apply each network's confirmation rules, and send a signed webhook the moment a deposit is final."
     },
     {
@@ -127,7 +128,7 @@ const Platforms = () => {
     {
       slug: "gaming-and-betting",
       title: "Gaming and betting",
-      description: "Players deposit in seconds and withdraw winnings in stablecoin, with no chargebacks on the way in."
+      description: "Players deposit from any wallet and withdraw winnings in stablecoin, with no chargebacks on the way in."
     },
     {
       slug: "trading-and-investment",
@@ -180,6 +181,7 @@ const Platforms = () => {
             </Link>
             </>
           }
+          trust={HERO_TRUST}
           visual={<PlatformsHeroVisual />}
           itemProps
         />

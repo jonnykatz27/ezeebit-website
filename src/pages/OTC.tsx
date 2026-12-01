@@ -9,6 +9,9 @@ import FaqBlock from '../components/FaqBlock'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import OTCHeroVisual from '../components/hero/OTCHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA, TALK } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
 
 /** The questions this page answers, shown above the closing section and emitted as FAQPage data. */
 const otcFaqs = [
@@ -22,18 +25,18 @@ const OTC = () => {
   const features = [
     {
       icon: <TrendingUp className="w-6 h-6" />,
-      title: "Deep liquidity",
-      description: "Execute large crypto-to-fiat trades in a single transaction without moving the market against you."
+      title: "Built for large trades",
+      description: "Get a firm quote for the full size from a dealer, instead of working an order on an exchange."
     },
     {
       icon: <Banknote className="w-6 h-6" />,
-      title: "Tight, locked pricing",
-      description: "Get a firm quote upfront with competitive spreads. The rate you accept is the rate you settle at."
+      title: "A locked price",
+      description: "Get a firm quote upfront. The rate you accept is the rate you settle at."
     },
     {
       icon: <Clock className="w-6 h-6" />,
       title: "Same-day settlement",
-      description: "Funds land in your bank account in ZAR, KES, NGN or USD, often within hours of trade confirmation."
+      description: "Settled the same day in ZAR, KES, NGN or USD."
     },
     {
       icon: <UserCheck className="w-6 h-6" />,
@@ -42,13 +45,13 @@ const OTC = () => {
     },
     {
       icon: <ShieldCheck className="w-6 h-6" />,
-      title: "Compliant by design",
-      description: "Full KYC/AML onboarding and reporting, so every trade stands up to scrutiny."
+      title: "Regulated",
+      description: FSCA
     },
     {
       icon: <Lock className="w-6 h-6" />,
-      title: "Secure custody",
-      description: "Institutional-grade handling of assets throughout the trade lifecycle."
+      title: "Compliance handled",
+      description: "KYC/KYB, wallet screening and Travel Rule data are handled for you."
     }
   ]
 
@@ -94,15 +97,18 @@ const OTC = () => {
           description="Buy or sell crypto at scale without moving the market. Get a firm quote, lock the rate, and settle the same day in ZAR, KES, NGN or USD, with a dedicated dealer handling every trade."
           actions={
             <>
-            <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
-              Get started free
+            {/* A desk product starts with a conversation, so the call leads and sign-up is the quieter option */}
+            <Link to={TALK.to} className={HERO_PRIMARY}>
+              {TALK.label}
               <ArrowRight className="w-5 h-5 ml-2" />
-            </a>
-            <Link to="/book-a-call" className={HERO_SECONDARY}>
-              Talk to the desk
             </Link>
+            <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_SECONDARY}>
+              Get started free
+              <NewTab />
+            </a>
             </>
           }
+          trust={HERO_TRUST}
           visual={<OTCHeroVisual />}
           itemProps
         />
@@ -206,17 +212,21 @@ const OTC = () => {
                 Ready to trade at scale?
               </h2>
               <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
-                Speak to our OTC desk about your next trade. We'll get you onboarded and quoting in no time.
+                Speak to our OTC desk about your next trade, and we'll get you onboarded and quoting.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                <Link to={TALK.to} className={HERO_PRIMARY}>
+                  {TALK.label}
+                  <ArrowRight className="w-5 h-5 ml-2 inline" />
+                </Link>
                 <a
                   href="https://merchant.ezeebit.com/#/signup"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={HERO_PRIMARY}
+                  className={HERO_SECONDARY}
                 >
-                  Sign up
-                  <ArrowRight className="w-5 h-5 ml-2 inline" />
+                  Get started free
+                  <NewTab />
                 </a>
               </div>
             </motion.div>

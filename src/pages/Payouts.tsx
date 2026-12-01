@@ -11,6 +11,9 @@ import { faqPageNode } from '../lib/faqSchema'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import PayoutsHeroVisual from '../components/hero/PayoutsHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
+import NewTab from '../components/NewTab'
+import { FSCA, TALK } from '../lib/solutions'
+import { HERO_TRUST } from '../lib/heroTrust'
 
 const payoutFaqs = [
   {
@@ -31,8 +34,8 @@ const Payouts = () => {
   const features = [
     {
       icon: <Clock className="w-6 h-6" />,
-      title: "Settled in minutes, not days",
-      description: "Payouts clear on-chain around the clock. No cut-off times, no waiting for the next banking day, no weekend delays."
+      title: "No banking hours",
+      description: "Payouts go out around the clock, on-chain. No cut-off times, no waiting for the next banking day, no weekend delays."
     },
     {
       icon: <Link2 className="w-6 h-6" />,
@@ -41,8 +44,8 @@ const Payouts = () => {
     },
     {
       icon: <Globe className="w-6 h-6" />,
-      title: "Pays anyone, anywhere",
-      description: "Reach customers without a local bank account or across a border. A wallet is the only thing your recipient needs."
+      title: "Pays anyone with a wallet",
+      description: "Reach customers without a local bank account or across a border. A crypto wallet is the only thing your recipient needs."
     },
     {
       icon: <Send className="w-6 h-6" />,
@@ -52,7 +55,7 @@ const Payouts = () => {
     {
       icon: <ShieldCheck className="w-6 h-6" />,
       title: "Screened and compliant",
-      description: "Every recipient address is screened before funds move. Ezeebit is regulated by the FSCA as a Crypto Asset Service Provider, and handles Travel Rule and FIC obligations for you."
+      description: `Every recipient address is screened before funds move. ${FSCA} The Travel Rule and FIC obligations are handled for you.`
     },
     {
       icon: <Webhook className="w-6 h-6" />,
@@ -97,7 +100,7 @@ const Payouts = () => {
   const useCases = [
     {
       title: "Gaming and betting",
-      description: "Pay winnings out the moment they are approved, instead of holding players over a weekend."
+      description: "Pay winnings out once they are approved, instead of holding players over a weekend."
     },
     {
       title: "Marketplaces and platforms",
@@ -136,12 +139,14 @@ const Payouts = () => {
             <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
               Get started free
               <ArrowRight className="w-5 h-5 ml-2" />
+              <NewTab />
             </a>
             <Link to="/developers" className={HERO_SECONDARY}>
               View the API
             </Link>
             </>
           }
+          trust={HERO_TRUST}
           visual={<PayoutsHeroVisual />}
           itemProps
         />
@@ -329,16 +334,20 @@ const Payouts = () => {
               <p className="text-xl mb-8 max-w-2xl mx-auto text-neutral-300">
                 Get an API key and send your first payout today, or talk to us about volume.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <a
                   href="https://merchant.ezeebit.com/#/signup"
                   target="_blank"
                   rel="noopener noreferrer"
                   className={HERO_PRIMARY}
                 >
-                  Sign up
+                  Get started free
                   <ArrowRight className="w-5 h-5 ml-2 inline" />
+                  <NewTab />
                 </a>
+                <Link to={TALK.to} className={HERO_SECONDARY}>
+                  {TALK.label}
+                </Link>
               </div>
             </motion.div>
           </div>

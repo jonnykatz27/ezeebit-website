@@ -8,6 +8,12 @@
 
 # Pretty URLs are real files (dist/<route>/index.html) after pre-render.
 # Anything else should be a real 404, not a 200 rewrite to the homepage.
+# Ritual was renamed Represent; keep the old store page's address working
+[[redirects]]
+  from = "/resources/stores/ritual"
+  to = "/resources/stores/represent"
+  status = 301
+
 [[redirects]]
   from = "/*"
   to = "/404.html"

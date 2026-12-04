@@ -523,7 +523,7 @@ const blogPostsData: Record<string, {
         </ul>
 
         <p>
-          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to the team</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly<NewTab /></a>.
+          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to sales</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly<NewTab /></a>.
         </p>
 
         <hr className="my-12 border-neutral-200" />
@@ -918,7 +918,7 @@ const blogPostsData: Record<string, {
         </ul>
 
         <p>
-          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to the team</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly<NewTab /></a>.
+          <Link to="/book-a-call" className="text-primary-600 font-semibold hover:underline">Talk to sales</Link> or <a href="https://merchant.ezeebit.com/#/signup" className="text-primary-600 font-semibold hover:underline" target="_blank" rel="noopener noreferrer">sign up directly<NewTab /></a>.
         </p>
 
         <hr className="my-12 border-neutral-200" />

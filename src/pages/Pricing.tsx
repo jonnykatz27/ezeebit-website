@@ -8,7 +8,6 @@ import FaqBlock from '../components/FaqBlock'
 import PricingPlans from '../components/pricing/PricingPlans'
 import NewTab from '../components/NewTab'
 import { TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 /** What comes with every account, whichever products it uses. */
 const INCLUDED = ['Merchant Portal', 'Ezeebit Pay QR codes', 'The Shopify plugin and API access', 'Email support 24/7', 'No setup fees']
@@ -57,8 +56,8 @@ const Pricing = () => (
     >
       <PageHero
         kicker="Pricing"
-        title="Pay when"
-        accent="money moves"
+        title="Simple pricing,"
+        accent="for money in and out."
         description="A percentage on the way in, a flat fee on the way out. No setup fees and no monthly platform fees."
         actions={
           <>
@@ -72,7 +71,6 @@ const Pricing = () => (
             </Link>
           </>
         }
-        trust={HERO_TRUST}
       />
 
       <section className="section-padding bg-neutral-50">

@@ -6,7 +6,6 @@ import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageH
 import { Steps, type Step } from '../components/PayFlowSections'
 import NewTab from '../components/NewTab'
 import { TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 /** Confirmed in the production merchant bundle: hash history and path `/signup`. */
 const PORTAL_SIGNUP = 'https://merchant.ezeebit.com/#/signup'
@@ -45,7 +44,6 @@ const SignUp = () => {
               </Link>
             </>
           }
-          trust={HERO_TRUST}
         />
 
         <section className="section-padding bg-white">

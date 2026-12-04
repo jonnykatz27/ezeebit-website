@@ -457,7 +457,7 @@ const Blog = () => {
                 <NewTab />
               </a>
               <Link to="/book-a-call" className={HERO_SECONDARY}>
-                Talk to the team
+                Talk to sales
               </Link>
             </div>
           </motion.div>

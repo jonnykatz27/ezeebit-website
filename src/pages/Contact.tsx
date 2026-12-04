@@ -2,14 +2,14 @@ import { useEffect } from 'react'
 import { motion } from '../lib/motion'
 import {
   Mail, Phone, Clock,
-  MessageCircle, ArrowRight, ShieldCheck
+  MessageCircle, ArrowRight
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
 import NewTab from '../components/NewTab'
-import { FSCA, TALK } from '../lib/solutions'
+import { TALK } from '../lib/solutions'
 
 const ZENDESK_SRC = 'https://static.zdassets.com/ekr/snippet.js?key=a6ca5c3e-5ecf-45c9-82f0-40e61445fead'
 
@@ -105,7 +105,6 @@ const Contact = () => {
         accent="with our team"
         description="Have questions about our crypto payment solutions? Our team is here to help you get started and support your business every step of the way."
         trust={[
-          { icon: <ShieldCheck />, label: FSCA },
           { icon: <Clock />, label: 'Email 24/7. Phone and WhatsApp Monday to Friday, 8am to 6pm SAST.' },
         ]}
       />

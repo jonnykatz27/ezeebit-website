@@ -1,14 +1,14 @@
 import { motion } from '../lib/motion'
 import { Link } from 'react-router-dom'
 import {
-  Users, Award, Globe, TrendingUp, Shield, Zap,
+  Users, Globe, TrendingUp, Shield, Zap,
   ArrowRight, Heart, Coins
 } from 'lucide-react'
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import DarkBackdrop from '../components/DarkBackdrop'
 import NewTab from '../components/NewTab'
-import { FSCA, TALK } from '../lib/solutions'
+import { TALK } from '../lib/solutions'
 
 const About = () => {
   // The same four figures as the homepage, so a number never differs between pages
@@ -98,8 +98,6 @@ const About = () => {
         accent="payments in Africa and beyond"
         description="We're on a mission to make stablecoin payments as simple and secure as traditional ones: money in, money held, and money out, so businesses in Africa and beyond can move value as easily as information."
         trust={[
-          { icon: <Award />, label: FSCA },
-          { icon: <Shield />, label: 'KYC/KYB, wallet screening and Travel Rule handled for you' },
           { icon: <Users />, label: '100+ platforms and businesses' },
         ]}
       />
@@ -283,7 +281,8 @@ const About = () => {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-3 gap-6 md:gap-8 max-w-3xl mx-auto lg:mx-0">
+          {/* Centred under the heading, like the investor logos below */}
+          <div className="grid grid-cols-3 gap-6 md:gap-8 max-w-3xl mx-auto">
             {team.map((member, index) => (
               <motion.div
                 key={member.name}
@@ -306,15 +305,8 @@ const About = () => {
                   />
                   <NewTab />
                 </a>
-                <h3 className="text-sm font-semibold text-neutral-900 leading-tight mb-1">
-                  {member.name.split(' ').map((part, i) => (
-                    <span key={i}>
-                      {part}
-                      {i < member.name.split(' ').length - 1 && <br />}
-                    </span>
-                  ))}
-                </h3>
-                <p className="text-xs text-neutral-600 leading-tight">{member.role}</p>
+                <h3 className="text-sm lg:text-base font-semibold text-neutral-900 leading-tight mb-1">{member.name}</h3>
+                <p className="text-xs lg:text-sm text-neutral-600 leading-tight">{member.role}</p>
               </motion.div>
             ))}
           </div>

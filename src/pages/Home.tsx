@@ -19,7 +19,7 @@ import Intro from '../components/SectionHeader'
 import { PortalDashboard, PortalIncome, PortalTransactions } from '../components/demo/PortalScreens'
 import DarkBackdrop from '../components/DarkBackdrop'
 import { LIVE_MARKETS } from '../lib/schema'
-import { FSCA, SOLUTIONS, SOLUTION_ICONS, TALK, solutionPath } from '../lib/solutions'
+import { SOLUTIONS, SOLUTION_ICONS, TALK, solutionPath } from '../lib/solutions'
 import NewTab from '../components/NewTab'
 
 /**
@@ -373,21 +373,22 @@ const TILE = 'flex shrink-0 items-center justify-center rounded-xl bg-neutral-95
  * The facts as a boxed strip: a row each on a phone, with the icon beside the
  * words; two to a row from sm and all four across from lg, with the icon over
  * them. Every fact has an icon, so the boxes match; a fact's logos, coins, or
- * flags sit under its words in one line.
+ * flags sit in one line at the foot of its box, so the lines of marks across
+ * the strip stay level however many lines each fact's words take.
  */
 function Facts({ facts }: { facts: Fact[] }) {
   return (
     <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-200 text-left sm:grid-cols-2 lg:grid-cols-4">
       {facts.map(([Icon, term, detail, marks]) => (
-        <div key={term} className="flex gap-3.5 bg-white p-4 sm:block lg:p-5">
+        <div key={term} className="flex gap-3.5 bg-white p-4 sm:flex-col sm:gap-0 lg:p-5">
           <span className={`${TILE} size-9 sm:mb-3`} aria-hidden="true">
             <Icon className="size-[18px]" />
           </span>
-          <div className="min-w-0">
+          <div className="min-w-0 sm:flex sm:flex-1 sm:flex-col">
             <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-500 mb-1">{term}</dt>
             <dd className="text-sm text-neutral-800 leading-relaxed">{detail}</dd>
             {marks && (
-              <dd className="mt-2.5 flex items-center gap-2">
+              <dd className="mt-2.5 flex items-center gap-2 sm:mt-auto sm:pt-2.5">
                 {marks.map((group, g) => (
                   <ul key={g} className={`flex items-center gap-1.5 ${g > 0 ? 'border-l border-neutral-200 pl-2' : ''}`}>
                     {group.map((m) => (
@@ -399,7 +400,7 @@ function Facts({ facts }: { facts: Fact[] }) {
                           width={22}
                           height={22}
                           loading="lazy"
-                          className={`size-[22px] !mx-0 ring-1 ring-black/5 ${m.bare ? 'object-contain bg-white p-[3px]' : 'object-cover'} ${m.shape === 'square' ? 'rounded-md' : 'rounded-full'} ${m.soon ? 'opacity-45 grayscale' : ''}`}
+                          className={`size-[22px] !mx-0 ring-1 ${m.bare ? 'ring-black/15 object-contain bg-white p-[3px]' : 'ring-black/5 object-cover'} ${m.shape === 'square' ? 'rounded-md' : 'rounded-full'} ${m.soon ? 'opacity-45 grayscale' : ''}`}
                         />
                       </li>
                     ))}
@@ -894,11 +895,6 @@ const Home = () => {
               </Link>
             </>
           }
-          // Regulation is the first proof, so it sits under the buttons, in its approved words, as on the Solutions pages
-          trust={[
-            { icon: <ShieldCheck aria-hidden="true" />, label: FSCA },
-            { icon: <UserCheck aria-hidden="true" />, label: 'KYC/KYB, wallet screening and Travel Rule handled for you' },
-          ]}
           wideVisual={<HomeFlowVisual />}
         />
 
@@ -1109,7 +1105,21 @@ const Home = () => {
             {/* A row each on a phone, the icon beside the words; two across from md and four from lg. The licence leads. */}
             <div className="home-grid-4">
               {([
-                [Landmark, 'Regulated', FSCA],
+                [Landmark, 'Regulated', (
+                  // Each company and its regulator, with its country's flag, as the FAQ and the pitch deck give them
+                  <ul className="space-y-1.5">
+                    {([
+                      ['/za-flag.svg', 'South Africa', 'Regulated by the FSCA · FSP No. 53664'],
+                      ['/ke-flag.svg', 'Kenya', 'Operating under the VASP Act, 2025'],
+                      ['/ca-flag.svg', 'Canada', "On FINTRAC's MSB registry · No. N300001912"],
+                    ] as const).map(([flag, country, line]) => (
+                      <li key={country} className="flex items-start gap-2">
+                        <img src={flag} alt={country} title={country} width={16} height={16} loading="lazy" className="mt-0.5 size-4 shrink-0 rounded-full object-cover !mx-0 ring-1 ring-black/5" />
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )],
                 [Lock, 'Custody', 'Balances held by an FSCA-regulated provider, in MPC wallets on SOC 2 audited infrastructure.'],
                 [ShieldCheck, 'Screening', 'Every payer, payee, and wallet is screened before funds move.'],
                 [BadgeCheck, 'No chargebacks', 'A confirmed payment is final, at a rate locked when it is made.'],
@@ -1118,7 +1128,7 @@ const Home = () => {
                   <span className={`${TILE} size-10 md:mb-4 lg:size-12`} aria-hidden="true"><Icon className="size-5 lg:size-6" /></span>
                   <div className="min-w-0">
                     <h3 className="text-base lg:text-lg font-semibold text-neutral-900 mb-1">{title}</h3>
-                    <p className="text-neutral-600 text-sm leading-relaxed">{body}</p>
+                    <div className="text-neutral-600 text-sm leading-relaxed">{body}</div>
                   </div>
                 </article>
               ))}

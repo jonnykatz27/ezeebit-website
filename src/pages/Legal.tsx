@@ -8,7 +8,6 @@ import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageH
 import NewTab from '../components/NewTab'
 import { ENTITIES } from '../lib/entities'
 import { FSCA, TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 const SECTIONS = ['terms', 'privacy', 'compliance'] as const
 type Section = (typeof SECTIONS)[number]
@@ -778,7 +777,6 @@ const Legal = () => {
         title="Legal and"
         accent="compliance"
         description="The Terms of Use, the Privacy Policy and the regulatory status of the Ezeebit companies."
-        trust={HERO_TRUST}
       />
 
       {/* The same dark pill bar as the FAQ. Choosing a tab writes it to the address, so a tab can be linked to and bookmarked. */}

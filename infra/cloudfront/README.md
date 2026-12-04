@@ -48,7 +48,8 @@ The function:
 
 1. 301s `https://www.ezeebit.com{uri}{query}` to `https://ezeebit.com{uri}{query}`.
 2. 301s any path with a trailing slash, except `/`, to the same path without the slash.
-3. Rewrites extensionless paths to the pre-rendered object: `/in-store` becomes `/in-store/index.html`, `/` becomes `/index.html`. Files with an extension (`/assets/...`, `/sitemap.xml`, `/favicon.ico`) are left alone.
+3. 301s pages that moved, listed in `moved` (for example `/resources/stores/ritual` to `/resources/stores/represent`).
+4. Rewrites extensionless paths to the pre-rendered object: `/in-store` becomes `/in-store/index.html`, `/` becomes `/index.html`. Files with an extension (`/assets/...`, `/sitemap.xml`, `/favicon.ico`) are left alone.
 
 Publish the function, then attach the published version. A draft function does not run.
 

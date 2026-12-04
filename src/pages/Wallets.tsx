@@ -9,9 +9,9 @@ import FaqBlock from '../components/FaqBlock'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
 import WalletsHeroVisual from '../components/hero/WalletsHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
+import WalletsAccountsDiagram from '../components/WalletsAccountsDiagram'
 import NewTab from '../components/NewTab'
 import { FSCA, TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 /** The questions this page answers, shown above the closing section and emitted as FAQPage data. */
 const walletFaqs = [
@@ -108,7 +108,6 @@ const Wallets = () => {
             </Link>
             </>
           }
-          trust={HERO_TRUST}
           visual={<WalletsHeroVisual />}
           itemProps
         />
@@ -154,8 +153,39 @@ const Wallets = () => {
           </div>
         </section>
 
-        {/* How It Works */}
+        {/* Customer accounts, as a simplified version of the diagram in the API docs */}
         <section className="section-padding bg-neutral-50">
+          <div className="container-custom">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              className="section-head"
+            >
+              <h2 className="section-title">
+                A wallet for every customer
+              </h2>
+              <p className="section-lead">
+                Open a USDT wallet for each of your customers, under your account, with one API call. Their deposits are credited to them rather than to your balance, and you move funds between your wallets and theirs.
+              </p>
+            </motion.div>
+
+            <WalletsAccountsDiagram />
+
+            <a
+              href="https://docs.ezeebit.com/customer-accounts/overview"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center font-semibold text-primary-600 hover:text-primary-700"
+            >
+              Read the customer accounts API
+              <ArrowRight className="ml-1.5 h-4 w-4" />
+              <NewTab />
+            </a>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section className="section-padding bg-white">
           <div className="container-custom">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -196,7 +226,7 @@ const Wallets = () => {
           </div>
         </section>
 
-        <FaqBlock heading="Wallets: frequently asked questions" items={walletFaqs} tone="white" />
+        <FaqBlock heading="Wallets: frequently asked questions" items={walletFaqs} />
 
 
         {/* CTA Section */}

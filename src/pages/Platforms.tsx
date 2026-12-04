@@ -7,8 +7,7 @@ import {
 import SEO from '../components/SEO'
 import FaqBlock from '../components/FaqBlock'
 import SectionHeader from '../components/SectionHeader'
-import { FSCA, SOLUTION_ICONS, findSolution, solutionPath } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
+import { SOLUTION_ICONS, findSolution, solutionPath } from '../lib/solutions'
 import {
   PillarsSection, PayinsSection, DepositSection, PayoutSection, CaseStudiesSection,
   type Feature, type Step,
@@ -48,7 +47,7 @@ const Platforms = () => {
     {
       icon: ShieldCheck,
       title: "We handle the rest",
-      body: "Compliance, volatility and the movement of funds are on us. " + FSCA + " We handle KYC and AML, the Travel Rule, address screening, hedging and on-chain settlement."
+      body: "Compliance, volatility, and the movement of funds are on us. We handle KYC and AML, the Travel Rule, address screening, hedging, and on-chain settlement."
     }
   ]
 
@@ -173,7 +172,7 @@ const Platforms = () => {
           actions={
             <>
             <Link to="/book-a-call" className={HERO_PRIMARY}>
-              Talk to the team
+              Talk to sales
               <ArrowRight className="w-5 h-5 ml-2" />
             </Link>
             <Link to="/developers" className={HERO_SECONDARY}>
@@ -181,7 +180,6 @@ const Platforms = () => {
             </Link>
             </>
           }
-          trust={HERO_TRUST}
           visual={<PlatformsHeroVisual />}
           itemProps
         />
@@ -274,7 +272,7 @@ const Platforms = () => {
                   to="/book-a-call"
                   className={HERO_PRIMARY}
                 >
-                  Talk to the team
+                  Talk to sales
                   <ArrowRight className="w-5 h-5 ml-2 inline" />
                 </Link>
                 <Link

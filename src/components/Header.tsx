@@ -313,7 +313,7 @@ const Header = () => {
           </Link>
 
           <div className="hidden lg:flex items-center space-x-1">
-            {/* The logo stands in for Home on a wide screen, leaving room for Talk to the team; the phone menu keeps it */}
+            {/* The logo stands in for Home on a wide screen, leaving room for Talk to sales; the phone menu keeps it */}
             {navigation.filter((item) => item.href !== '/').map((item) => (
               <div key={item.name} className="relative">
                 {item.dropdown ? (
@@ -356,7 +356,7 @@ const Header = () => {
                 onDark ? 'border-white/25 text-white hover:border-white/50 hover:bg-white/5' : 'border-neutral-300 text-neutral-900 hover:border-neutral-400 hover:bg-neutral-50'
               }`}
             >
-              Talk to the team
+              Talk to sales
             </Link>
             <a
               href="https://merchant.ezeebit.com/#/signup"
@@ -487,7 +487,7 @@ const Header = () => {
                     className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-neutral-300 text-base font-medium text-neutral-900 hover:bg-neutral-50"
                     onClick={() => setIsMenuOpen(false)}
                   >
-                    Talk to the team
+                    Talk to sales
                   </Link>
                   <a
                     href="https://merchant.ezeebit.com/#/signup"

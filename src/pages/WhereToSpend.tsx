@@ -78,28 +78,32 @@ const WhereToSpend = () => {
         </div>
       </section>
 
-      {/* Categories Filter: wrapped, so every category shows and none sits past the edge */}
+      {/* Categories: separate chips lined up with the store grid. They wrap on a wide screen and scroll sideways on a phone. */}
       <section className="bg-white border-b border-neutral-200">
-        <div className="container-custom py-3">
-          <div role="group" aria-label="Category" className="mx-auto flex w-fit max-w-full flex-wrap justify-center gap-1 rounded-3xl bg-neutral-950 p-1">
+        <div className="container-custom py-4">
+          <div
+            role="group"
+            aria-label="Category"
+            className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+          >
             {categories.map((category) => {
               const on = selectedCategory === category
+              const count = category === 'All' ? stores.length : stores.filter((store) => store.category === category).length
               return (
                 <button
                   key={category}
                   type="button"
                   aria-pressed={on}
                   onClick={() => setSelectedCategory(category)}
-                  className={`flex min-h-[44px] items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold whitespace-nowrap transition-colors ${
-                    on ? 'bg-primary-500 text-white' : 'text-neutral-300 hover:text-white'
+                  className={`flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium whitespace-nowrap transition-colors ${
+                    on
+                      ? 'border-neutral-950 bg-neutral-950 text-white'
+                      : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400 hover:text-neutral-900'
                   }`}
                 >
                   <span>{category}</span>
-                  <span className={`text-xs font-medium ${on ? 'text-white' : 'text-neutral-400'}`}>
-                    {category === 'All'
-                      ? stores.length
-                      : stores.filter(store => store.category === category).length
-                    }
+                  <span className={`min-w-[1.25rem] rounded-full px-1.5 text-center text-xs font-semibold tabular-nums ${on ? 'bg-white/15 text-white' : 'bg-neutral-100 text-neutral-600'}`}>
+                    {count}
                   </span>
                 </button>
               )

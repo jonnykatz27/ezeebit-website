@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Plus, ShieldCheck, type LucideIcon } from 'lucide-react'
 
 /**
  * Customer accounts in the Merchant Portal, for the homepage's product tour.
@@ -114,8 +114,24 @@ const LEDGER_ROW = 52
 const fmt = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 const available = (a: Account) => a.balance - a.held
 
-const ACTION = 'h-9 flex-auto whitespace-nowrap rounded-full px-3 text-[13px] font-semibold disabled:cursor-not-allowed disabled:opacity-40'
-const ACTION_OUTLINE = 'border border-[#0074e3] bg-white text-[#0074e3] hover:bg-[#f5f9ff]'
+/**
+ * One of the account's actions: what it does, then how much and which way,
+ * so "50" is never left to guess. The first is filled, the others outlined.
+ */
+const Action = ({ icon: Icon, label, detail, onClick, disabled, primary }: { icon: LucideIcon; label: string; detail: string; onClick: () => void; disabled?: boolean; primary?: boolean }) => (
+  <button
+    type="button"
+    onClick={onClick}
+    disabled={disabled}
+    className={`min-w-0 rounded-[10px] px-2.5 py-2 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${primary ? 'bg-[#0074e3] text-white hover:bg-[#0062c2]' : 'border border-[#0074e3] bg-white text-[#0074e3] hover:bg-[#f5f9ff]'}`}
+  >
+    <span className="flex items-center gap-1 text-[13px] font-semibold leading-[18px]">
+      <Icon className="size-3.5 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+      {label}
+    </span>
+    <span className={`block truncate text-[10px] leading-[14px] ${primary ? 'text-white/80' : 'text-[#44546f]'}`}>{detail}</span>
+  </button>
+)
 
 const Chip = ({ frozen }: { frozen?: boolean }) => (
   <span className="rounded-[4px] px-1.5 py-0.5 text-[10px] font-semibold" style={frozen ? { background: '#f1f2f4', color: T.subtle } : { background: T.greenBg, color: T.green }}>
@@ -204,7 +220,7 @@ export default function CustomerAccountsDemo({ compact = false }: { compact?: bo
     }))
     setMerchant((m) => m - SEND)
     flash(id)
-    say("Sent to the customer's wallet")
+    say(`${SEND} USDT moved from your wallet to ${account.name.split(' ')[0]}'s`)
   }
   /** A conversion quotes the customer's USDT against rand and pays the rand into the merchant's own fiat wallet. */
   const convert = () => {
@@ -278,33 +294,25 @@ export default function CustomerAccountsDemo({ compact = false }: { compact?: bo
         </div>
       </div>
 
-      {/* One row of actions, each sized to its label; the unit is the USDT of the balance above */}
-      <div className="mt-4 flex gap-2">
-        <button type="button" onClick={send} disabled={!canSend} className={`${ACTION} bg-[#0074e3] text-white hover:bg-[#0062c2]`}>
-          Send {SEND}
-        </button>
-        <button type="button" onClick={convert} disabled={!canConvert} className={`${ACTION} ${ACTION_OUTLINE}`}>
-          Convert {CONVERT}
-        </button>
+      {/* Three actions, each naming its amount and where the money goes */}
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        <Action icon={ArrowDownLeft} label="Top up" detail={`${SEND} USDT in`} onClick={send} disabled={!canSend} primary />
+        <Action icon={ArrowLeftRight} label="Convert" detail={`${CONVERT} USDT to ZAR`} onClick={convert} disabled={!canConvert} />
         {/* Without a whitelisted address the button adds one, so a new account is never a dead end */}
         {!account.frozen && !account.whitelist ? (
-          <button type="button" onClick={whitelist} className={`${ACTION} ${ACTION_OUTLINE}`}>
-            Whitelist address
-          </button>
+          <Action icon={ShieldCheck} label="Whitelist" detail="an address first" onClick={whitelist} />
         ) : (
-          <button type="button" onClick={withdraw} disabled={!canWithdraw} className={`${ACTION} ${ACTION_OUTLINE}`}>
-            Withdraw {WITHDRAW}
-          </button>
+          <Action icon={ArrowUpRight} label="Withdraw" detail={`${WITHDRAW} USDT out`} onClick={withdraw} disabled={!canWithdraw} />
         )}
       </div>
-      <p className="mt-1.5 h-[30px] text-[10px] leading-[15px]" style={{ color: T.subtlest }}>
+      <p className="mt-1.5 h-[15px] truncate text-[10px] leading-[15px]" style={{ color: T.subtlest }}>
         {account.frozen
-          ? "Frozen: it still receives deposits, but can't send or withdraw"
+          ? "Frozen: it still takes deposits, but can't send or withdraw"
           : !account.whitelist
-            ? 'Sends come from your USDT wallet. Whitelist an address before this account can withdraw.'
+            ? 'Whitelist an address before this account can withdraw.'
             : available(account) < WITHDRAW
-              ? `Withdrawals go to ${account.whitelist.label}, a whitelisted address. Send funds first: a withdrawal needs ${WITHDRAW} USDT available.`
-              : `Sends come from your USDT wallet. Converting pays rand into your fiat wallet. Withdrawals go to ${account.whitelist.label}.`}
+              ? `A withdrawal needs ${WITHDRAW} USDT available. Top up first.`
+              : `Withdrawals go to ${account.whitelist.label}, a whitelisted address.`}
       </p>
 
       <div className="mt-4">

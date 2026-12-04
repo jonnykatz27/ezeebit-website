@@ -75,17 +75,6 @@ export const stores: Store[] = [
     moreInfoRoute: "/resources/stores/al-capone-premium"
   },
   {
-    name: "Court Order",
-    slug: "court-order",
-    category: "Fashion & Apparel",
-    excerpt: "A specialist platform in the South African sneaker and streetwear scene, linking discerning buyers and sellers of rare footwear and apparel via an authentication process. Provides access to limited-edition styles with confidence and curation.",
-    about: "Cape Town's definitive streetwear and sneaker marketplace for enthusiasts and collectors, operating both online and at a concept store on Roeland Street. Connects global buyers and sellers through rigorous authentication processes, specializing in limited-edition footwear and apparel from coveted brands like Yeezy, Supreme, Air Jordan, Palace, and emerging underground designers—celebrating sneaker culture as art form and investment.",
-    websiteUrl: "https://courtorder.co.za/",
-    image: "/courtorder-store.webp",
-    order: 6,
-    moreInfoRoute: "/resources/stores/court-order"
-  },
-  {
     name: "Hydraulics Stores",
     slug: "hydraulics",
     category: "Fashion & Apparel",
@@ -218,17 +207,6 @@ export const stores: Store[] = [
     moreInfoRoute: "/resources/stores/goodman-gallery"
   },
   {
-    name: "Story",
-    slug: "story",
-    category: "Fashion & Apparel",
-    excerpt: "A premium consignment retail concept launched in Cape Town in 2020, specialising in authentic sneakers, collectible apparel, and accessories. Founded by sneaker-enthusiasts, it provides a curated space for rare drops and high-end resale.",
-    about: "Premium consignment retail concept launched Cape Town 2020, specializing in authenticated sneakers, collectible apparel, and designer accessories. Founded by sneaker enthusiasts and collectors, Story provides expertly curated rare limited drops and high-end resale marketplace with rigorous verification standards and community-focused programming around sneaker culture.",
-    websiteUrl: "https://story.capetown",
-    image: "/story-store.webp",
-    order: 18,
-    moreInfoRoute: "/resources/stores/story"
-  },
-  {
     name: "Thobela Cars",
     slug: "thobela-cars",
     category: "Automotive",
@@ -273,15 +251,15 @@ export const stores: Store[] = [
     moreInfoRoute: "/resources/stores/luxity"
   },
   {
-    name: "Ritual",
-    slug: "ritual",
+    name: "Represent",
+    slug: "represent",
     category: "Fashion & Apparel",
-    excerpt: "A limited-time pop-up concept store bringing British luxury fashion label REPRESENT to South Africa for the first time. Founded by Victor Barbosa and Byron Ryan, Ritual showcases REPRESENT's four core collections—mainline, INITIAL loungewear, OWNERS' CLUB, and 247 technical wear—plus progressive footwear.",
-    about: "Limited-time pop-up concept store introducing British luxury fashion label REPRESENT to South Africa for the first time. Showcases REPRESENT's four core collections—mainline luxury apparel, INITIAL loungewear comfort line, OWNERS' CLUB exclusive pieces, and 247 technical wear—alongside progressive international footwear collaborations and limited-edition drops.",
-    websiteUrl: "https://www.instagram.com/ritual_concept_store/?hl=en",
+    excerpt: "The British luxury fashion label, founded in Manchester by brothers George and Michael Heaton. In South Africa, Represent brings its four core collections, from the mainline to INITIAL loungewear, OWNERS' CLUB, and 247 technical wear, plus its footwear.",
+    about: "British luxury fashion label founded in Manchester in 2011 by brothers George and Michael Heaton. Its South African stores carry Represent's four core collections: the mainline, INITIAL loungewear, OWNERS' CLUB, and 247 technical wear, alongside its footwear and limited-edition drops.",
+    websiteUrl: "https://representclo.com/",
     image: "/ritual-store.webp",
     order: 23,
-    moreInfoRoute: "/resources/stores/ritual"
+    moreInfoRoute: "/resources/stores/represent"
   }
 ];
 

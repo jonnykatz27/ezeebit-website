@@ -136,34 +136,6 @@ export const storeDetailsMap: Record<string, StoreDetailData> = {
       }
     ]
   },
-  'court-order': {
-    locations: [
-      {
-        name: 'Rosebank, Johannesburg',
-        address: 'Shop 106 Upper Level, The Zone@Rosebank, 177 Oxford Rd',
-        city: 'Rosebank 2196',
-        phone: '011 268 1604'
-      },
-      {
-        name: 'Roeland Street, Cape Town',
-        address: 'Ground Floor, Hip Hop Plaza, 39 Roeland Street',
-        city: 'Cape Town 8000',
-        phone: '021 461 0710'
-      },
-      {
-        name: 'Gateway, Umhlanga',
-        address: 'Shop F136, Gateway Theatre of Shopping, 1 Palm Boulevard',
-        city: 'Umhlanga Ridge 4139',
-        phone: '067 994 9105'
-      },
-      {
-        name: 'V&A Waterfront, Cape Town',
-        address: 'Shop 7216B, Victoria Wharf, 19 Dock Road',
-        city: 'Cape Town 8001',
-        phone: '021 879 1174'
-      }
-    ]
-  },
   'hydraulics': {
     locations: [
       {
@@ -187,18 +159,49 @@ export const storeDetailsMap: Record<string, StoreDetailData> = {
     ]
   },
   'skins': {
+    // From the store locator on skins.co.za
     locations: [
       {
         name: 'Sandton City, Johannesburg',
         address: 'Shop U79, Upper Level, Sandton City Shopping Centre',
-        city: 'Sandton',
-        phone: ''
+        city: 'Sandton 2031',
+        phone: '+27 11 883 1350'
+      },
+      {
+        name: 'Hyde Park, Johannesburg',
+        address: 'Shop UM39, Hyde Park Corner, corner Jan Smuts Avenue and William Nicol Drive',
+        city: 'Hyde Park 2196',
+        phone: '+27 87 562 9990'
+      },
+      {
+        name: 'Mall of Africa, Midrand',
+        address: 'Shop 2004, Mall of Africa, Magwa Crescent',
+        city: 'Midrand 2066',
+        phone: '+27 10 500 0704'
+      },
+      {
+        name: 'Menlyn, Pretoria',
+        address: 'Shop G58 & G58A, Menlyn Park Shopping Centre, corner Atterbury Road and Lois Avenue',
+        city: 'Pretoria 0063',
+        phone: '+27 12 030 1125'
       },
       {
         name: 'V&A Waterfront, Cape Town',
-        address: 'Victoria Wharf Shopping Centre, V&A Waterfront',
-        city: 'Cape Town',
-        phone: ''
+        address: 'Shop 7227, Upper Level, Victoria Wharf Shopping Centre',
+        city: 'Cape Town 8001',
+        phone: '+27 21 065 0331'
+      },
+      {
+        name: 'Cavendish Square, Cape Town',
+        address: 'Shop G73 & G75, Ground Floor, Cavendish Square, 1 Dreyer Street',
+        city: 'Claremont 7708',
+        phone: '+27 21 300 0740'
+      },
+      {
+        name: 'Gateway, Umhlanga',
+        address: 'Shop F098, Gateway Theatre of Shopping, 1 Palm Boulevard',
+        city: 'Umhlanga Ridge 4319',
+        phone: '+27 31 020 1001'
       }
     ]
   },
@@ -330,16 +333,6 @@ export const storeDetailsMap: Record<string, StoreDetailData> = {
       }
     ]
   },
-  'story': {
-    locations: [
-      {
-        name: 'Cape Town',
-        address: '166 Buitengracht Street, Cape Town City Centre',
-        city: 'Cape Town',
-        phone: ''
-      }
-    ]
-  },
   'thobela-cars': {
     locations: [
       {
@@ -424,7 +417,7 @@ export const storeDetailsMap: Record<string, StoreDetailData> = {
       }
     ]
   },
-  'ritual': {
+  'represent': {
     locations: [
       {
         name: 'V&A Waterfront',

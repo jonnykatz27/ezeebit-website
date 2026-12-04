@@ -11,7 +11,6 @@ import OTCHeroVisual from '../components/hero/OTCHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
 import NewTab from '../components/NewTab'
 import { FSCA, TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 /** The questions this page answers, shown above the closing section and emitted as FAQPage data. */
 const otcFaqs = [
@@ -108,7 +107,6 @@ const OTC = () => {
             </a>
             </>
           }
-          trust={HERO_TRUST}
           visual={<OTCHeroVisual />}
           itemProps
         />

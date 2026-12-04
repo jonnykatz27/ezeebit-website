@@ -12,7 +12,6 @@ import OnlineHeroVisual from '../components/hero/OnlineHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
 import NewTab from '../components/NewTab'
 import { TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 /** The questions this page answers, shown above the closing section and emitted as FAQPage data. */
 const onlineFaqs = [
@@ -116,7 +115,6 @@ const Online = () => {
           </Link>
           </>
         }
-        trust={HERO_TRUST}
         visual={<OnlineHeroVisual />}
         itemProps
       />

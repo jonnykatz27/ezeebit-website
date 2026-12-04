@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowRight, Building2, ShieldCheck, Store, UserCheck, Users } from 'lucide-react'
+import { ArrowRight, Building2, Store, Users } from 'lucide-react'
 import { motion } from '../lib/motion'
 import SEO from '../components/SEO'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
@@ -18,7 +18,7 @@ import OTCHeroVisual from '../components/hero/OTCHeroVisual'
 import { ChannelDemo, PayoutDemo } from '../components/demo/TourWidgets'
 import PortalPanel from '../components/demo/PortalPanel'
 import CustomerAccountsDemo from '../components/demo/CustomerAccountsDemo'
-import { FSCA, TALK, findSolution, solutionPath, type Solution as SolutionData, type SolutionDemo } from '../lib/solutions'
+import { TALK, findSolution, solutionPath, type Solution as SolutionData, type SolutionDemo } from '../lib/solutions'
 import NotFound from './NotFound'
 
 /** Each solution borrows the hero illustration of the product it leans on most. */
@@ -132,11 +132,6 @@ const Solution = () => {
             </>
           }
           visual={VISUALS[s.visual]()}
-          // Regulation is the first proof, so it sits under the buttons, in its approved words
-          trust={[
-            { icon: <ShieldCheck aria-hidden="true" />, label: FSCA },
-            { icon: <UserCheck aria-hidden="true" />, label: 'KYC/KYB, wallet screening and Travel Rule handled for you' },
-          ]}
           itemProps
         />
 

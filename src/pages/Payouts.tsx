@@ -12,8 +12,7 @@ import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageH
 import PayoutsHeroVisual from '../components/hero/PayoutsHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
 import NewTab from '../components/NewTab'
-import { FSCA, TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
+import { TALK } from '../lib/solutions'
 
 const payoutFaqs = [
   {
@@ -55,7 +54,7 @@ const Payouts = () => {
     {
       icon: <ShieldCheck className="w-6 h-6" />,
       title: "Screened and compliant",
-      description: `Every recipient address is screened before funds move. ${FSCA} The Travel Rule and FIC obligations are handled for you.`
+      description: `Every recipient address is screened before funds move. The Travel Rule and FIC obligations are handled for you.`
     },
     {
       icon: <Webhook className="w-6 h-6" />,
@@ -146,7 +145,6 @@ const Payouts = () => {
             </Link>
             </>
           }
-          trust={HERO_TRUST}
           visual={<PayoutsHeroVisual />}
           itemProps
         />

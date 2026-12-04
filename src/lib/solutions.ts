@@ -86,7 +86,7 @@ export type Solution = Base &
 
 const SIGNUP = { label: 'Get started free', to: 'https://merchant.ezeebit.com/#/signup' }
 /** The site's one label for a call with the team, wherever it appears. */
-export const TALK = { label: 'Talk to the team', to: '/book-a-call' }
+export const TALK = { label: 'Talk to sales', to: '/book-a-call' }
 
 /** The regulatory sentence, word for word as approved (the one FAQ structured data allows): every page that states it uses this. */
 export const FSCA = FSCA_LINE
@@ -116,7 +116,7 @@ export const SOLUTIONS: Solution[] = [
       { icon: ArrowDownLeft, title: 'Take deposits without holding crypto', body: 'Players pay in crypto or stablecoin. Each deposit is hedged the moment it lands, so you credit a fixed amount and never carry the asset.' },
       { icon: ArrowUpRight, title: 'Pay winnings in stablecoin', body: "Fund payouts from your fiat balance. We reserve the amount, convert it, and send the stablecoin to the player's wallet." },
       { icon: SlidersHorizontal, title: 'Choose your exposure', body: `${SETTLE} How much crypto you hold is up to you.` },
-      { icon: ShieldCheck, title: 'We handle the rest', body: `${FSCA} We take care of KYC and AML, the Travel Rule, address screening, hedging, and on-chain settlement.` },
+      { icon: ShieldCheck, title: 'We handle the rest', body: `We take care of KYC and AML, the Travel Rule, address screening, hedging, and on-chain settlement.` },
     ],
     flows: {
       why: {
@@ -234,7 +234,7 @@ export const SOLUTIONS: Solution[] = [
       { icon: Users, title: 'Sub-merchants through the API', body: 'Create, read, and remove sub-merchants from your own systems, with no manual onboarding.' },
       { icon: Layers, title: 'Their own stores and history', body: 'Each merchant has its own stores, fees, and transaction history, kept apart from the rest.' },
       { icon: Globe, title: 'Every channel', body: 'In store, online checkout, and platform deposits all open the same checkout.' },
-      { icon: ShieldCheck, title: 'Compliance handled', body: `${FSCA} KYC and KYB, AML, address screening, and the Travel Rule are handled for you.` },
+      { icon: ShieldCheck, title: 'Compliance handled', body: `KYC and KYB, AML, address screening, and the Travel Rule are handled for you.` },
     ],
     why: 'Crypto as one more rail on your gateway',
     how: 'From onboarding a merchant to settlement',

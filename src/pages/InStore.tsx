@@ -1,6 +1,9 @@
 import { motion } from '../lib/motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import {
+  Smartphone, Wifi, QrCode, FileText,
+  CheckCircle, ArrowRight
+} from 'lucide-react'
 import SEO from '../components/SEO'
 import FaqBlock from '../components/FaqBlock'
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageHero'
@@ -8,9 +11,6 @@ import InStoreHeroVisual from '../components/hero/InStoreHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
 import { Steps, type Step } from '../components/PayFlowSections'
 import { faqPageNode } from '../lib/faqSchema'
-import NewTab from '../components/NewTab'
-import { FSCA, TALK } from '../lib/solutions'
-import { HERO_TRUST } from '../lib/heroTrust'
 
 const eposSteps: Step[] = [
   { title: 'Enter the amount', body: 'The cashier enters the amount in local currency.' },
@@ -42,42 +42,38 @@ const inStoreFaqs = [
   },
 ]
 
-/** The two ways to take payment in a shop, side by side, with the same facts in the same order. */
-const OPTIONS = [
-  {
-    name: 'Ezeebit ePOS',
-    image: { src: '/epos-image.webp', width: 799, height: 2144, alt: 'The Ezeebit ePOS device' },
-    lead: 'An Android device for the till, with printed receipts and cash-ups.',
-    facts: [
-      ['Price', 'R150 a month per device, optional'],
-      ['Hardware', 'An Android device'],
-      ['Connects over', 'WiFi, 4G or SIM'],
-      ['Receipts', 'Printed, with cash-ups'],
-    ],
-  },
-  {
-    name: 'Ezeebit Pay QR code',
-    image: { src: '/ezeebitpay-copy.webp', width: 6000, height: 4800, alt: 'An Ezeebit Pay QR code on a counter stand' },
-    lead: 'A QR code you print or display. No device required.',
-    facts: [
-      ['Price', 'Free'],
-      ['Hardware', 'None. Print the code or embed it'],
-      ['Connects over', "The customer's phone"],
-      ['Receipts', 'Digital'],
-    ],
-  },
-]
-
-/** Stores that take crypto through Ezeebit, from the approved merchant logos. */
-const SHOPS = [
-  { name: 'iStore', logo: '/partners/istore.webp', size: [464, 128] },
-  { name: 'Le Creuset', logo: '/partners/le-creuset.webp', size: [456, 72] },
-  { name: 'Diesel', logo: '/partners/diesel.webp', size: [469, 173] },
-  { name: 'Amiri', logo: '/partners/amiri.webp', size: [455, 111] },
-  { name: 'Scoin', logo: '/partners/scoin.webp', size: [480, 148] },
-] as const
-
 const InStore = () => {
+  const features = [
+    {
+      icon: <Smartphone className="w-6 h-6" />,
+      title: "Android ePOS",
+      description: "An Android point-of-sale device that prints receipts and connects over WiFi, 4G or SIM."
+    },
+    {
+      icon: <FileText className="w-6 h-6" />,
+      title: "Print receipts",
+      description: "Confirm successful crypto transactions with descriptive printed receipts"
+    },
+    {
+      icon: <QrCode className="w-6 h-6" />,
+      title: "QR code payments",
+      description: "Generate unique QR codes for seamless stablecoin and crypto payments from any wallet"
+    },
+    {
+      icon: <Wifi className="w-6 h-6" />,
+      title: "Multi-network support",
+      description: "Works with WiFi or 4G, and offers SIM card compatibility"
+    }
+  ]
+
+  const deviceSpecs = [
+    { label: "Network Support", value: "WiFi, 4G, SIM Card ports" },
+    { label: "Payment Methods", value: "QR Scan" },
+    { label: "Supported Currencies", value: "9 cryptocurrencies" },
+    { label: "Settlement", value: "Same day, in stablecoin or local currency" },
+    { label: "Receipt", value: "Printed receipts" }
+  ]
+
   return (
     <>
       <SEO
@@ -99,79 +95,232 @@ const InStore = () => {
         kicker="In-store payments"
         title="Accept stablecoins"
         accent="at the counter."
-        description="Take stablecoin and crypto payments in your store with an ePOS device or an Ezeebit Pay QR code. Every payment is hedged the moment it is made and settled in ZAR, KES, NGN or USD."
+        description="Take stablecoin and crypto payments in your store with an ePOS device or an Ezeebit Pay QR code. Every payment is hedged on the spot and settled in ZAR, KES, NGN or USD."
         actions={
           <>
           <a href="https://merchant.ezeebit.com/#/signup" target="_blank" rel="noopener noreferrer" className={HERO_PRIMARY}>
-            Get started free
+            Get your ePOS device
             <ArrowRight className="w-5 h-5 ml-2" />
-            <NewTab />
           </a>
-          <Link to={TALK.to} className={HERO_SECONDARY}>
-            {TALK.label}
+          <Link to="/book-a-call" className={HERO_SECONDARY}>
+            Book a demo
           </Link>
           </>
         }
-        trust={HERO_TRUST}
         visual={<InStoreHeroVisual />}
       />
 
-      {/* The two ways to take payment, side by side */}
+      {/* Features Section */}
       <section className="section-padding bg-white">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            className="section-head"
+            className="text-center mb-16"
           >
-            <h2 className="section-title">Two ways to take payment in store</h2>
-            <p className="section-lead">Rent an ePOS for the till, or print a QR code and start today. Choose one, or use both.</p>
+            {/* The logo stands in for the heading on screen; the outline still needs one */}
+            <h2 className="sr-only">The Ezeebit ePOS</h2>
+            <div className="flex justify-center mb-4">
+              <img
+                src="/epos-logo.png"
+                alt="EPOS"
+                className="h-16 w-auto"
+              />
+            </div>
+            <div className="flex justify-center mb-8">
+              <img
+                src="/epos-image.webp"
+                alt="Ezeebit ePOS device"
+                className="h-48 w-auto object-contain lg:hidden"
+              />
+            </div>
+            <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+              Our Android ePOS devices are designed for the modern merchant who wants to offer customers the latest in payment technology.
+            </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {OPTIONS.map((option, index) => (
-              <motion.article
-                key={option.name}
+          <div className="feature-grid feature-grid-4">
+            {features.map((feature, index) => (
+              <motion.div
+                key={feature.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="card p-6 lg:p-8"
+                className="card feature-card"
               >
-                <div className="flex items-center gap-5">
-                  <img
-                    src={option.image.src}
-                    alt={option.image.alt}
-                    width={option.image.width}
-                    height={option.image.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-32 w-auto shrink-0 object-contain !mx-0"
-                  />
-                  <div>
-                    <h3 className="text-xl font-semibold text-neutral-900 lg:text-2xl">{option.name}</h3>
-                    <p className="mt-1 text-neutral-600">{option.lead}</p>
-                  </div>
+                <div className="bg-neutral-950 rounded-xl flex items-center justify-center text-primary-400 [&_svg]:w-5 [&_svg]:h-5 lg:[&_svg]:w-6 lg:[&_svg]:h-6">
+                  {feature.icon}
                 </div>
-                <dl className="mt-6 divide-y divide-neutral-200 border-t border-neutral-200">
-                  {option.facts.map(([label, value]) => (
-                    <div key={label} className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                      <dt className="text-sm font-medium text-neutral-600">{label}</dt>
-                      <dd className="font-semibold text-neutral-900 sm:text-right">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </motion.article>
+                <h3 className="feature-title">
+                  {feature.title}
+                </h3>
+                <p className="feature-text">
+                  {feature.description}
+                </p>
+              </motion.div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <p className="mt-6 max-w-3xl text-neutral-600">
-            Both take 9 cryptocurrencies from any wallet, hedge every payment as it is made, and settle the same day in stablecoin or local currency. Both cost 1% or less per payment, excluding VAT, with no setup fees.
-          </p>
+      {/* Device Specifications */}
+      <section className="section-padding bg-neutral-50">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="text-center lg:text-left"
+            >
+              <h2 className="text-3xl lg:text-4xl font-display font-bold text-neutral-900 mb-6">
+                Enterprise-grade specifications
+              </h2>
+              <p className="text-lg text-neutral-600 mb-8">
+                Built for reliability and performance, our ePOS devices meet the demanding needs of busy retail environments.
+              </p>
+              <div className="space-y-4">
+                {deviceSpecs.map((spec, index) => (
+                  <motion.div
+                    key={spec.label}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="flex flex-col sm:flex-row sm:justify-between sm:items-center py-3 border-b border-neutral-200 gap-1 sm:gap-0"
+                  >
+                    <span className="font-medium text-neutral-700 text-left">{spec.label}</span>
+                    <span className="text-primary-500 font-semibold text-left sm:text-right">{spec.value}</span>
+                  </motion.div>
+                ))}
+              </div>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="flex justify-center lg:ml-20"
+            >
+              <img
+                src="/epos-image.webp"
+                alt="Ezeebit ePOS device"
+                className="w-1/3 hidden md:block"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Ezeebit Pay Section */}
+      <section className="section-padding bg-neutral-50">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-center mb-16"
+          >
+            <div className="flex justify-center mb-6">
+              <img
+                src="/ezeebitpay-logo.png"
+                alt="Ezeebit Pay logo"
+                className="h-24 w-auto max-w-[384px]"
+              />
+            </div>
+            
+            {/* Mobile Images - positioned under logo */}
+            <div className="lg:hidden mb-8 flex justify-center items-center">
+              <div className="relative flex justify-center items-center w-full max-w-md px-4 -translate-x-4">
+                <img
+                  src="/ezeebitpay-copy.webp"
+                  alt="Ezeebit Pay QR Code device"
+                  className="w-full max-w-[308px]"
+                />
+                <div className="absolute right-4 top-8 z-10">
+                  <img
+                    src="/ezeebit-pay-checkout.webp"
+                    alt="Ezeebit checkout: select a payment method, from on-chain crypto or a wallet"
+                    className="w-[128px] rounded-xl shadow-2xl"
+                  />
+                </div>
+              </div>
+            </div>
+            
+            <p className="text-xl text-neutral-600 max-w-3xl mx-auto">
+              Simple QR code payments that work with any crypto wallet. No device required - just print and display.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="text-center lg:text-left"
+            >
+              <h2 className="text-3xl lg:text-4xl font-display font-bold text-neutral-900 mb-6">
+                Seamless QR code crypto checkout
+              </h2>
+              <p className="text-lg text-neutral-600 mb-8">
+                Transform any location into a crypto payment point with our static QR code solution.
+                Perfect for small businesses, market stalls, or anywhere you need simple crypto acceptance.
+              </p>
+              <div className="w-full max-w-sm mx-auto md:max-w-none md:mx-0 grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                {[
+                  { icon: <CheckCircle className="w-5 h-5" />, text: 'Free to use' },
+                  { icon: <CheckCircle className="w-5 h-5" />, text: 'Digital receipts' },
+                  { icon: <CheckCircle className="w-5 h-5" />, text: 'Print or embed codes' },
+                  { icon: <CheckCircle className="w-5 h-5" />, text: 'Minimal training' },
+                  { icon: <CheckCircle className="w-5 h-5" />, text: 'All wallet compatible' },
+                  { icon: <CheckCircle className="w-5 h-5" />, text: '9 cryptocurrencies' }
+                ].map((feature, index) => (
+                  <div key={index} className="flex items-center">
+                    <div className="text-primary-500 mr-3">
+                      {feature.icon}
+                    </div>
+                    <span className="text-neutral-700">
+                      {feature.text}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <a
+                href="https://merchant.ezeebit.com/#/signup"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary flex md:inline-flex items-center justify-center mx-auto md:mx-0"
+              >
+                <span className="inline-flex items-center">
+                  Get started
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </span>
+              </a>
+            </motion.div>
+            
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="relative hidden lg:block"
+            >
+              <div className="relative flex items-center justify-center">
+                <div className="relative">
+                  <img
+                    src="/ezeebitpay-copy.webp"
+                    alt="Ezeebit Pay QR Code device"
+                    className="w-[150%] -ml-8"
+                  />
+                </div>
+                <div className="absolute right-[40px] z-10">
+                  <img
+                    src="/ezeebit-pay-checkout.webp"
+                    alt="Ezeebit checkout: select a payment method, from on-chain crypto or a wallet"
+                    className="w-[100%] max-w-[240px] rounded-xl shadow-2xl translate-x-4"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* How it works */}
-      <section className="section-padding bg-neutral-50">
+      <section className="section-padding bg-white">
         <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -200,28 +349,6 @@ const InStore = () => {
         </div>
       </section>
 
-      {/* Who already takes payments this way */}
-      <section className="section-padding bg-white">
-        <div className="container-custom">
-          <h2 className="section-title mb-8">Taking payments with Ezeebit</h2>
-          <ul className="flex flex-wrap items-center gap-x-10 gap-y-6">
-            {SHOPS.map((shop) => (
-              <li key={shop.name}>
-                <img
-                  src={shop.logo}
-                  alt={shop.name}
-                  width={shop.size[0]}
-                  height={shop.size[1]}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-9 w-auto object-contain !mx-0"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <FaqBlock heading="In-store: frequently asked questions" items={inStoreFaqs} />
 
 
@@ -237,9 +364,9 @@ const InStore = () => {
               Ready to accept stablecoin and crypto payments?
             </h2>
             <p className="text-xl text-neutral-300 mb-8 max-w-2xl mx-auto">
-              Get started with no setup fees. {FSCA}
+              Get started with no setup fees.
             </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="https://merchant.ezeebit.com/#/signup"
                 target="_blank"
@@ -248,13 +375,12 @@ const InStore = () => {
               >
                 Get started free
                 <ArrowRight className="w-5 h-5 ml-2 inline" />
-                <NewTab />
               </a>
               <Link
-                to={TALK.to}
+                to="/book-a-call"
                 className={HERO_SECONDARY}
               >
-                {TALK.label}
+                Talk to sales
               </Link>
             </div>
           </motion.div>

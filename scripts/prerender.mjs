@@ -54,7 +54,6 @@ const storeSlugs = [
   'scoin',
   'istore',
   'al-capone-premium',
-  'court-order',
   'hydraulics',
   'le-creuset',
   'skins',
@@ -65,7 +64,6 @@ const storeSlugs = [
   'cultish',
   'diesel',
   'goodman-gallery',
-  'story',
   'thobela-cars',
   'amiri',
   'yawa-africa',
@@ -73,7 +71,7 @@ const storeSlugs = [
   'watch-channel',
   'superspar-royal-ascot',
   'luxity',
-  'ritual',
+  'represent',
 ]
 
 const blogSlugs = [

@@ -41,6 +41,21 @@ function handler(event) {
     }
   }
 
+  // Pages that moved to a new address
+  var moved = {
+    '/resources/stores/ritual': '/resources/stores/represent',
+  }
+  if (moved[uri]) {
+    return {
+      statusCode: 301,
+      statusDescription: 'Moved Permanently',
+      headers: {
+        location: { value: 'https://ezeebit.com' + moved[uri] + search },
+        'cache-control': { value: 'public, max-age=86400' },
+      },
+    }
+  }
+
   // S3 REST origins do not map /in-store to /in-store/index.html.
   if (uri === '/') {
     request.uri = '/index.html'

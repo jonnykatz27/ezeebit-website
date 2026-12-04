@@ -3,7 +3,7 @@ import { motion } from '../lib/motion'
 import { Link } from 'react-router-dom'
 import {
   Code, ExternalLink, Copy,
-  Terminal, Webhook, Key, Shield, ShieldCheck, Zap, CheckCircle,
+  Terminal, Webhook, Key, Shield, Zap, CheckCircle,
   Globe, Database, Wallet, Send, Store,
   Fingerprint, Users
 } from 'lucide-react'
@@ -12,7 +12,6 @@ import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '../components/hero/PageH
 import DevelopersHeroVisual from '../components/hero/DevelopersHeroVisual'
 import DarkBackdrop from '../components/DarkBackdrop'
 import NewTab from '../components/NewTab'
-import { FSCA } from '../lib/solutions'
 
 const DOCS = 'https://docs.ezeebit.com'
 
@@ -552,7 +551,6 @@ app.post(
           </>
         }
         trust={[
-          { icon: <ShieldCheck aria-hidden="true" />, label: FSCA },
           { icon: <CheckCircle />, label: 'Signed REST API' },
           { icon: <CheckCircle />, label: 'HMAC-SHA512' },
           { icon: <CheckCircle />, label: 'Signed webhooks' },
